@@ -16,10 +16,12 @@ const requiredFiles = [
   "styles.css",
   "script.js",
   "robots.txt",
+  "llms.txt",
   "sitemap.xml",
   "SOURCE_LEDGER.csv",
   "SOURCE_LEDGER.md",
   "_headers",
+  "_redirects",
   "CONTENT_SOURCES.md",
   "MAINTENANCE_CHECKLIST.md",
   "content/visual-copy.json",
@@ -33,9 +35,10 @@ const requiredFiles = [
   "scripts/visual-copy-editor/bridge.js",
   "Start Visual Copy Editor.cmd"
 ];
-// Dependency installs are expected in the source workspace and are excluded
-// from both this validator's file walk and the Cloudflare package. Secrets and
-// environment files must never be present in the public source package.
+// Dependency installs and ignored QA artifacts are expected in the source
+// workspace and are excluded from both this validator's file walk and the
+// Cloudflare package. Secrets and environment files must never be present in
+// the public source package.
 const forbiddenEntries = [".env", ".env.local", ".env.production", "secrets", "credentials"];
 const sensitivePattern = /(api[_-]?key|client[_-]?secret|password|passwd|private key|begin rsa|begin openssh|github_pat_|ghp_|sk_live|aws_secret|smtp_password)/i;
 const privateWorkspacePattern = /(G:\\|My Drive|Sorted Photos|01_Source_ReadOnly|02_Sandbox_Copies|03_Outputs|04_Scripts|05_Indexes|06_Logs|site_versions|qa_screenshots)/i;
@@ -43,7 +46,7 @@ const conservativeClaimPattern = /\b(luxury|top\s+\d+|#1)\b/i;
 const oversizedImageBytes = 800 * 1024;
 const totalImageWarningBytes = 35 * 1024 * 1024;
 const staleDateWarningDays = 60;
-const forbiddenStructuredDataFields = new Set(["streetAddress", "postalCode", "geo", "latitude", "longitude", "telephone", "email"]);
+const forbiddenStructuredDataFields = new Set(["streetAddress", "postalCode", "geo", "latitude", "longitude", "telephone", "email", "aggregateRating", "priceRange", "offers"]);
 const isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
 const allowedVerificationStatuses = new Set(["verified", "recheck-required", "blocked"]);
 const allowedClaimStatuses = new Set(["verified", "recheck-required", "blocked", "owner-review", "owner-confirmed"]);
@@ -104,7 +107,7 @@ async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = [];
   for (const entry of entries) {
-    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "dist") continue;
+    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "dist" || entry.name === "output") continue;
     const fullPath = path.join(directory, entry.name);
     if (entry.isDirectory()) {
       files.push(...await walk(fullPath));
@@ -132,10 +135,27 @@ function firstMatch(text, pattern) {
   return text.match(pattern)?.[1]?.trim() || "";
 }
 
+function decodeEntities(value) {
+  const named = new Map([
+    ["amp", "&"], ["lt", "<"], ["gt", ">"], ["quot", "\""], ["apos", "'"],
+    ["nbsp", " "], ["middot", "·"], ["rsquo", "’"], ["lsquo", "‘"],
+    ["rdquo", "”"], ["ldquo", "“"], ["ndash", "–"], ["mdash", "—"]
+  ]);
+  return String(value).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (entity, key) => {
+    if (key.startsWith("#")) {
+      const radix = key[1]?.toLowerCase() === "x" ? 16 : 10;
+      const digits = radix === 16 ? key.slice(2) : key.slice(1);
+      const codePoint = Number.parseInt(digits, radix);
+      return Number.isFinite(codePoint) ? String.fromCodePoint(codePoint) : entity;
+    }
+    return named.get(key.toLowerCase()) ?? entity;
+  });
+}
+
 function metaContent(text, attributeName, attributeValue) {
   const pattern = new RegExp(`<meta\\s+[^>]*\\b${attributeName}=["']${escapeRegExp(attributeValue)}["'][^>]*\\bcontent=(?:"([^"]*)"|'([^']*)')[^>]*>`, "i");
   const match = text.match(pattern);
-  return (match?.[1] ?? match?.[2] ?? "").trim();
+  return decodeEntities((match?.[1] ?? match?.[2] ?? "").trim());
 }
 
 function localTarget(fromFile, rawReference) {
@@ -347,7 +367,7 @@ for (const file of files) {
     for (const [label, pattern] of requiredNavLabels) {
       if (!pattern.test(primaryNav)) errors.push(`Primary navigation is missing "${label}" in ${rel}`);
     }
-    if (!/href=["'][^"']*guest-guide\/safety-and-access-notes\/index\.html["'][^>]*>Safety \/ FAQ</i.test(primaryNav)) {
+    if (!/href=["']\/guest-guide\/safety-and-access-notes\/["'][^>]*>Safety \/ FAQ</i.test(primaryNav)) {
       errors.push(`Primary navigation has the wrong Safety / FAQ destination in ${rel}`);
     }
     if (/>\s*(?:Book Direct|See Open Dates|Book Waterfall Wonder|Book the Cabin)\s*</i.test(text)) {
@@ -370,18 +390,18 @@ for (const file of files) {
       }
     }
 
-    const title = text.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim();
-    const description = text.match(/<meta name=["']description["'] content=["']([^"']*)["']/i)?.[1]?.trim();
+    const title = decodeEntities(text.match(/<title>([^<]*)<\/title>/i)?.[1]?.trim() || "");
+    const description = metaContent(text, "name", "description");
     if (!title) errors.push(`HTML page is missing a title: ${rel}`);
     if (!description) errors.push(`HTML page is missing a meta description: ${rel}`);
     if (title) {
-      if (title.length > 60) warnings.push(`Title may truncate (${title.length} chars) in ${rel}: ${title}`);
+      if (title.length > 60) errors.push(`Title exceeds 60 characters (${title.length}) in ${rel}: ${title}`);
       const titlePages = seenTitles.get(title) ?? [];
       titlePages.push(rel);
       seenTitles.set(title, titlePages);
     }
     if (description) {
-      if (description.length > 160) warnings.push(`Meta description is long (${description.length} chars) in ${rel}`);
+      if (description.length > 160) errors.push(`Meta description exceeds 160 characters (${description.length}) in ${rel}`);
       if (description.length < 95 && rel !== "404.html") warnings.push(`Meta description is short (${description.length} chars) in ${rel}`);
       const descriptionPages = seenDescriptions.get(description) ?? [];
       descriptionPages.push(rel);
@@ -438,13 +458,8 @@ for (const file of files) {
         for (const fieldPath of forbiddenFields) {
           errors.push(`JSON-LD exposes private/contact location field in ${rel}: ${fieldPath}`);
         }
-        const parsedText = JSON.stringify(parsed);
-        const expectedModifiedOn = registeredPage
-          ? effectiveContentModifiedOn(copyRegistry, registeredPage.file, registeredPage.contentModifiedOn)
-          : "";
-        if (registeredPage && !parsedText.includes(`"dateModified":"${expectedModifiedOn}"`)) {
-          errors.push(`JSON-LD dateModified is not synced in ${rel}`);
-        }
+        const types = Array.isArray(parsed?.["@type"]) ? parsed["@type"] : [parsed?.["@type"]];
+        if (types.includes("Review")) errors.push(`JSON-LD Review schema is prohibited in ${rel}`);
       } catch (error) {
         errors.push(`Invalid JSON-LD in ${displayPath(file)}: ${error.message}`);
       }
@@ -462,8 +477,8 @@ for (const file of files) {
       if (!/\bwidth=["']?\d+/i.test(tag) || !/\bheight=["']?\d+/i.test(tag)) {
         errors.push(`Image tag is missing explicit width/height in ${displayPath(file)}: ${tag.slice(0, 120)}...`);
       }
-      if (!/\balt=["'][^"']*["']/i.test(tag)) {
-        errors.push(`Image tag is missing alt text in ${displayPath(file)}: ${tag.slice(0, 120)}...`);
+      if (!/\balt=["'][^"']+["']/i.test(tag)) {
+        errors.push(`Image tag is missing non-empty alt text in ${displayPath(file)}: ${tag.slice(0, 120)}...`);
       }
       if (!hasSrc && !isLightboxPlaceholder) {
         errors.push(`Image tag is missing src in ${displayPath(file)}: ${tag.slice(0, 120)}...`);

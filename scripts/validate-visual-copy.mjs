@@ -9,13 +9,16 @@ import {
 } from "./visual-copy-model.mjs";
 
 const refresh = process.argv.includes("--refresh");
+const fresh = process.argv.includes("--fresh");
 
 if (refresh) {
   let existing = null;
-  try {
-    existing = JSON.parse(await readFile(DEFAULT_REGISTRY_PATH, "utf8"));
-  } catch (error) {
-    if (error?.code !== "ENOENT") throw error;
+  if (!fresh) {
+    try {
+      existing = JSON.parse(await readFile(DEFAULT_REGISTRY_PATH, "utf8"));
+    } catch (error) {
+      if (error?.code !== "ENOENT") throw error;
+    }
   }
   const registry = await buildCopyRegistry(PUBLIC_ROOT, existing);
   await saveCopyRegistry(registry, DEFAULT_REGISTRY_PATH, { rootDir: PUBLIC_ROOT, validate: true });
