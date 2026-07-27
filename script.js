@@ -3,7 +3,8 @@
 
   var header = document.querySelector("[data-header]");
   var dialog = document.querySelector("[data-lightbox]");
-  var dialogImage = document.querySelector("[data-lightbox-image]");
+  var dialogFigure = document.querySelector("[data-lightbox-figure]");
+  var dialogImage = null;
   var dialogCaption = document.querySelector("[data-lightbox-caption]");
   var closeButton = document.querySelector("[data-lightbox-close]");
   var navToggle = document.querySelector("[data-nav-toggle]");
@@ -147,11 +148,16 @@
   });
 
   function openLightbox(button) {
-    if (!dialog || !dialogImage || !dialogCaption) {
+    if (!dialog || !dialogFigure || !dialogCaption) {
       return;
     }
 
     lastTrigger = button;
+    dialogImage = document.createElement("img");
+    dialogImage.setAttribute("data-lightbox-image", "");
+    dialogImage.width = 1200;
+    dialogImage.height = 800;
+    dialogFigure.insertBefore(dialogImage, dialogCaption);
     dialogImage.src = button.getAttribute("data-full");
     dialogImage.alt = button.getAttribute("data-caption") || "Expanded Waterfall Wonder property photo.";
     dialogCaption.textContent = button.getAttribute("data-caption") || "";
@@ -178,8 +184,8 @@
 
   function afterLightboxClose() {
     if (dialogImage) {
-      dialogImage.removeAttribute("src");
-      dialogImage.alt = "";
+      dialogImage.remove();
+      dialogImage = null;
     }
 
     if (dialogCaption) {

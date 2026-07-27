@@ -456,10 +456,13 @@ async function runWithPlaywright(playwright) {
         await page.waitForFunction(() => {
           const dialog = document.querySelector("[data-lightbox]");
           const image = document.querySelector("[data-lightbox-image]");
-          return dialog && image && !dialog.open && !dialog.hasAttribute("open") && !image.getAttribute("src");
+          return dialog && !dialog.open && !dialog.hasAttribute("open") && (!image || !image.getAttribute("src"));
         }, null, { timeout: 3000 }).catch(() => {});
         const lightboxClosed = await page.locator("[data-lightbox]").evaluate((dialog) => !dialog.open && !dialog.hasAttribute("open"));
-        const imageCleared = await page.locator("[data-lightbox-image]").evaluate((image) => !image.getAttribute("src"));
+        const imageCleared = await page.evaluate(() => {
+          const image = document.querySelector("[data-lightbox-image]");
+          return !image || !image.getAttribute("src");
+        });
         const focusRestored = await page.evaluate(() => document.activeElement?.classList.contains("gallery-button"));
         if (!lightboxClosed) interactionErrors.push("lightbox did not close after Escape");
         if (!imageCleared) interactionErrors.push("lightbox image source was not cleared after close");

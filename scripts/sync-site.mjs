@@ -1,11 +1,12 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { bookingLinks, pages, publicDomain } from "./site-data.mjs";
+import { bookingLinks, pages, propertyFacts, publicDomain } from "./site-data.mjs";
 import { applyCopyOverrides, effectiveContentModifiedOn, loadCopyRegistry } from "./visual-copy-model.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
+const refreshContent = process.argv.includes("--refresh-content");
 
 function escapeAttribute(value) {
   return value
@@ -19,19 +20,6 @@ function absoluteUrl(pagePath = "") {
   return new URL(pagePath, publicDomain).toString();
 }
 
-function prefixFor(page) {
-  if (page.file === "404.html") return "/";
-  const depth = page.file.split("/").length - 1;
-  return "../".repeat(depth);
-}
-
-function localHref(page, target) {
-  if (page.file === "index.html" && target.startsWith("index.html#")) {
-    return target.replace("index.html", "");
-  }
-  return `${prefixFor(page)}${target}`;
-}
-
 function renderButtonIcon() {
   return `<svg class="button__icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
           <path d="M5 12h12M13 6l6 6-6 6"></path>
@@ -39,23 +27,14 @@ function renderButtonIcon() {
 }
 
 function renderHeader(page) {
-  const isHome = page.file === "index.html";
-  const brandHref = isHome ? "#top" : page.file === "404.html" ? "/" : `${prefixFor(page)}index.html`;
-  const navLinks = isHome
-    ? [
-        ["House", "#gallery"],
-        ["Waterfall", "#waterfall"],
-        ["Sleeping & Group Fit", "sleeping-layout-poconos-cabin/index.html"],
-        ["Local Guide", "things-to-do-near-winona-falls/index.html"],
-        ["Safety / FAQ", "guest-guide/safety-and-access-notes/index.html"]
-      ]
-    : [
-        ["House", `${prefixFor(page)}index.html#gallery`],
-        ["Waterfall", `${prefixFor(page)}index.html#waterfall`],
-        ["Sleeping & Group Fit", `${prefixFor(page)}sleeping-layout-poconos-cabin/index.html`],
-        ["Local Guide", `${prefixFor(page)}things-to-do-near-winona-falls/index.html`],
-        ["Safety / FAQ", `${prefixFor(page)}guest-guide/safety-and-access-notes/index.html`]
-      ];
+  const brandHref = "/";
+  const navLinks = [
+    ["House", "/#gallery"],
+    ["Waterfall", "/#waterfall"],
+    ["Sleeping & Group Fit", "/sleeping-layout-poconos-cabin/"],
+    ["Local Guide", "/things-to-do-near-winona-falls/"],
+    ["Safety / FAQ", "/guest-guide/safety-and-access-notes/"]
+  ];
 
   const renderedNav = navLinks
     .map(([label, href]) => `        <a href="${href}">${label}</a>`)
@@ -82,20 +61,136 @@ ${renderedNav}
 }
 
 function renderFooter(page) {
-  const prefix = prefixFor(page);
   return `<footer class="site-footer">
       <div>
         <p class="footer-brand">Waterfall Wonder</p>
         <p>Waterfall-view Poconos cabin in Bushkill, Pennsylvania.</p>
       </div>
       <nav aria-label="Footer links">
-        <a href="${prefix}things-to-do-near-winona-falls/index.html">Local Guide</a>
+        <a href="/things-to-do-near-winona-falls/">Local Guide</a>
         <a href="${bookingLinks.wanderHome}" target="_blank" rel="noopener noreferrer">Booking details<span class="visually-hidden">; opens in a new tab</span></a>
         <a href="${bookingLinks.airbnb}" target="_blank" rel="noopener noreferrer">Airbnb<span class="visually-hidden">; opens in a new tab</span></a>
         <a href="${bookingLinks.vrbo}" target="_blank" rel="noopener noreferrer">Vrbo<span class="visually-hidden">; opens in a new tab</span></a>
         <a href="${bookingLinks.instagram}" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden">; opens in a new tab</span></a>
       </nav>
     </footer>`;
+}
+
+function decodeEntities(value) {
+  const named = new Map([
+    ["amp", "&"], ["lt", "<"], ["gt", ">"], ["quot", "\""], ["apos", "'"],
+    ["nbsp", " "], ["middot", "·"], ["rsquo", "’"], ["lsquo", "‘"],
+    ["rdquo", "”"], ["ldquo", "“"], ["ndash", "–"], ["mdash", "—"]
+  ]);
+  return String(value).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (entity, key) => {
+    if (key.startsWith("#")) {
+      const radix = key[1]?.toLowerCase() === "x" ? 16 : 10;
+      const digits = radix === 16 ? key.slice(2) : key.slice(1);
+      const codePoint = Number.parseInt(digits, radix);
+      return Number.isFinite(codePoint) ? String.fromCodePoint(codePoint) : entity;
+    }
+    return named.get(key.toLowerCase()) ?? entity;
+  });
+}
+
+function visibleText(markup) {
+  return decodeEntities(String(markup).replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
+}
+
+function faqItems(html) {
+  const items = [];
+  for (const details of html.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details\s*>/gi)) {
+    const question = details[1].match(/<summary\b[^>]*>([\s\S]*?)<\/summary\s*>/i)?.[1];
+    const answer = details[1].match(/<p\b[^>]*>([\s\S]*?)<\/p\s*>/i)?.[1];
+    if (!question || !answer) continue;
+    items.push({
+      "@type": "Question",
+      name: visibleText(question),
+      acceptedAnswer: { "@type": "Answer", text: visibleText(answer) }
+    });
+  }
+  return items;
+}
+
+function vacationRentalSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VacationRental",
+    name: propertyFacts.name,
+    alternateName: propertyFacts.alternateName,
+    url: publicDomain,
+    image: [`${publicDomain}assets/images/cabin-waterfall-aerial-1800.jpg`],
+    description: "Poconos vacation cabin overlooking Winona Falls in Saw Creek Estates, Bushkill, PA. Sleeps up to 12 with 2 kings, 4 queens, and a queen sleeper sofa; covered hot tub, game room, tiki bar deck, two wood-burning fireplaces, and dogs by approval.",
+    address: { "@type": "PostalAddress", addressLocality: "Bushkill", addressRegion: "PA", addressCountry: "US" },
+    petsAllowed: "Dogs by approval; per-dog fee applies",
+    numberOfBedrooms: propertyFacts.bedrooms,
+    numberOfBathroomsTotal: propertyFacts.bathrooms,
+    occupancy: { "@type": "QuantitativeValue", maxValue: propertyFacts.maximumOccupancy },
+    amenityFeature: [
+      { "@type": "LocationFeatureSpecification", name: "Covered hot tub", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Waterfall views (Winona Falls)", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Game room with pool table, arcade machines, and VR", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Tiki bar deck with TV and gas grill", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Fire pit and fire table", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Two wood-burning fireplaces", value: true },
+      { "@type": "LocationFeatureSpecification", name: "High-speed Wi-Fi", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Washer and dryer", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Dog-friendly by approval", value: true }
+    ],
+    sameAs: [bookingLinks.airbnb, bookingLinks.vrbo, bookingLinks.instagram, bookingLinks.wanderHome]
+  };
+}
+
+function structuredDataFor(html, page) {
+  const schemas = [];
+  if (page.file === "index.html") {
+    schemas.push(vacationRentalSchema());
+  } else if (page.file !== "404.html") {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: publicDomain },
+        { "@type": "ListItem", position: 2, name: page.title.split("|")[0].trim(), item: absoluteUrl(page.path) }
+      ]
+    });
+  }
+  const faqs = faqItems(html);
+  if (faqs.length) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": `${absoluteUrl(page.path)}#faq`,
+      mainEntity: faqs
+    });
+  }
+  return schemas;
+}
+
+function syncStructuredData(html, page) {
+  const scriptPattern = /\s*<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script\s*>/gi;
+  const withoutStructuredData = html.replace(scriptPattern, "");
+  const schemas = structuredDataFor(withoutStructuredData, page);
+  if (!schemas.length) return withoutStructuredData;
+  const scripts = schemas
+    .map((schema) => `    <script type="application/ld+json">\n${JSON.stringify(schema, null, 2).split("\n").map((line) => `      ${line}`).join("\n")}\n    </script>`)
+    .join("\n");
+  return withoutStructuredData.replace(/\s*<\/head>/i, `\n\n${scripts}\n  </head>`);
+}
+
+function cleanInternalIndexLinks(html, page) {
+  const origin = new URL(publicDomain).origin;
+  return html.replace(/href=(["'])([^"']*index\.html(?:\?[^"'#]*)?(?:#[^"']*)?)\1/gi, (match, quote, rawHref) => {
+    let url;
+    try {
+      url = new URL(rawHref, absoluteUrl(page.path));
+    } catch {
+      return match;
+    }
+    if (url.origin !== origin || !/\/index\.html$/i.test(url.pathname)) return match;
+    const cleanPath = url.pathname.replace(/index\.html$/i, "");
+    return `href=${quote}${cleanPath}${url.search}${url.hash}${quote}`;
+  });
 }
 
 function renderMobileBooking() {
@@ -148,6 +243,7 @@ function syncPage(text, page) {
   text = replaceRequired(text, /<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${escapedOgDescription}">`, "twitter:description", page.file);
   text = replaceRequired(text, /<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${imageUrl}">`, "twitter:image", page.file);
   text = syncSharedChrome(text, page);
+  text = cleanInternalIndexLinks(text, page);
 
   // Page modification dates are page-specific. Source and claim verification
   // dates are deliberately never rewritten by this synchronizer.
@@ -173,11 +269,35 @@ function syncSitemap(text, copyRegistry) {
 }
 
 function syncRobots(text) {
-  const sitemapUrl = absoluteUrl("sitemap.xml");
-  if (/^Sitemap:\s*.*$/im.test(text)) {
-    return text.replace(/^Sitemap:\s*.*$/im, `Sitemap: ${sitemapUrl}`);
-  }
-  return `${text.trimEnd()}\n\nSitemap: ${sitemapUrl}\n`;
+  return `User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: ${absoluteUrl("sitemap.xml")}
+`;
 }
 
 function syncManifest(text) {
@@ -190,6 +310,14 @@ function syncManifest(text) {
 
 const changed = [];
 const copyRegistry = await loadCopyRegistry();
+if (refreshContent) {
+  const savedOverrides = copyRegistry.pages
+    .flatMap((page) => page.entries || [])
+    .filter((entry) => entry.overrideHtml != null);
+  if (savedOverrides.length) {
+    throw new Error("Refusing to refresh generated content while saved Visual Copy Editor overrides exist.");
+  }
+}
 
 for (const page of pages) {
   const pagePath = path.join(root, page.file);
@@ -199,7 +327,8 @@ for (const page of pages) {
     contentModifiedOn: effectiveContentModifiedOn(copyRegistry, page.file, page.contentModifiedOn),
   };
   const synced = syncPage(before, effectivePage);
-  const after = applyCopyOverrides(synced, page.file, copyRegistry, { strict: true });
+  const copied = refreshContent ? synced : applyCopyOverrides(synced, page.file, copyRegistry, { strict: true });
+  const after = syncStructuredData(copied, effectivePage);
   if (after !== before) {
     if (!checkOnly) await writeFile(pagePath, after);
     changed.push(page.file);
@@ -209,7 +338,7 @@ for (const page of pages) {
 const notFoundPage = { file: "404.html" };
 const notFoundPath = path.join(root, notFoundPage.file);
 const notFoundBefore = await readFile(notFoundPath, "utf8");
-const notFoundSynced = syncSharedChrome(notFoundBefore, notFoundPage);
+const notFoundSynced = cleanInternalIndexLinks(syncSharedChrome(notFoundBefore, notFoundPage), notFoundPage);
 const notFoundAfter = applyCopyOverrides(notFoundSynced, notFoundPage.file, copyRegistry, { strict: true });
 if (notFoundAfter !== notFoundBefore) {
   if (!checkOnly) await writeFile(notFoundPath, notFoundAfter);

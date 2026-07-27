@@ -8,11 +8,12 @@
     "start": "node scripts/local-server.mjs",
     "copy:edit": "node scripts/visual-copy-server.mjs --open",
     "copy:validate": "node scripts/validate-visual-copy.mjs",
+    "validate:brief": "node scripts/validate-upgrade-brief.mjs",
     "sync": "node scripts/sync-site.mjs",
     "sources": "node scripts/generate-source-ledger.mjs",
-    "build": "node scripts/sync-site.mjs && node scripts/generate-source-ledger.mjs && node scripts/validate-visual-copy.mjs && node scripts/validate-site.mjs && node scripts/build-cloudflare.mjs",
+    "build": "node scripts/sync-site.mjs && node scripts/generate-source-ledger.mjs && node scripts/validate-visual-copy.mjs && node scripts/validate-site.mjs && node scripts/validate-upgrade-brief.mjs && node scripts/build-cloudflare.mjs",
     "qa:browser": "node scripts/browser-qa.mjs",
-    "validate": "node scripts/validate-visual-copy.mjs && node scripts/validate-site.mjs"
+    "validate": "node scripts/validate-visual-copy.mjs && node scripts/validate-site.mjs && node scripts/validate-upgrade-brief.mjs"
   },
   "engines": {
     "node": ">=18"

@@ -5,7 +5,7 @@ Use this before public launch and then monthly during active booking season.
 ## Truth And Freshness Controls
 
 - Work claim by claim in `scripts/site-data.mjs`; never treat a general maintenance date as evidence that all public facts were reviewed.
-- Keep `contentModifiedOn` page-specific. It records the base material page edit for structured data and the sitemap; a later governed Visual Copy Editor revision becomes the effective modified date. Neither date is a source-verification date.
+- Keep `contentModifiedOn` page-specific. It records the base material page edit for the sitemap and generated metadata; a later governed Visual Copy Editor revision becomes the effective modified date. Neither date is a source-verification date.
 - Record each source attempt in `lastCheckedOn`. Advance `lastVerifiedOn` only when the exact claim in that evidence row was confirmed.
 - If a source is unavailable, suspended, unreadable, contradictory, or insufficient, preserve the prior `lastVerifiedOn` date and set the evidence to `recheck-required` or `blocked`.
 - Every volatile claim must retain a source, verification date, cadence, owner, page coverage, and concise verification note.
@@ -17,7 +17,7 @@ Use this before public launch and then monthly during active booking season.
 - Open WanderHome and confirm the booking URL still works.
 - Check Airbnb score, review count, title, occupancy, bed count, pet notes, and major amenity claims.
 - Check Vrbo score and review count displays. If counts vary by regional page, keep the public site rounded rather than exact.
-- Keep individual review excerpts omitted under the July 22 owner direction. If that direction changes, confirm each exact excerpt on the source platform or obtain separate approval before publication.
+- Follow the July 27 verbatim-or-omit protocol: publish a short guest excerpt only when its exact Airbnb text is readable during the build; otherwise omit all quotes. Never paraphrase or reconstruct a review.
 - Confirm any exact fee, fob, registration, dog-limit, cancellation, or rental-agreement wording against WanderHome/Airbnb/Vrbo before publishing it.
 - If platforms disagree or present a term differently, keep the public site general and send guests to the live booking page; do not choose the most favorable version.
 

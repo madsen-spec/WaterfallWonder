@@ -1,10 +1,10 @@
 # Waterfall Wonder Public Content Sources
 
-Governance model updated: July 22, 2026
+Governance model updated: July 27, 2026
 
 This file tracks the public-safe sources used for visible website claims, images, review excerpts, and booking links. It is a maintenance aid for the public website package; it does not publish an exact address, coordinates, owner/vendor records, financial data, internal notes, or private workspace material.
 
-The structured source and claim ledger is generated from `scripts/site-data.mjs` into `SOURCE_LEDGER.md` and `SOURCE_LEDGER.csv`. Dates are claim/source-specific. The July 22 governance date above records the latest model change; it does **not** mean that every external source or public claim was rechecked on July 22.
+The structured source and claim ledger is generated from `scripts/site-data.mjs` into `SOURCE_LEDGER.md` and `SOURCE_LEDGER.csv`. Dates are claim/source-specific. The July 27 governance date above records the latest model change; it does **not** mean that every external source or public claim was rechecked on July 27.
 
 `lastCheckedOn` records that someone attempted a check. Advance `lastVerifiedOn` only when the exact claim in that evidence row was confirmed. A failed, blocked, or unreadable check must preserve the prior verification date and use `recheck-required` or `blocked` status.
 
@@ -12,16 +12,17 @@ Owner-confirmed facts use the separate `owner-confirmed` claim status with `owne
 
 ## Property And Booking Sources
 
+- Owner site-upgrade brief dated July 27, 2026: canonical source for occupancy, room layout, amenities, Saw Creek amenities and caveat, access language, Winona Falls terrain language, contact channels, and public-copy boundaries. Its owner-confirmed facts override conflicting booking-platform layout text.
 - Direct booking: https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos) checked July 16, 2026 for the live booking destination, booking controls, 12-guest maximum, current sleeping narrative, core amenities, and visible dog-fee statement. No price or availability was copied.
-- Airbnb listing: https://www.airbnb.com/rooms/1322697503906414464 checked July 16, 2026 for the public rating/count, 12-guest maximum, 4-bedroom/7-bed/3-bath display, core amenities, pet terms, community wording, and conservative waterfall-access language.
-- Vrbo listing: https://www.vrbo.com/4388577 checked July 16, 2026 for the public rating/count, sleeps-12/4-bedroom/3-bath display, pet terms, rental-agreement language, and Saw Creek registration/pass wording. The site continues to avoid an exact Vrbo review-count claim.
+- Airbnb listing: https://www.airbnb.com/rooms/1322697503906414464 checked July 27, 2026 for the public rating/count. Other listing facts retain their July 16 claim-specific evidence dates.
+- Vrbo listing: https://www.vrbo.com/4388577 checked July 27, 2026 for the public rating/count. Other listing facts retain their July 16 claim-specific evidence dates, and the public site does not state the Vrbo review count.
 - Instagram: https://www.instagram.com/winonafalls/
 
 ## Review Sources
 
-- Airbnb rating and count were checked on July 16, 2026: 5.0 from 57 reviews.
-- Vrbo displayed 9.8 from 158 reviews on July 16, 2026. The public site avoids an exact Vrbo review-count claim because platform totals can vary by surface.
-- No individual review excerpts are published. The owner directed the July 22 implementation to keep them omitted. A future change would require a traceable platform capture or separate approval of the exact quoted text. Do not add review schema unless the visible page content and source records support it.
+- Airbnb displayed 5.0 from 58 reviews on July 27, 2026.
+- Vrbo displayed 9.8 from 159 reviews on July 27, 2026. The public site shows the 9.8 rating but not the review count.
+- No individual review excerpts are published because live Airbnb review text was not readable during this build. The July 27 owner-approved protocol permits only short excerpts copied verbatim from Airbnb during a build; otherwise quotes must be omitted. Ratings remain plain visible text and must not be added to structured data.
 
 ## Property Photos
 

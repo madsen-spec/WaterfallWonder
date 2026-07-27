@@ -73,7 +73,7 @@ function visibleText(innerHtml) {
   let text = String(innerHtml);
   text = text.replace(/<([a-z][\w:-]*)\b(?=[^>]*(?:aria-hidden\s*=\s*["']true["']|class\s*=\s*["'][^"']*\bvisually-hidden\b[^"']*["']))[^>]*>[\s\S]*?<\/\1\s*>/gi, " ");
   text = text.replace(/<(?:svg|style|script|template)\b[^>]*>[\s\S]*?<\/(?:svg|style|script|template)\s*>/gi, " ");
-  text = text.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ");
+  text = text.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "");
   return decodeEntities(text).replace(/\s+/g, " ").trim();
 }
 
