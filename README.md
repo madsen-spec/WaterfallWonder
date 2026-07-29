@@ -12,6 +12,7 @@ The site is made from ordinary files:
 - Guide-page folders with their own `index.html` files.
 - `styles.css` for the design.
 - `script.js` for lightweight browser behavior.
+- `analytics.js` for the production-host-gated Google Analytics 4 bootstrap generated from governed configuration.
 - `assets/images/` for optimized public website images.
 - `scripts/site-data.mjs` for shared page metadata, public URLs, review dates, source notes, and public-safe image governance.
 - `content/visual-copy.json` for copy revisions made through the local Visual Copy Editor.
@@ -70,7 +71,7 @@ npm run build
 
 The validation checks required files, governed visual-copy structure and drift, local image/script/style links, JSON-LD blocks, sitemap shape, image dimensions, sitemap/page coverage, source-ledger coverage, property-image registry coverage, asset weight warnings, freshness dates, private-path leakage, and domain alignment. It then creates a clean `dist/` package containing only public website files for Cloudflare Pages. Source ledgers, editor files, scripts, and project documentation are deliberately excluded. A passing build means the static package is ready for human launch review, not automatic publication.
 
-`npm run build` first runs the local sync step, which aligns shared headers, footers, mobile booking CTAs, page titles, descriptions, canonical URLs, Open Graph/Twitter metadata, generated structured data, and sitemap `lastmod` values from `scripts/site-data.mjs`. A later saved Visual Copy Editor revision automatically becomes the effective page-modified date without changing any evidence-verification date. Update `scripts/site-data.mjs` before changing repeated site-wide metadata, source records, booking links, or public image governance by hand.
+`npm run build` first runs the local sync step, which aligns shared headers, footers, mobile booking CTAs, page titles, descriptions, canonical URLs, Open Graph/Twitter metadata, generated structured data, the governed analytics loader, and sitemap `lastmod` values from `scripts/site-data.mjs`. A later saved Visual Copy Editor revision automatically becomes the effective page-modified date without changing any evidence-verification date. Update `scripts/site-data.mjs` before changing repeated site-wide metadata, source records, booking links, analytics configuration, or public image governance by hand.
 
 Rendered browser QA is available separately:
 
@@ -81,6 +82,21 @@ npm run qa:browser
 That command renders every registered public page at mobile, tablet, and desktop widths. It also captures focused homepage views for the reviews, waterfall, and gallery sections, because those areas carry the highest visual and conversion risk. It writes reports and screenshots to `QA_OUTPUT_DIR` when set, or to the system temp folder by default.
 
 When Playwright is installed, browser QA also checks interaction behavior and horizontal overflow. On machines without Playwright, the script falls back to Microsoft Edge for screenshot and local-image checks; that fallback records a coverage note in the JSON report and treats lower homepage section screenshots as isolated previews.
+
+## Analytics
+
+The owner-approved Google Analytics 4 web stream is governed in `scripts/site-data.mjs` and generated into `analytics.js`:
+
+```text
+Stream name: 315 Manchester
+Stream URL: https://waterfall-wonder.com/
+Stream ID: 15348863484
+Measurement ID: G-VCN2J8QLMM
+```
+
+Only the Measurement ID is embedded in the browser runtime. The bootstrap exits unless the browser hostname is `waterfall-wonder.com` or `www.waterfall-wonder.com`, so local previews, the Visual Copy Editor, Cloudflare deployment previews, and `pages.dev` do not enter GA4 reports. The source code uses the default GA4 configuration and adds no custom events, advertising tags, user IDs, or personally identifiable information fields.
+
+Cloudflare currently injects its separate Web Analytics beacon at the hosting layer. Manage that setting in Cloudflare if using two analytics systems is no longer desired. After a release, verify the Google tag in Tag Assistant or the Analytics Realtime report; normal report processing can take longer.
 
 ## Publish Or Update
 

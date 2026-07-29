@@ -1861,6 +1861,19 @@ figcaption {
   font-size: 1.1rem;
 }
 
+.site-footer .footer-analytics {
+  max-width: 64ch;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.footer-analytics a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .site-footer nav {
   display: flex;
   flex-wrap: wrap;

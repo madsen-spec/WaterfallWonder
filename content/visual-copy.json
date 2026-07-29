@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-27T16:56:56.983Z",
+  "generatedAt": "2026-07-29T20:42:41.166Z",
   "pages": [
     {
       "path": "index.html",
       "pageKey": "home",
-      "copyFingerprint": "b1317572060ff9c5f325d6d7405d807a5ed0b8591a3837cff4f911f6721cc84c",
+      "copyFingerprint": "c9a19983bef211a0cef9863dac639f242409eea24f688133cf1c5ae533320b11",
       "entries": [
         {
           "id": "home--p-001",
@@ -1338,6 +1338,20 @@
           "schemaBindings": []
         },
         {
+          "id": "home--p-042",
+          "tag": "p",
+          "ordinal": 42,
+          "kind": "footer",
+          "sourceHtml": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses site data</a>.",
+          "sourceText": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. How Google uses site data.",
+          "sourceHash": "f463e6e927a96a791c84d79906f2d7513d4696ec5f3c3e97a5d28a89562f8975",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
           "id": "home--a-016",
           "tag": "a",
           "ordinal": 16,
@@ -1426,7 +1440,7 @@
     {
       "path": "things-to-do-near-winona-falls/index.html",
       "pageKey": "things-to-do-near-winona-falls",
-      "copyFingerprint": "4af122af480373107f78c7ed129278a3eccc72d94c330ea94e4d0bb73a07f98d",
+      "copyFingerprint": "1614096a7f754397f69222936591736c67d6745808c6b1fb5aebc602818c6b87",
       "entries": [
         {
           "id": "things-to-do-near-winona-falls--p-001",
@@ -2381,6 +2395,20 @@
           "schemaBindings": []
         },
         {
+          "id": "things-to-do-near-winona-falls--p-034",
+          "tag": "p",
+          "ordinal": 34,
+          "kind": "footer",
+          "sourceHtml": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses site data</a>.",
+          "sourceText": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. How Google uses site data.",
+          "sourceHash": "f463e6e927a96a791c84d79906f2d7513d4696ec5f3c3e97a5d28a89562f8975",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
           "id": "things-to-do-near-winona-falls--a-017",
           "tag": "a",
           "ordinal": 17,
@@ -2469,7 +2497,7 @@
     {
       "path": "outdoors/waterfalls-near-winona-falls/index.html",
       "pageKey": "waterfalls-near-winona-falls",
-      "copyFingerprint": "f67d854fbbc405b773092d0195fabc4100234540ae31a3e733b534b6fb918e4e",
+      "copyFingerprint": "28d112133326f2472006fd70058d5ac65ca016b7358b70cf0a783a80dec91c70",
       "entries": [
         {
           "id": "waterfalls-near-winona-falls--p-001",
@@ -3270,6 +3298,20 @@
           "schemaBindings": []
         },
         {
+          "id": "waterfalls-near-winona-falls--p-029",
+          "tag": "p",
+          "ordinal": 29,
+          "kind": "footer",
+          "sourceHtml": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses site data</a>.",
+          "sourceText": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. How Google uses site data.",
+          "sourceHash": "f463e6e927a96a791c84d79906f2d7513d4696ec5f3c3e97a5d28a89562f8975",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
           "id": "waterfalls-near-winona-falls--a-013",
           "tag": "a",
           "ordinal": 13,
@@ -3358,7 +3400,7 @@
     {
       "path": "family-fun/index.html",
       "pageKey": "family-fun",
-      "copyFingerprint": "0d830fef90051b69bd45a060c2dccd717a6ba030273be1836e9f1a3dee561389",
+      "copyFingerprint": "6300cd5fa5699c5dd0310a40fab30f6821347fbe962a0f4f4b0a6b6fb0ca0e8a",
       "entries": [
         {
           "id": "family-fun--p-001",
@@ -4383,6 +4425,20 @@
           "schemaBindings": []
         },
         {
+          "id": "family-fun--p-035",
+          "tag": "p",
+          "ordinal": 35,
+          "kind": "footer",
+          "sourceHtml": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses site data</a>.",
+          "sourceText": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. How Google uses site data.",
+          "sourceHash": "f463e6e927a96a791c84d79906f2d7513d4696ec5f3c3e97a5d28a89562f8975",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
           "id": "family-fun--a-017",
           "tag": "a",
           "ordinal": 17,
@@ -4471,7 +4527,7 @@
     {
       "path": "winter-fun/index.html",
       "pageKey": "winter-fun",
-      "copyFingerprint": "16645c2e34614cd89fa97fa56d92063c5ec22d81b741396b15cf79c086ce4d20",
+      "copyFingerprint": "164b04686992e05291faf9a7af51166b153bb5fb4595f3b18df65efac825bb86",
       "entries": [
         {
           "id": "winter-fun--p-001",
@@ -5496,6 +5552,20 @@
           "schemaBindings": []
         },
         {
+          "id": "winter-fun--p-035",
+          "tag": "p",
+          "ordinal": 35,
+          "kind": "footer",
+          "sourceHtml": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses site data</a>.",
+          "sourceText": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. How Google uses site data.",
+          "sourceHash": "f463e6e927a96a791c84d79906f2d7513d4696ec5f3c3e97a5d28a89562f8975",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
           "id": "winter-fun--a-017",
           "tag": "a",
           "ordinal": 17,
@@ -5584,7 +5654,7 @@
     {
       "path": "guest-guide/rainy-day-plan/index.html",
       "pageKey": "rainy-day-plan",
-      "copyFingerprint": "97cadc18995705820e9e982aeed2d3aa4f9c02f0cb2fe40fd2faae3b4e793f9c",
+      "copyFingerprint": "7b0bb76cd334873689f45f3482bf3b3c811e998871b74bed6f81d350a0bba4db",
       "entries": [
         {
           "id": "rainy-day-plan--p-001",
@@ -6525,6 +6595,20 @@
           "schemaBindings": []
         },
         {
+          "id": "rainy-day-plan--p-033",
+          "tag": "p",
+          "ordinal": 33,
+          "kind": "footer",
+          "sourceHtml": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses site data</a>.",
+          "sourceText": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. How Google uses site data.",
+          "sourceHash": "f463e6e927a96a791c84d79906f2d7513d4696ec5f3c3e97a5d28a89562f8975",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
           "id": "rainy-day-plan--a-017",
           "tag": "a",
           "ordinal": 17,
@@ -6613,7 +6697,7 @@
     {
       "path": "guest-guide/sample-weekend-plan/index.html",
       "pageKey": "sample-weekend-plan",
-      "copyFingerprint": "66a7f45fd3d0136be3a287e1d87872fbf50f571651a15588a46adfbb1467b31f",
+      "copyFingerprint": "5d463a9f929c102ff5af4fff498b2ac8a2e873b785d718092b5d0f1feb10c76c",
       "entries": [
         {
           "id": "sample-weekend-plan--p-001",
@@ -7456,6 +7540,20 @@
           "schemaBindings": []
         },
         {
+          "id": "sample-weekend-plan--p-033",
+          "tag": "p",
+          "ordinal": 33,
+          "kind": "footer",
+          "sourceHtml": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses site data</a>.",
+          "sourceText": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. How Google uses site data.",
+          "sourceHash": "f463e6e927a96a791c84d79906f2d7513d4696ec5f3c3e97a5d28a89562f8975",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
           "id": "sample-weekend-plan--a-005",
           "tag": "a",
           "ordinal": 5,
@@ -7544,7 +7642,7 @@
     {
       "path": "guest-guide/safety-and-access-notes/index.html",
       "pageKey": "safety-and-access-notes",
-      "copyFingerprint": "1c2600782c26eb83918e9b6e99c9dc948ed0471fb74fe5c3a04d1d810283e90f",
+      "copyFingerprint": "1c4e27cb7d8a72912162636b65b443fdd5ae33f00d40ebd80a777e02612c7439",
       "entries": [
         {
           "id": "safety-and-access-notes--p-001",
@@ -8289,6 +8387,20 @@
           "schemaBindings": []
         },
         {
+          "id": "safety-and-access-notes--p-029",
+          "tag": "p",
+          "ordinal": 29,
+          "kind": "footer",
+          "sourceHtml": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses site data</a>.",
+          "sourceText": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. How Google uses site data.",
+          "sourceHash": "f463e6e927a96a791c84d79906f2d7513d4696ec5f3c3e97a5d28a89562f8975",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
           "id": "safety-and-access-notes--a-005",
           "tag": "a",
           "ordinal": 5,
@@ -8377,7 +8489,7 @@
     {
       "path": "pet-friendly-poconos-cabin/index.html",
       "pageKey": "pet-friendly-poconos-cabin",
-      "copyFingerprint": "bd5b259c5d4fdf44476a2ba9ffdae2d8f0ed725645470884fac59e3806d9ef5c",
+      "copyFingerprint": "fb2359bae5832f0b63fadacce35b21fffb115339e700e946894d48d8c2c966a5",
       "entries": [
         {
           "id": "pet-friendly-poconos-cabin--p-001",
@@ -9052,6 +9164,20 @@
           "schemaBindings": []
         },
         {
+          "id": "pet-friendly-poconos-cabin--p-026",
+          "tag": "p",
+          "ordinal": 26,
+          "kind": "footer",
+          "sourceHtml": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses site data</a>.",
+          "sourceText": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. How Google uses site data.",
+          "sourceHash": "f463e6e927a96a791c84d79906f2d7513d4696ec5f3c3e97a5d28a89562f8975",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
           "id": "pet-friendly-poconos-cabin--a-005",
           "tag": "a",
           "ordinal": 5,
@@ -9140,7 +9266,7 @@
     {
       "path": "large-group-poconos-cabin/index.html",
       "pageKey": "large-group-poconos-cabin",
-      "copyFingerprint": "b16c6eeeb59abfe4ced59f59be07b672336cfaa7fcbbf27abcd67f2f11d1c90b",
+      "copyFingerprint": "eee4e7d0f4ec76cd8009a8994ed2c680ae6fe7ddee78f806d2648b105fb9693c",
       "entries": [
         {
           "id": "large-group-poconos-cabin--p-001",
@@ -9913,6 +10039,20 @@
           "schemaBindings": []
         },
         {
+          "id": "large-group-poconos-cabin--p-029",
+          "tag": "p",
+          "ordinal": 29,
+          "kind": "footer",
+          "sourceHtml": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses site data</a>.",
+          "sourceText": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. How Google uses site data.",
+          "sourceHash": "f463e6e927a96a791c84d79906f2d7513d4696ec5f3c3e97a5d28a89562f8975",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
           "id": "large-group-poconos-cabin--a-005",
           "tag": "a",
           "ordinal": 5,
@@ -10001,7 +10141,7 @@
     {
       "path": "sleeping-layout-poconos-cabin/index.html",
       "pageKey": "sleeping-layout-poconos-cabin",
-      "copyFingerprint": "92ca8b1c3a71f0d34b00f543159056c2c9c14f2ea8a94a0a4d233f259426c1aa",
+      "copyFingerprint": "58a368bcd9ef1f5457ede73c7cc103ae3ebd7184a55997c37ddde03803658bbf",
       "entries": [
         {
           "id": "sleeping-layout-poconos-cabin--p-001",
@@ -10802,6 +10942,20 @@
           "schemaBindings": []
         },
         {
+          "id": "sleeping-layout-poconos-cabin--p-032",
+          "tag": "p",
+          "ordinal": 32,
+          "kind": "footer",
+          "sourceHtml": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses site data</a>.",
+          "sourceText": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. How Google uses site data.",
+          "sourceHash": "f463e6e927a96a791c84d79906f2d7513d4696ec5f3c3e97a5d28a89562f8975",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
           "id": "sleeping-layout-poconos-cabin--a-005",
           "tag": "a",
           "ordinal": 5,
@@ -10890,7 +11044,7 @@
     {
       "path": "waterfall-cabin-near-bushkill-falls/index.html",
       "pageKey": "waterfall-cabin-near-bushkill-falls",
-      "copyFingerprint": "010296c3ecb1cbca8ef62b029b71ec5816b98ed1839eae4ccdc76ef42f71f2fb",
+      "copyFingerprint": "3d2f7a3042c9637449f71cfe81ed4d9918ce24a0d55e949ffd99ab4092d6218c",
       "entries": [
         {
           "id": "waterfall-cabin-near-bushkill-falls--p-001",
@@ -11621,6 +11775,20 @@
           "schemaBindings": []
         },
         {
+          "id": "waterfall-cabin-near-bushkill-falls--p-028",
+          "tag": "p",
+          "ordinal": 28,
+          "kind": "footer",
+          "sourceHtml": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses site data</a>.",
+          "sourceText": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. How Google uses site data.",
+          "sourceHash": "f463e6e927a96a791c84d79906f2d7513d4696ec5f3c3e97a5d28a89562f8975",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
           "id": "waterfall-cabin-near-bushkill-falls--a-005",
           "tag": "a",
           "ordinal": 5,
@@ -11709,7 +11877,7 @@
     {
       "path": "food-drink/breweries-wineries-and-date-night/index.html",
       "pageKey": "breweries-wineries-and-date-night",
-      "copyFingerprint": "f6d9d5924e9674ae9c01485e4698b90ef513e9f0a03861381253014593f5dc41",
+      "copyFingerprint": "c7b117879bc3b1b4514a717394477be6195b3596ca699c7ce1ffacb24dd09761",
       "entries": [
         {
           "id": "breweries-wineries-and-date-night--p-001",
@@ -12580,6 +12748,20 @@
           "schemaBindings": []
         },
         {
+          "id": "breweries-wineries-and-date-night--p-031",
+          "tag": "p",
+          "ordinal": 31,
+          "kind": "footer",
+          "sourceHtml": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses site data</a>.",
+          "sourceText": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. How Google uses site data.",
+          "sourceHash": "f463e6e927a96a791c84d79906f2d7513d4696ec5f3c3e97a5d28a89562f8975",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
           "id": "breweries-wineries-and-date-night--a-015",
           "tag": "a",
           "ordinal": 15,
@@ -12668,7 +12850,7 @@
     {
       "path": "404.html",
       "pageKey": "not-found",
-      "copyFingerprint": "52d5d6133ca6ca39954bf7f301a769c7c3b6c180c73d5075cf4cc931bba3ab20",
+      "copyFingerprint": "a30950c9833f09c3bfb7baf93df297d2d76f5e0acd12154c0a07b1acf3d64f61",
       "entries": [
         {
           "id": "not-found--p-001",
@@ -12762,6 +12944,20 @@
           "sourceHtml": "Waterfall-view Poconos cabin in Bushkill, Pennsylvania.",
           "sourceText": "Waterfall-view Poconos cabin in Bushkill, Pennsylvania.",
           "sourceHash": "2499e30759e427591fe4413978d27909a8f692aa03f90dd9b1b25456ac1723ab",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
+          "id": "not-found--p-005",
+          "tag": "p",
+          "ordinal": 5,
+          "kind": "footer",
+          "sourceHtml": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses site data</a>.",
+          "sourceText": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. How Google uses site data.",
+          "sourceHash": "f463e6e927a96a791c84d79906f2d7513d4696ec5f3c3e97a5d28a89562f8975",
           "overrideHtml": null,
           "overrideHash": null,
           "updatedAt": null,

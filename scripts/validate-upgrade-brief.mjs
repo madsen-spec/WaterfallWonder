@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { bookingLinks, pages, propertyFacts, publicDomain } from "./site-data.mjs";
+import { analytics, bookingLinks, pages, propertyFacts, publicDomain } from "./site-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
@@ -359,8 +359,45 @@ if (phones.some((phone) => phone !== "267-921-1787")) errors.push(`Unapproved pu
 if (!allVisible.includes("267-921-1787") || !allVisible.includes("reservations@gowanderhome.com")) errors.push("Approved WanderHome contact details are missing.");
 
 const runtimeSource = `${[...htmlByFile.values()].join("\n")}\n${await readFile(path.join(root, "script.js"), "utf8")}`;
-if (/google-analytics|googletagmanager|\bgtag\s*\(|cloudflareinsights|data-cf-beacon|beacon\.min\.js|\bfbq\s*\(|tracking pixel/i.test(runtimeSource)) {
-  errors.push("Analytics or tracking code appears in the publishable source.");
+if (/google-analytics|googletagmanager|\bgtag\s*\(|\bG-[A-Z0-9]+\b|\b(?:GTM|UA|AW|DC)-[A-Z0-9-]+\b|cloudflareinsights|data-cf-beacon|beacon\.min\.js|\bfbq\s*\(|tracking pixel/i.test(runtimeSource)) {
+  errors.push("Analytics or tracking code appears outside the governed analytics.js runtime.");
+}
+
+for (const file of allHtmlFiles) {
+  const html = htmlByFile.get(file);
+  const expectedSource = file === "404.html"
+    ? "/analytics.js"
+    : path.posix.relative(path.posix.dirname(file), "analytics.js") || "analytics.js";
+  const analyticsTags = [...html.matchAll(/<script\b[^>]*\bdata-site-analytics=["']ga4["'][^>]*><\/script\s*>/gi)].map((match) => match[0]);
+  if (analyticsTags.length !== 1) {
+    errors.push(`Expected exactly one governed GA4 loader in ${file}; found ${analyticsTags.length}.`);
+    continue;
+  }
+  const sourceMatch = analyticsTags[0].match(/\bsrc=(?:"([^"]*)"|'([^']*)')/i);
+  const source = sourceMatch?.[1] ?? sourceMatch?.[2] ?? "";
+  if (source !== expectedSource) errors.push(`Governed GA4 loader has the wrong path in ${file}: ${source || "(missing)"}.`);
+  if (!/\basync(?:\s|>)/i.test(analyticsTags[0])) errors.push(`Governed GA4 loader must be non-blocking in ${file}.`);
+}
+
+const analyticsRuntime = await readFile(path.join(root, "analytics.js"), "utf8");
+const analyticsMeasurementIds = [...new Set(analyticsRuntime.match(/\bG-[A-Z0-9]+\b/g) ?? [])];
+if (analytics.measurementId !== "G-VCN2J8QLMM" || analytics.streamId !== "15348863484" || analytics.streamUrl !== publicDomain) {
+  errors.push("Governed GA4 configuration does not match the owner-approved 315 Manchester stream.");
+}
+if (analyticsMeasurementIds.length !== 1 || analyticsMeasurementIds[0] !== analytics.measurementId) {
+  errors.push(`analytics.js must contain only approved Measurement ID ${analytics.measurementId}.`);
+}
+if (!analyticsRuntime.includes("allowedHostnames.has(window.location.hostname)") || !analyticsRuntime.includes("https://www.googletagmanager.com/gtag/js?id=")) {
+  errors.push("analytics.js is missing its production-host gate or Google tag loader.");
+}
+if ((analyticsRuntime.match(/window\.gtag\(["']config["']/g) ?? []).length !== 1) {
+  errors.push("analytics.js must configure the approved GA4 stream exactly once.");
+}
+if (/\bgtag\s*\(\s*["']event["']|\buser_id\b|\buser_data\b|\bemail\b|\bphone_number\b/i.test(analyticsRuntime)) {
+  errors.push("analytics.js contains a custom event or personally identifiable information field.");
+}
+if (/\b(?:GTM|UA|AW|DC)-[A-Z0-9-]+\b|cloudflareinsights|data-cf-beacon|beacon\.min\.js|\bfbq\s*\(|tracking pixel/i.test(analyticsRuntime)) {
+  errors.push("analytics.js contains an unapproved tag, advertising destination, or tracking provider.");
 }
 
 if (normalize(await readFile(path.join(root, "robots.txt"), "utf8")) !== normalize(expectedRobots)) errors.push("robots.txt does not match the brief.");
@@ -382,4 +419,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Upgrade brief valid: ${publicPageFiles.length} published pages, clean schema, governed copy, and required root files.`);
+console.log(`Upgrade brief valid: ${publicPageFiles.length} published pages, clean schema, governed copy and analytics, and required root files.`);

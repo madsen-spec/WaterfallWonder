@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { bookingLinks, pages, propertyFacts, publicDomain } from "./site-data.mjs";
+import { analytics, bookingLinks, pages, propertyFacts, publicDomain } from "./site-data.mjs";
 import { applyCopyOverrides, effectiveContentModifiedOn, loadCopyRegistry } from "./visual-copy-model.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -18,6 +18,47 @@ function escapeAttribute(value) {
 
 function absoluteUrl(pagePath = "") {
   return new URL(pagePath, publicDomain).toString();
+}
+
+function analyticsScriptReference(page) {
+  if (page.file === "404.html") return "/analytics.js";
+  return path.posix.relative(path.posix.dirname(page.file), "analytics.js") || "analytics.js";
+}
+
+function renderAnalyticsLoader(page) {
+  return `    <script async src="${analyticsScriptReference(page)}" data-site-analytics="ga4"></script>`;
+}
+
+function syncAnalyticsLoader(text, page) {
+  const withoutExistingLoader = text.replace(/\s*<script\b[^>]*\bdata-site-analytics=["']ga4["'][^>]*><\/script\s*>/gi, "");
+  return replaceRequired(withoutExistingLoader, /<head>/i, `<head>\n${renderAnalyticsLoader(page)}`, "analytics loader", page.file);
+}
+
+function renderAnalyticsRuntime() {
+  return `(() => {
+  "use strict";
+
+  const measurementId = ${JSON.stringify(analytics.measurementId)};
+  const allowedHostnames = new Set(${JSON.stringify(analytics.allowedHostnames)});
+
+  if (!allowedHostnames.has(window.location.hostname)) return;
+  if (document.querySelector("script[data-waterfall-wonder-google-tag]")) return;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function gtag() {
+    window.dataLayer.push(arguments);
+  };
+
+  window.gtag("js", new Date());
+  window.gtag("config", measurementId);
+
+  const googleTag = document.createElement("script");
+  googleTag.async = true;
+  googleTag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+  googleTag.dataset.waterfallWonderGoogleTag = "true";
+  document.head.append(googleTag);
+})();
+`;
 }
 
 function renderButtonIcon() {
@@ -65,6 +106,7 @@ function renderFooter(page) {
       <div>
         <p class="footer-brand">Waterfall Wonder</p>
         <p>Waterfall-view Poconos cabin in Bushkill, Pennsylvania.</p>
+        <p class="footer-analytics">This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href="https://policies.google.com/technologies/partner-sites">How Google uses site data</a>.</p>
       </div>
       <nav aria-label="Footer links">
         <a href="/things-to-do-near-winona-falls/">Local Guide</a>
@@ -232,6 +274,7 @@ function syncPage(text, page) {
     }
   }
 
+  text = syncAnalyticsLoader(text, page);
   text = replaceRequired(text, /<title>[^<]*<\/title>/, `<title>${escapedTitle}</title>`, "title", page.file);
   text = replaceRequired(text, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapedDescription}">`, "meta description", page.file);
   text = replaceRequired(text, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`, "canonical URL", page.file);
@@ -338,7 +381,7 @@ for (const page of pages) {
 const notFoundPage = { file: "404.html" };
 const notFoundPath = path.join(root, notFoundPage.file);
 const notFoundBefore = await readFile(notFoundPath, "utf8");
-const notFoundSynced = cleanInternalIndexLinks(syncSharedChrome(notFoundBefore, notFoundPage), notFoundPage);
+const notFoundSynced = syncAnalyticsLoader(cleanInternalIndexLinks(syncSharedChrome(notFoundBefore, notFoundPage), notFoundPage), notFoundPage);
 const notFoundAfter = applyCopyOverrides(notFoundSynced, notFoundPage.file, copyRegistry, { strict: true });
 if (notFoundAfter !== notFoundBefore) {
   if (!checkOnly) await writeFile(notFoundPath, notFoundAfter);
@@ -367,6 +410,14 @@ const manifestAfter = syncManifest(manifestBefore);
 if (manifestAfter !== manifestBefore) {
   if (!checkOnly) await writeFile(manifestPath, manifestAfter);
   changed.push("site.webmanifest");
+}
+
+const analyticsRuntimePath = path.join(root, "analytics.js");
+const analyticsRuntimeBefore = await readFile(analyticsRuntimePath, "utf8").catch(() => "");
+const analyticsRuntimeAfter = renderAnalyticsRuntime();
+if (analyticsRuntimeAfter !== analyticsRuntimeBefore) {
+  if (!checkOnly) await writeFile(analyticsRuntimePath, analyticsRuntimeAfter);
+  changed.push("analytics.js");
 }
 
 if (checkOnly) {
