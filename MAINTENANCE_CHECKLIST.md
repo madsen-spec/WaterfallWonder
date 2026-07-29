@@ -37,6 +37,10 @@ Use this before public launch and then monthly during active booking season.
 - Confirm waterfall and road guidance remains conservative and does not imply a maintained trail or guaranteed access condition.
 - Confirm pet, community-registration, amenity, and checkout language points guests back to the booking page for current rules.
 - Confirm no individual review/testimonial excerpt has been introduced without a traceable platform capture or separate approval of the exact quoted text.
+- Confirm GA4 still uses only the approved `G-VCN2J8QLMM` Measurement ID and runs only on `waterfall-wonder.com` or its `www` alias, never on local/editor or Cloudflare preview hosts.
+- Confirm site code sends no custom analytics events, advertising tags, user IDs, names, email addresses, phone numbers, booking values, or other personally identifiable information fields.
+- Review Google Analytics Enhanced Measurement and related dashboard settings before describing the collected event set. Review visitor-notice and consent needs before adding advertising features or broader tracking.
+- Confirm whether operating both Google Analytics 4 and Cloudflare Web Analytics remains intentional; Cloudflare's edge-injected beacon is controlled in the Cloudflare dashboard, not in this repository.
 
 ## Assets And SEO
 
@@ -53,6 +57,7 @@ Use this before public launch and then monthly during active booking season.
 - Confirm `dist/` was freshly generated and contains no editor, governed source, project documentation, credentials, or internal workspace files.
 - Confirm `scripts/site-data.mjs` is updated before editing repeated page metadata, page modification dates, claim/source evidence dates, or shared public URLs.
 - Confirm Search Console is connected after public launch and resubmit the sitemap after major content changes.
+- After analytics changes, verify `G-VCN2J8QLMM` in Google Tag Assistant or Analytics Realtime, and confirm local/editor and preview-host visits produce no GA4 collection requests.
 
 ## Launch Stop Conditions
 
@@ -61,3 +66,4 @@ Use this before public launch and then monthly during active booking season.
 - Stop if any page relies on stale or unverified hours, prices, fees, pet limits, review counts, attraction closures, amenity access, or policy language.
 - Stop if a blocked claim marker remains public, a failed check advanced `lastVerifiedOn`, or a volatile claim lacks claim/source-specific evidence.
 - Stop if browser QA shows text overlap, unusable mobile navigation, sticky booking-bar interference, broken images, or horizontal overflow.
+- Stop if a local/editor or preview-host page sends analytics, an unapproved measurement/tag ID appears, or site code sends a custom event or personally identifiable information field.

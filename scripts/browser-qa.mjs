@@ -220,6 +220,60 @@ async function maybeLoadPlaywright() {
   return null;
 }
 
+async function validateAnalyticsHostGating(browser) {
+  const analyticsSource = await fs.readFile(path.join(root, "analytics.js"), "utf8");
+  const scenarios = [
+    { origin: "https://waterfall-wonder.com", active: true },
+    { origin: "https://www.waterfall-wonder.com", active: true },
+    { origin: "http://127.0.0.1:4199", active: false },
+    { origin: "http://localhost:4199", active: false },
+    { origin: "https://waterfall-wonder.pages.dev", active: false },
+    { origin: "https://preview.waterfall-wonder.pages.dev", active: false },
+    { origin: "https://waterfall-wonder.com.example.test", active: false }
+  ];
+  const failures = [];
+
+  for (const scenario of scenarios) {
+    const context = await browser.newContext();
+    let googleTagRequests = 0;
+    await context.route(`${scenario.origin}/__analytics-host-gate-qa`, (route) => route.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: '<!doctype html><html><head><script async src="/analytics.js"></script></head><body>Analytics host-gate QA</body></html>'
+    }));
+    await context.route(`${scenario.origin}/analytics.js`, (route) => route.fulfill({
+      status: 200,
+      contentType: "application/javascript",
+      body: analyticsSource
+    }));
+    await context.route("https://www.googletagmanager.com/**", (route) => {
+      googleTagRequests += 1;
+      return route.abort();
+    });
+
+    const page = await context.newPage();
+    await page.goto(`${scenario.origin}/__analytics-host-gate-qa`, { waitUntil: "load", timeout: 10000 });
+    await page.waitForTimeout(250);
+    const state = await page.evaluate(() => ({
+      commands: (window.dataLayer || []).map((entry) => [entry[0], entry[1]]),
+      loaderUrl: document.querySelector("script[data-waterfall-wonder-google-tag]")?.src || null
+    }));
+    await context.close();
+
+    const configCommands = state.commands.filter(([command, value]) => command === "config" && value === "G-VCN2J8QLMM");
+    const commandNames = state.commands.map(([command]) => command);
+    if (scenario.active) {
+      if (googleTagRequests !== 1 || configCommands.length !== 1 || commandNames.join(",") !== "js,config" || state.loaderUrl !== "https://www.googletagmanager.com/gtag/js?id=G-VCN2J8QLMM") {
+        failures.push(`${scenario.origin} did not queue exactly one approved GA4 config and loader request.`);
+      }
+    } else if (googleTagRequests !== 0 || state.commands.length !== 0 || state.loaderUrl) {
+      failures.push(`${scenario.origin} attempted to initialize GA4 outside the production host allowlist.`);
+    }
+  }
+
+  return failures;
+}
+
 async function findEdge() {
   const candidates = [
     process.env.EDGE_PATH,
@@ -246,6 +300,12 @@ async function runWithPlaywright(playwright) {
     launchOptions.executablePath = path.resolve(process.env.PLAYWRIGHT_EXECUTABLE_PATH);
   }
   const browser = await playwright.chromium.launch(launchOptions);
+  const analyticsGateFailures = await validateAnalyticsHostGating(browser);
+  if (analyticsGateFailures.length) {
+    await browser.close();
+    throw new Error(`Analytics host-gating QA failed: ${analyticsGateFailures.join(" ")}`);
+  }
+  console.log("Analytics host-gating QA passed for production, local, preview, and lookalike hosts.");
   const results = [];
 
   async function collectInteractionErrors(page, file, viewport) {
@@ -481,9 +541,15 @@ async function runWithPlaywright(playwright) {
         deviceScaleFactor: 1
       });
       const errors = [];
+      const unintendedAnalyticsRequests = [];
       page.on("pageerror", (error) => errors.push(`pageerror: ${error.message}`));
       page.on("console", (message) => {
         if (message.type() === "error") errors.push(`console: ${message.text()}`);
+      });
+      page.on("request", (request) => {
+        if (/https:\/\/(?:www\.googletagmanager\.com|[^/]*google-analytics\.com)\//i.test(request.url())) {
+          unintendedAnalyticsRequests.push(request.url());
+        }
       });
 
       const filePath = path.join(root, ...pageData.file.split("/"));
@@ -540,6 +606,10 @@ async function runWithPlaywright(playwright) {
         screenshotBytes: imageStats.size,
         errors
       };
+
+      if (unintendedAnalyticsRequests.length) {
+        result.errors.push(`local browser QA sent analytics requests: ${unintendedAnalyticsRequests.join(", ")}`);
+      }
 
       result.errors.push(...await collectInteractionErrors(page, pageData.file, viewport.label));
       results.push(result);

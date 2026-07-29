@@ -15,6 +15,7 @@ const publicFiles = [
   "404.html",
   "_headers",
   "_redirects",
+  "analytics.js",
   "favicon.svg",
   "llms.txt",
   "robots.txt",

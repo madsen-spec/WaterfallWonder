@@ -1,7 +1,7 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { claimRegistry, officialSources, pages as registeredPages, propertyImageRegistry, publicDomain } from "./site-data.mjs";
+import { analytics, claimRegistry, officialSources, pages as registeredPages, propertyImageRegistry, publicDomain } from "./site-data.mjs";
 import { effectiveContentModifiedOn, loadCopyRegistry } from "./visual-copy-model.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -15,6 +15,7 @@ const requiredFiles = [
   "404.html",
   "styles.css",
   "script.js",
+  "analytics.js",
   "robots.txt",
   "llms.txt",
   "sitemap.xml",
@@ -68,6 +69,17 @@ const copyRegistry = await loadCopyRegistry().catch((error) => {
   return null;
 });
 
+const expectedAnalyticsHostnames = ["waterfall-wonder.com", "www.waterfall-wonder.com"];
+if (analytics.provider !== "Google Analytics 4") errors.push("Analytics provider must remain Google Analytics 4.");
+if (analytics.streamName !== "315 Manchester") errors.push("Analytics stream name does not match the owner-approved stream.");
+if (analytics.streamUrl !== publicDomain) errors.push("Analytics stream URL must match the configured public domain.");
+if (analytics.streamId !== "15348863484") errors.push("Analytics Stream ID does not match the owner-approved stream.");
+if (analytics.measurementId !== "G-VCN2J8QLMM") errors.push("Analytics Measurement ID does not match the owner-approved stream.");
+if (JSON.stringify(analytics.allowedHostnames) !== JSON.stringify(expectedAnalyticsHostnames)) {
+  errors.push("Analytics host allowlist must contain only the apex and www production hostnames.");
+}
+if (!isoDatePattern.test(analytics.approvedOn ?? "")) errors.push("Analytics approval date is missing or invalid.");
+
 function imageKey(reference) {
   const filename = path.basename(reference).replace(/\.(jpe?g|webp|png|gif|svg)$/i, "");
   return filename.replace(/-(800|1200|1800)$/i, "");
@@ -120,6 +132,11 @@ async function walk(directory) {
 
 function displayPath(filePath) {
   return path.relative(root, filePath).replaceAll(path.sep, "/");
+}
+
+function expectedAnalyticsReference(relativeFile) {
+  if (relativeFile === "404.html") return "/analytics.js";
+  return path.posix.relative(path.posix.dirname(relativeFile), "analytics.js") || "analytics.js";
 }
 
 function escapeRegExp(value) {
@@ -322,6 +339,21 @@ for (const file of files) {
       errors.push(`Local Visual Copy Editor instrumentation leaked into public HTML: ${rel}`);
     }
 
+    const analyticsTags = [...text.matchAll(/<script\b[^>]*\bdata-site-analytics=["']ga4["'][^>]*><\/script\s*>/gi)].map((match) => match[0]);
+    if (analyticsTags.length !== 1) {
+      errors.push(`Public page must contain exactly one governed GA4 loader; found ${analyticsTags.length} in ${rel}.`);
+    } else {
+      const analyticsTag = analyticsTags[0];
+      const sourceMatch = analyticsTag.match(/\bsrc=(?:"([^"]*)"|'([^']*)')/i);
+      const source = sourceMatch?.[1] ?? sourceMatch?.[2] ?? "";
+      const expectedSource = expectedAnalyticsReference(rel);
+      if (source !== expectedSource) errors.push(`GA4 loader has the wrong path in ${rel}: expected ${expectedSource}, found ${source || "(missing)"}.`);
+      if (!/\basync(?:\s|>)/i.test(analyticsTag)) errors.push(`GA4 loader must be non-blocking with the async attribute in ${rel}.`);
+      if (!new RegExp(`<head\\b[^>]*>\\s*${escapeRegExp(analyticsTag)}`, "i").test(text)) {
+        errors.push(`GA4 loader must be the first element after <head> in ${rel}.`);
+      }
+    }
+
     if (rel === "404.html") {
       for (const requiredRootReference of [
         'href="/favicon.svg"',
@@ -329,6 +361,7 @@ for (const file of files) {
         'href="/styles.css"',
         'href="/"',
         'href="/things-to-do-near-winona-falls/"',
+        'src="/analytics.js"',
         'src="/script.js"'
       ]) {
         if (!text.includes(requiredRootReference)) {
@@ -541,6 +574,53 @@ for (const file of files) {
       }
     }
   }
+}
+
+const analyticsRuntime = await readFile(path.join(root, "analytics.js"), "utf8").catch((error) => {
+  errors.push(`Unable to read generated analytics.js: ${error.message}`);
+  return "";
+});
+if (analyticsRuntime) {
+  const measurementIds = [...new Set(analyticsRuntime.match(/\bG-[A-Z0-9]+\b/g) ?? [])];
+  if (measurementIds.length !== 1 || measurementIds[0] !== analytics.measurementId) {
+    errors.push(`analytics.js must contain only the approved Measurement ID ${analytics.measurementId}; found ${measurementIds.join(", ") || "none"}.`);
+  }
+  for (const hostname of analytics.allowedHostnames) {
+    if (!analyticsRuntime.includes(`"${hostname}"`)) errors.push(`analytics.js is missing approved hostname gate: ${hostname}`);
+  }
+  for (const requiredRuntimeToken of [
+    "allowedHostnames.has(window.location.hostname)",
+    "https://www.googletagmanager.com/gtag/js?id=",
+    'window.gtag("js", new Date())',
+    'window.gtag("config", measurementId)'
+  ]) {
+    if (!analyticsRuntime.includes(requiredRuntimeToken)) errors.push(`analytics.js is missing required GA4 behavior: ${requiredRuntimeToken}`);
+  }
+  if ((analyticsRuntime.match(/window\.gtag\(["']config["']/g) ?? []).length !== 1) {
+    errors.push("analytics.js must configure GA4 exactly once.");
+  }
+  if (/\bgtag\s*\(\s*["']event["']|\buser_id\b|\buser_data\b|\bemail\b|\bphone_number\b/i.test(analyticsRuntime)) {
+    errors.push("analytics.js contains a custom event or personally identifiable information field.");
+  }
+  if (/\b(?:GTM|UA|AW|DC)-[A-Z0-9-]+\b|cloudflareinsights|data-cf-beacon|beacon\.min\.js|\bfbq\s*\(|tracking pixel/i.test(analyticsRuntime)) {
+    errors.push("analytics.js contains an unapproved tag, advertising destination, or tracking provider.");
+  }
+}
+
+const referencedRuntimeScripts = new Set();
+for (const [htmlFile, html] of htmlTexts) {
+  for (const scriptTag of html.matchAll(/<script\b[^>]*\bsrc=(?:"([^"]*)"|'([^']*)')[^>]*><\/script\s*>/gi)) {
+    const reference = scriptTag[1] ?? scriptTag[2] ?? "";
+    const target = localTarget(htmlFile, reference);
+    if (target && path.resolve(target) !== path.resolve(root, "analytics.js")) referencedRuntimeScripts.add(path.resolve(target));
+  }
+}
+const referencedRuntimeSource = (await Promise.all(
+  [...referencedRuntimeScripts].map((file) => readFile(file, "utf8"))
+)).join("\n");
+const nonAnalyticsRuntime = `${[...htmlTexts.values()].join("\n")}\n${referencedRuntimeSource}`;
+if (/googletagmanager|google-analytics|\bgtag\s*\(|\b(?:GTM|UA|AW|DC)-[A-Z0-9-]+\b|cloudflareinsights|data-cf-beacon|beacon\.min\.js|\bfbq\s*\(|tracking pixel/i.test(nonAnalyticsRuntime)) {
+  errors.push("Analytics or tracking code exists outside the governed analytics.js runtime.");
 }
 
 const sitemap = await readFile(path.join(root, "sitemap.xml"), "utf8");

@@ -1,10 +1,10 @@
 # Waterfall Wonder Public Content Sources
 
-Governance model updated: July 27, 2026
+Governance model updated: July 29, 2026
 
 This file tracks the public-safe sources used for visible website claims, images, review excerpts, and booking links. It is a maintenance aid for the public website package; it does not publish an exact address, coordinates, owner/vendor records, financial data, internal notes, or private workspace material.
 
-The structured source and claim ledger is generated from `scripts/site-data.mjs` into `SOURCE_LEDGER.md` and `SOURCE_LEDGER.csv`. Dates are claim/source-specific. The July 27 governance date above records the latest model change; it does **not** mean that every external source or public claim was rechecked on July 27.
+The structured source and claim ledger is generated from `scripts/site-data.mjs` into `SOURCE_LEDGER.md` and `SOURCE_LEDGER.csv`. Dates are claim/source-specific. The July 29 governance date above records the latest model change; it does **not** mean that every external source or public claim was rechecked on July 29.
 
 `lastCheckedOn` records that someone attempted a check. Advance `lastVerifiedOn` only when the exact claim in that evidence row was confirmed. A failed, blocked, or unreadable check must preserve the prior verification date and use `recheck-required` or `blocked` status.
 
@@ -23,6 +23,15 @@ Owner-confirmed facts use the separate `owner-confirmed` claim status with `owne
 - Airbnb displayed 5.0 from 58 reviews on July 27, 2026.
 - Vrbo displayed 9.8 from 159 reviews on July 27, 2026. The public site shows the 9.8 rating but not the review count.
 - No individual review excerpts are published because live Airbnb review text was not readable during this build. The July 27 owner-approved protocol permits only short excerpts copied verbatim from Airbnb during a build; otherwise quotes must be omitted. Ratings remain plain visible text and must not be added to structured data.
+
+## Analytics Governance
+
+- On July 29, 2026, the owner approved Google Analytics 4 for the `315 Manchester` web stream at `https://waterfall-wonder.com/`: Stream ID `15348863484`, Measurement ID `G-VCN2J8QLMM`.
+- Only the public Measurement ID is deployed to browsers. The numeric Stream ID is retained in `scripts/site-data.mjs` as an administrative cross-check and is not used by the Google tag.
+- The generated `analytics.js` runs only on `waterfall-wonder.com` and its `www` alias. Local Visual Copy Editor sessions, file previews, Cloudflare deployment previews, and the generated `pages.dev` address must not send GA4 events.
+- Site code initializes the default GA4 configuration and defines no custom events, advertising tags, user IDs, or personally identifiable information fields. Google Analytics dashboard settings such as Enhanced Measurement are separate and must be reviewed before describing the collected event set.
+- As verified on July 29, 2026, Cloudflare also injects its own Web Analytics beacon at the hosting layer. That service is controlled in Cloudflare rather than this source repository; confirm that operating both analytics systems remains intentional.
+- Do not add advertising destinations, remarketing, custom events, booking-form values, names, email addresses, phone numbers, or other personally identifiable information without separate owner approval and a privacy review.
 
 ## Property Photos
 

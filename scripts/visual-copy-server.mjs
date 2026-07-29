@@ -71,6 +71,7 @@ const BUILD_STEPS = Object.freeze([
 const STATIC_ROOT_FILES = new Set([
   "styles.css",
   "script.js",
+  "analytics.js",
   "favicon.svg",
   "favicon.ico",
   "site.webmanifest",

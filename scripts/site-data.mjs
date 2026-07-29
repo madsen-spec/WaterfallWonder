@@ -3,8 +3,23 @@ export const publicDomain = "https://waterfall-wonder.com/";
 // This date records a registry maintenance event only. It is not evidence that
 // any page, source, or public claim was re-verified on the same date.
 export const registryUpdatedOn = {
-  iso: "2026-07-27",
-  label: "July 27, 2026"
+  iso: "2026-07-29",
+  label: "July 29, 2026"
+};
+
+// Owner-approved Google Analytics 4 configuration. Only the public
+// Measurement ID is deployed to browsers; the numeric Stream ID is retained
+// here as an administrative cross-check. Production-host gating prevents local
+// editor sessions and Cloudflare preview deployments from entering reports.
+export const analytics = {
+  provider: "Google Analytics 4",
+  streamName: "315 Manchester",
+  streamUrl: publicDomain,
+  streamId: "15348863484",
+  measurementId: "G-VCN2J8QLMM",
+  allowedHostnames: ["waterfall-wonder.com", "www.waterfall-wonder.com"],
+  approvedOn: "2026-07-29",
+  collectionScope: "Default GA4 configuration only; no site-defined custom events, advertising tags, user IDs, or personally identifiable information fields."
 };
 
 export const bookingLinks = {

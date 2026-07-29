@@ -1,6 +1,6 @@
 # Waterfall Wonder Source and Claim Ledger
 
-Registry schema updated: July 27, 2026. This is a governance-maintenance date, not a site-wide claim-verification date.
+Registry schema updated: July 29, 2026. This is a governance-maintenance date, not a site-wide claim-verification date.
 
 Generated from `scripts/site-data.mjs`. Every external verification date below belongs to a specific source or claim/source evidence row. `lastCheckedOn` records an attempt; it does not advance `lastVerifiedOn` unless the stated claim was actually confirmed.
 
