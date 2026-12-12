@@ -4,6 +4,8 @@
   --pine: #183428;
   --moss: #314638;
   --copper: #b97942;
+  --copper-on-light: #714018;
+  --copper-on-dark: #e5ac72;
   --cream: #f5efe3;
   --paper: #fbf7ef;
   --stone: #d8d0c2;
@@ -153,6 +155,11 @@ svg {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.2rem;
   line-height: 1;
+}
+
+/* The monogram is decorative. Only the visible wordmark names the link. */
+.brand__mark:empty::before {
+  content: "W";
 }
 
 .brand__text {
@@ -312,8 +319,12 @@ svg {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(12, 15, 11, 0.72), rgba(12, 15, 11, 0.38) 46%, rgba(12, 15, 11, 0.12)),
-    linear-gradient(0deg, rgba(12, 15, 11, 0.72), rgba(12, 15, 11, 0.06) 52%, rgba(12, 15, 11, 0.28));
+    linear-gradient(90deg, rgba(12, 15, 11, .71), rgba(12, 15, 11, .62) 50%, rgba(12, 15, 11, .10) 92%),
+    linear-gradient(0deg, rgba(12, 15, 11, .63), rgba(12, 15, 11, .10) 50%, rgba(12, 15, 11, .25));
+}
+.hero .eyebrow,
+.final-cta .eyebrow {
+  color: #ffdeb5;
 }
 
 .hero__content {
@@ -370,7 +381,7 @@ h3 {
 .hero__lede {
   max-width: 680px;
   margin-bottom: 28px;
-  color: rgba(248, 241, 231, 0.88);
+  color: #fffaf4;
   font-size: 1.22rem;
 }
 
@@ -412,7 +423,7 @@ h3 {
 
 .hero__facts dt {
   margin-bottom: 6px;
-  color: rgba(248, 241, 231, 0.68);
+  color: rgba(248, 241, 231, 0.86);
   font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -512,7 +523,7 @@ h3 {
 .guest-reviews__stats span {
   display: block;
   margin-bottom: 6px;
-  color: #8f5d31;
+  color: var(--copper-on-light);
   font-size: 0.72rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -866,6 +877,8 @@ figcaption {
   font-size: 1.08rem;
 }
 
+.section--paper .wide-copy p,
+.section--cream .wide-copy p,
 .wide-copy--dark p {
   color: #514b43;
 }
@@ -1213,12 +1226,6 @@ figcaption {
   min-height: 74svh;
 }
 
-.guide-hero .hero__shade {
-  background:
-    linear-gradient(90deg, rgba(12, 15, 11, 0.76), rgba(12, 15, 11, 0.48) 52%, rgba(12, 15, 11, 0.2)),
-    linear-gradient(0deg, rgba(12, 15, 11, 0.78), rgba(12, 15, 11, 0.12) 58%, rgba(12, 15, 11, 0.34));
-}
-
 .guide-hero .hero__picture img {
   filter: brightness(0.96) saturate(1.03);
 }
@@ -1414,6 +1421,10 @@ figcaption {
   background: var(--charcoal-soft);
 }
 
+.guide-season-grid span {
+  color: var(--copper-on-dark);
+}
+
 .guide-season-grid p {
   margin: 12px 0 0;
   color: rgba(248, 241, 231, 0.74);
@@ -1440,6 +1451,10 @@ figcaption {
 .guide-related-link:focus-visible {
   background: rgba(255, 255, 255, 0.55);
   color: #70451f;
+}
+
+.guide-related-link span {
+  color: var(--copper-on-light);
 }
 
 .guide-related-link strong {
@@ -1807,7 +1822,7 @@ figcaption {
 
 .final-cta__content p:not(.eyebrow) {
   max-width: 640px;
-  color: rgba(248, 241, 231, 0.82);
+  color: #fffaf4;
   font-size: 1.1rem;
 }
 
@@ -2556,5 +2571,15 @@ figcaption {
   *::before,
   *::after {
     transition: none !important;
+  }
+}
+
+/* Keep small text readable over the full-width crop on narrow displays. */
+@media (max-width: 1150px) {
+  .hero__shade {
+    background: linear-gradient(180deg, rgba(12, 15, 11, .35), rgba(12, 15, 11, .63) 15%, rgba(12, 15, 11, .62) 62%, rgba(12, 15, 11, .40));
+  }
+  .final-cta__shade {
+    background: linear-gradient(180deg, rgba(12, 15, 11, .16), rgba(12, 15, 11, .65) 25%, rgba(12, 15, 11, .68));
   }
 }

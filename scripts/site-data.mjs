@@ -3,8 +3,8 @@ export const publicDomain = "https://waterfall-wonder.com/";
 // This date records a registry maintenance event only. It is not evidence that
 // any page, source, or public claim was re-verified on the same date.
 export const registryUpdatedOn = {
-  iso: "2026-07-29",
-  label: "July 29, 2026"
+  iso: "2026-12-12",
+  label: "December 12, 2026"
 };
 
 // Owner-approved Google Analytics 4 configuration. Only the public
@@ -40,13 +40,18 @@ export const propertyFacts = {
   alternateName: "Waterfall Wonder (Poconos)",
   location: "Saw Creek Estates, Bushkill, Pennsylvania",
   waterfall: "Winona Falls",
-  maximumOccupancy: 12,
+  // A numeric ceiling is withheld until the governing approval is reconciled.
+  maximumOccupancy: null,
+  permit: { number: "24011-R", expiresOn: "2027-01-09" },
+  petDogLimit: 2,
   bedrooms: 4,
   bathrooms: 3,
-  beds: "2 kings, 4 queens, and a queen sleeper sofa in the Loft",
+  beds: "2 kings, 4 queens and a Loft sleeper sofa",
+  ratingsObservedOn: "2026-12-12",
   airbnbRating: "5.0",
-  airbnbReviewCount: 58,
-  vrboRating: "9.8"
+  airbnbReviewCount: 70,
+  vrboRating: "9.8",
+  vrboReviewCount: 167
 };
 
 export const pages = [
@@ -54,13 +59,11 @@ export const pages = [
     file: "index.html",
     path: "",
     title: "Waterfall Wonder | Poconos Cabin Overlooking Winona Falls",
-    // The brief's supplied description is 167 characters, so this preserves
-    // its key facts while satisfying the same brief's hard 160-character gate.
-    description: "A Poconos cabin overlooking Winona Falls — covered hot tub, game room, tiki bar deck, two fireplaces, sleeps 12, dogs by approval. Book via WanderHome.",
+    description: "A four-bedroom Poconos cabin overlooking Winona Falls in Bushkill, PA. Explore the rooms, game room and decks, then check dates with WanderHome.",
     ogTitle: "Waterfall Wonder | Poconos Cabin Overlooking Winona Falls",
-    ogDescription: "A Poconos cabin overlooking Winona Falls — covered hot tub, game room, tiki bar deck, two fireplaces, sleeps 12, dogs by approval. Book via WanderHome.",
+    ogDescription: "A four-bedroom Poconos cabin overlooking Winona Falls in Bushkill, PA. Explore the rooms, game room and decks, then check dates with WanderHome.",
     ogImage: "assets/images/waterfall-wonder-og.jpg",
-    contentModifiedOn: "2026-07-27",
+    contentModifiedOn: "2026-12-12",
     changefreq: "weekly",
     priority: "1.0"
   },
@@ -72,7 +75,7 @@ export const pages = [
     ogTitle: "Things to Do Near Winona Falls & Bushkill | Waterfall Wonder",
     ogDescription: "Plan days around Waterfall Wonder: Bushkill Falls, Delaware Water Gap, Shawnee Mountain, Stroudsburg, Milford, and rainy-day backups near Bushkill, PA.",
     ogImage: "assets/images/guide-things-to-do-og.jpg",
-    contentModifiedOn: "2026-07-27",
+    contentModifiedOn: "2026-12-12",
     changefreq: "monthly",
     priority: "0.7"
   },
@@ -84,7 +87,7 @@ export const pages = [
     ogTitle: "Waterfalls Near Winona Falls | Waterfall Wonder",
     ogDescription: "See Winona Falls from Waterfall Wonder, then plan separate public waterfall outings around Bushkill and the Delaware Water Gap.",
     ogImage: "assets/images/guide-waterfalls-og.jpg",
-    contentModifiedOn: "2026-07-27",
+    contentModifiedOn: "2026-12-12",
     changefreq: "monthly",
     priority: "0.7"
   },
@@ -92,11 +95,11 @@ export const pages = [
     file: "family-fun/index.html",
     path: "family-fun/",
     title: "Family Fun Near Bushkill | Waterfall Wonder",
-    description: "Plan family time with nearby outings plus Waterfall Wonder's game room, basketball hoop, pack 'n play, high chair, pools, beach, and playgrounds.",
+    description: "Choose a family outing near Bushkill, try the game room at Waterfall Wonder and check Saw Creek access rules for community pools and playgrounds.",
     ogTitle: "Family Fun Near Bushkill | Waterfall Wonder",
-    ogDescription: "Plan family time with nearby outings plus Waterfall Wonder's game room, basketball hoop, pack 'n play, high chair, pools, beach, and playgrounds.",
+    ogDescription: "Choose a family outing near Bushkill, try the game room at Waterfall Wonder and check Saw Creek access rules for community pools and playgrounds.",
     ogImage: "assets/images/guide-family-fun-og.jpg",
-    contentModifiedOn: "2026-07-27",
+    contentModifiedOn: "2026-12-12",
     changefreq: "monthly",
     priority: "0.7"
   },
@@ -104,11 +107,11 @@ export const pages = [
     file: "winter-fun/index.html",
     path: "winter-fun/",
     title: "Winter Fun Near Bushkill | Waterfall Wonder",
-    description: "Plan a winter stay with nearby outings, a covered hot tub, radiant heat, two wood-burning fireplaces, firewood, and Saw Creek's private ski area.",
+    description: "Plan a winter trip to Bushkill with skiing, tubing, indoor outings and evenings by the fire at Waterfall Wonder. Check resort and Saw Creek access.",
     ogTitle: "Winter Fun Near Bushkill | Waterfall Wonder",
-    ogDescription: "Plan a winter stay with nearby outings, a covered hot tub, radiant heat, two wood-burning fireplaces, firewood, and Saw Creek's private ski area.",
+    ogDescription: "Plan a winter trip to Bushkill with skiing, tubing, indoor outings and evenings by the fire at Waterfall Wonder. Check resort and Saw Creek access.",
     ogImage: "assets/images/guide-winter-fun-og.jpg",
-    contentModifiedOn: "2026-07-27",
+    contentModifiedOn: "2026-12-12",
     changefreq: "monthly",
     priority: "0.7"
   },
@@ -116,11 +119,11 @@ export const pages = [
     file: "guest-guide/rainy-day-plan/index.html",
     path: "guest-guide/rainy-day-plan/",
     title: "Rainy-Day Plans Near Bushkill | Waterfall Wonder",
-    description: "Build a rainy-day plan around Waterfall Wonder's game room, covered hot tub, fireplaces, record player, and nearby indoor outings.",
+    description: "Plan a rainy day near Bushkill with indoor outings, a game of pool and a view of Winona Falls from the living room at Waterfall Wonder.",
     ogTitle: "Rainy-Day Plans Near Bushkill | Waterfall Wonder",
-    ogDescription: "Build a rainy-day plan around Waterfall Wonder's game room, covered hot tub, fireplaces, record player, and nearby indoor outings.",
+    ogDescription: "Plan a rainy day near Bushkill with indoor outings, a game of pool and a view of Winona Falls from the living room at Waterfall Wonder.",
     ogImage: "assets/images/guide-rainy-day-og.jpg",
-    contentModifiedOn: "2026-07-27",
+    contentModifiedOn: "2026-12-12",
     changefreq: "monthly",
     priority: "0.7"
   },
@@ -128,11 +131,11 @@ export const pages = [
     file: "guest-guide/sample-weekend-plan/index.html",
     path: "guest-guide/sample-weekend-plan/",
     title: "Poconos Weekend Plan | Waterfall Wonder",
-    description: "Shape a Waterfall Wonder weekend around Winona Falls views, one main outing, group meals, the hot tub, game room, fire pit, and a weather backup.",
+    description: "Plan a weekend at Waterfall Wonder with views of Winona Falls, meals together, a nearby outing and enough time to enjoy the cabin.",
     ogTitle: "Poconos Weekend Plan | Waterfall Wonder",
-    ogDescription: "Shape a Waterfall Wonder weekend around Winona Falls views, one main outing, group meals, the hot tub, game room, fire pit, and a weather backup.",
+    ogDescription: "Plan a weekend at Waterfall Wonder with views of Winona Falls, meals together, a nearby outing and enough time to enjoy the cabin.",
     ogImage: "assets/images/guide-weekend-plan-og.jpg",
-    contentModifiedOn: "2026-07-27",
+    contentModifiedOn: "2026-12-12",
     changefreq: "monthly",
     priority: "0.7"
   },
@@ -144,7 +147,7 @@ export const pages = [
     ogTitle: "Safety & Access Notes | Waterfall Wonder",
     ogDescription: "What to know before staying at Waterfall Wonder: stairs at every entrance, steep natural terrain at Winona Falls, weather, fire rules, and dog approval.",
     ogImage: "assets/images/guide-safety-access-og.jpg",
-    contentModifiedOn: "2026-07-27",
+    contentModifiedOn: "2026-12-12",
     changefreq: "monthly",
     priority: "0.75"
   },
@@ -152,11 +155,11 @@ export const pages = [
     file: "pet-friendly-poconos-cabin/index.html",
     path: "pet-friendly-poconos-cabin/",
     title: "Dog-Friendly Poconos Cabin | Waterfall Wonder",
-    description: "Dogs are welcome at Waterfall Wonder by approval through WanderHome; a per-dog fee applies, and crates, bowls, treats, and waste bags are provided.",
+    description: "Plan a stay with up to two pet dogs at Waterfall Wonder. Ask WanderHome about approval and fees, and check Saw Creek walking and access rules.",
     ogTitle: "Dog-Friendly Poconos Cabin | Waterfall Wonder",
-    ogDescription: "Dogs are welcome at Waterfall Wonder by approval through WanderHome; a per-dog fee applies, and crates, bowls, treats, and waste bags are provided.",
+    ogDescription: "Plan a stay with up to two pet dogs at Waterfall Wonder. Ask WanderHome about approval and fees, and check Saw Creek walking and access rules.",
     ogImage: "assets/images/guide-pet-friendly-og.jpg",
-    contentModifiedOn: "2026-07-27",
+    contentModifiedOn: "2026-12-12",
     changefreq: "monthly",
     priority: "0.8"
   },
@@ -164,11 +167,11 @@ export const pages = [
     file: "large-group-poconos-cabin/index.html",
     path: "large-group-poconos-cabin/",
     title: "Poconos Cabin for Groups | Waterfall Wonder",
-    description: "Plan a stay for up to 12 with 2 kings, 4 queens, a Loft sleeper sofa, 3 baths, a game room, tiki bar deck, hot tub, and flexible group spaces.",
+    description: "Plan a Poconos group stay with four bedrooms, three bathrooms, a game room and a waterfall view. Check room privacy, stairs and registration.",
     ogTitle: "Poconos Cabin for Groups | Waterfall Wonder",
-    ogDescription: "Plan a stay for up to 12 with 2 kings, 4 queens, a Loft sleeper sofa, 3 baths, a game room, tiki bar deck, hot tub, and flexible group spaces.",
+    ogDescription: "Plan a Poconos group stay with four bedrooms, three bathrooms, a game room and a waterfall view. Check room privacy, stairs and registration.",
     ogImage: "assets/images/guide-large-group-og.jpg",
-    contentModifiedOn: "2026-07-27",
+    contentModifiedOn: "2026-12-12",
     changefreq: "monthly",
     priority: "0.8"
   },
@@ -176,11 +179,11 @@ export const pages = [
     file: "sleeping-layout-poconos-cabin/index.html",
     path: "sleeping-layout-poconos-cabin/",
     title: "Sleeping Layout & Bedrooms | Waterfall Wonder, Bushkill PA",
-    description: "Where 12 guests sleep at Waterfall Wonder: 2 kings, 4 queens, a queen sleeper sofa in the Loft, and 3 bathrooms across three levels.",
+    description: "Explore four bedrooms and three bathrooms at Waterfall Wonder in Bushkill, PA. Compare the floors, shared bathrooms and open Loft and Cove.",
     ogTitle: "Sleeping Layout & Bedrooms | Waterfall Wonder, Bushkill PA",
-    ogDescription: "Where 12 guests sleep at Waterfall Wonder: 2 kings, 4 queens, a queen sleeper sofa in the Loft, and 3 bathrooms across three levels.",
+    ogDescription: "Explore four bedrooms and three bathrooms at Waterfall Wonder in Bushkill, PA. Compare the floors, shared bathrooms and open Loft and Cove.",
     ogImage: "assets/images/guide-large-group-og.jpg",
-    contentModifiedOn: "2026-07-27",
+    contentModifiedOn: "2026-12-12",
     changefreq: "monthly",
     priority: "0.8"
   },
@@ -192,7 +195,7 @@ export const pages = [
     ogTitle: "Waterfall Cabin Near Bushkill Falls | Waterfall Wonder",
     ogDescription: "Waterfall Wonder overlooks Winona Falls in Bushkill; Bushkill Falls and Delaware Water Gap waterfalls are separate public attractions to plan independently.",
     ogImage: "assets/images/guide-bushkill-falls-cabin-og.jpg",
-    contentModifiedOn: "2026-07-27",
+    contentModifiedOn: "2026-12-12",
     changefreq: "monthly",
     priority: "0.8"
   },
@@ -200,11 +203,11 @@ export const pages = [
     file: "food-drink/breweries-wineries-and-date-night/index.html",
     path: "food-drink/breweries-wineries-and-date-night/",
     title: "Food & Drink Near Bushkill | Waterfall Wonder",
-    description: "Pair a Waterfall Wonder stay with food, drink, and date-night ideas near Bushkill, then return for the hot tub, fire table, or waterfall-view deck.",
+    description: "Choose dinner, a brewery, a vineyard or a night out near Bushkill. Plan transportation and check reservations before leaving Waterfall Wonder.",
     ogTitle: "Food & Drink Near Bushkill | Waterfall Wonder",
-    ogDescription: "Pair a Waterfall Wonder stay with food, drink, and date-night ideas near Bushkill, then return for the hot tub, fire table, or waterfall-view deck.",
+    ogDescription: "Choose dinner, a brewery, a vineyard or a night out near Bushkill. Plan transportation and check reservations before leaving Waterfall Wonder.",
     ogImage: "assets/images/guide-food-drink-og.jpg",
-    contentModifiedOn: "2026-07-27",
+    contentModifiedOn: "2026-12-12",
     changefreq: "monthly",
     priority: "0.7"
   }
@@ -217,13 +220,13 @@ export const officialSources = [
     url: bookingLinks.wanderHome,
     sourceType: "booking platform",
     topic: "booking calendar, policies, guest rules, room and amenity details",
-    claims: "live booking destination, maximum occupancy, sleeping arrangement, dog-fee display, and core amenity details",
+    claims: "Booking controls, pet approval, amenities and room inventory as listed",
     pages: ["index.html", "large-group-poconos-cabin/index.html", "sleeping-layout-poconos-cabin/index.html", "pet-friendly-poconos-cabin/index.html", "guest-guide/safety-and-access-notes/index.html"],
     volatility: "high",
     verificationStatus: "verified",
-    lastCheckedOn: "2026-07-16",
-    lastVerifiedOn: "2026-07-16",
-    verificationNote: "Primary listing loaded with live date, guest, dog, and vehicle controls; it displayed up to 12 guests, the current sleeping arrangement, and the current dog-fee statement. Live price and availability were not copied into the site.",
+    lastCheckedOn: "2026-12-12",
+    lastVerifiedOn: "2026-12-12",
+    verificationNote: "Verified dates, guest inputs, contact details and room descriptions. Confirm operational status and current rules separately. A platform selector cannot establish a legal guest limit.",
     nextReview: "monthly and before public launch"
   },
   {
@@ -232,13 +235,13 @@ export const officialSources = [
     url: bookingLinks.airbnb,
     sourceType: "booking platform",
     topic: "public rating, review count, listing layout, house rules",
-    claims: "5.0 rating from 58 reviews; the earlier layout and rule snapshot remains separately dated",
+    claims: "Airbnb rating of 5.0 from 70 reviews and pet approval process",
     pages: ["index.html", "large-group-poconos-cabin/index.html", "pet-friendly-poconos-cabin/index.html"],
     volatility: "high",
     verificationStatus: "verified",
-    lastCheckedOn: "2026-07-27",
-    lastVerifiedOn: "2026-07-27",
-    verificationNote: "Primary Airbnb listing displayed 5.0 from 58 reviews. No individual review text was readable during this check, so no guest quotes were published. Other listing facts retain their claim-specific evidence dates.",
+    lastCheckedOn: "2026-12-12",
+    lastVerifiedOn: "2026-12-12",
+    verificationNote: "The public listing displayed 5.0 out of 5 and 70 reviews. Use the dated snapshot and refer readers to Airbnb for current reviews.",
     nextReview: "monthly and before public launch"
   },
   {
@@ -247,13 +250,13 @@ export const officialSources = [
     url: bookingLinks.vrbo,
     sourceType: "booking platform",
     topic: "public listing rules, fees, registration, access notes",
-    claims: "9.8 rating from 159 reviews; the earlier layout, dog-policy, and community snapshot remains separately dated",
+    claims: "Vrbo rating of 9.8 from 167 reviews and room layout",
     pages: ["index.html", "pet-friendly-poconos-cabin/index.html", "guest-guide/safety-and-access-notes/index.html"],
     volatility: "high",
     verificationStatus: "verified",
-    lastCheckedOn: "2026-07-27",
-    lastVerifiedOn: "2026-07-27",
-    verificationNote: "Primary Vrbo listing displayed a 9.8 guest rating from 159 reviews. The public site intentionally omits the Vrbo review total and all exact fee amounts. Other listing facts retain their claim-specific evidence dates.",
+    lastCheckedOn: "2026-12-12",
+    lastVerifiedOn: "2026-12-12",
+    verificationNote: "Vrbo displayed 9.8 out of 10 from 167 reviews. The public site omits the Vrbo review count. The Loft sofa size remains unconfirmed.",
     nextReview: "monthly and before public launch"
   },
   {
@@ -266,9 +269,9 @@ export const officialSources = [
     pages: ["outdoors/waterfalls-near-winona-falls/index.html", "things-to-do-near-winona-falls/index.html", "guest-guide/safety-and-access-notes/index.html"],
     volatility: "high",
     verificationStatus: "verified",
-    lastCheckedOn: "2026-07-16",
-    lastVerifiedOn: "2026-07-16",
-    verificationNote: "NPS current conditions, last updated May 21, 2026, still listed the Dingmans Falls road, visitor center, and trail closure and the annual May 1-September 30 lower Raymondskill Creek drainage closure; the Raymondskill Falls Trail is excluded from that seasonal closure.",
+    lastCheckedOn: "2026-12-12",
+    lastVerifiedOn: "2026-12-12",
+    verificationNote: "NPS lists the Dingmans Falls road, visitor center and trail closed for construction, including pedestrian access.",
     nextReview: "before publishing any waterfall or trail guidance"
   },
   {
@@ -304,16 +307,16 @@ export const officialSources = [
   {
     id: "SRC-007",
     name: "Bushkill Falls",
-    url: "https://www.visitbushkillfalls.com/",
+    url: "https://www.visitbushkillfalls.com/plan/park-hours-general-information",
     sourceType: "official attraction",
     topic: "ticketed waterfall park status, tickets, hours, trails",
     claims: "public Bushkill Falls distinction from the on-property waterfall setting",
     pages: ["outdoors/waterfalls-near-winona-falls/index.html", "waterfall-cabin-near-bushkill-falls/index.html"],
     volatility: "high",
     verificationStatus: "verified",
-    lastCheckedOn: "2026-07-16",
-    lastVerifiedOn: "2026-07-16",
-    verificationNote: "The attraction's primary site continued to publish ticket links, trails, seasonal hours, and park information. It states that hours vary and the park is closed December through March.",
+    lastCheckedOn: "2026-12-12",
+    lastVerifiedOn: "2026-12-12",
+    verificationNote: "The operator states the park is closed December through March and other hours vary with weather.",
     nextReview: "before publishing seasonal or ticket guidance"
   },
   {
@@ -480,6 +483,51 @@ export const officialSources = [
     lastVerifiedOn: "2026-07-16",
     verificationNote: "The primary site continued to identify Mount Airy as a 21-plus adult resort with casino, dining, spa, pool, and hotel offerings. Individual venue hours and availability remain live-source details.",
     nextReview: "quarterly and before recommending fixed events"
+  },
+  {
+    id: "SRC-019",
+    name: "Saw Creek Estates rules, October 2026",
+    url: "https://sawcreek.org/wp-content/uploads/2026/10/SCE_Rules_and_Regs_October_2026.pdf",
+    sourceType: "published rules",
+    topic: "Pet restrictions, amenity credentials and ski access",
+    claims: "Pet restrictions, amenity credentials and ski access",
+    pages: ["index.html", "family-fun/index.html", "winter-fun/index.html", "guest-guide/safety-and-access-notes/index.html", "pet-friendly-poconos-cabin/index.html", "large-group-poconos-cabin/index.html"],
+    volatility: "high",
+    verificationStatus: "verified",
+    lastCheckedOn: "2026-12-12",
+    lastVerifiedOn: "2026-12-12",
+    verificationNote: "Sections II.A, V.A and VII.A cover guest access, the two-dog ceiling, trail rules and ski tickets. Owner credential allocation is separate from the guest inventory.",
+    nextReview: "before publication and after a policy change"
+  },
+  {
+    id: "SRC-020",
+    name: "Saw Creek Estates rental policy",
+    url: "https://sawcreek.org/wp-content/uploads/2026/01/2026RentalPolicyupdate.pdf",
+    sourceType: "published rules",
+    topic: "Rental registration timing",
+    claims: "Rental registration timing",
+    pages: ["index.html", "guest-guide/sample-weekend-plan/index.html", "guest-guide/safety-and-access-notes/index.html", "large-group-poconos-cabin/index.html"],
+    volatility: "high",
+    verificationStatus: "verified",
+    lastCheckedOn: "2026-12-12",
+    lastVerifiedOn: "2026-12-12",
+    verificationNote: "Section 2 requires the member or agent to register the group at least two business days before the stay. Travelers should return their information earlier.",
+    nextReview: "before publication and after a policy change"
+  },
+  {
+    id: "SRC-021",
+    name: "Lehman Township Ordinance 140",
+    url: "https://www.lehmantownship.com/wp-content/uploads/2023/03/Ordinance-No.-140-2023.pdf",
+    sourceType: "published rules",
+    topic: "Rental advertising requirements",
+    claims: "Rental advertising requirements",
+    pages: ["index.html", "things-to-do-near-winona-falls/index.html", "outdoors/waterfalls-near-winona-falls/index.html", "family-fun/index.html", "winter-fun/index.html", "guest-guide/rainy-day-plan/index.html", "guest-guide/sample-weekend-plan/index.html", "guest-guide/safety-and-access-notes/index.html", "pet-friendly-poconos-cabin/index.html", "large-group-poconos-cabin/index.html", "sleeping-layout-poconos-cabin/index.html", "waterfall-cabin-near-bushkill-falls/index.html", "food-drink/breweries-wineries-and-date-night/index.html"],
+    volatility: "high",
+    verificationStatus: "verified",
+    lastCheckedOn: "2026-12-12",
+    lastVerifiedOn: "2026-12-12",
+    verificationNote: "Sections 108 and 114 cover permitted occupancy and advertising. Section 108.I requires the permit number. Reconfirm the number at renewal.",
+    nextReview: "before publication and after a policy change"
   }
 ];
 
@@ -506,28 +554,22 @@ export const claimRegistry = [
   {
     id: "CLM-002",
     stability: "owner-only",
-    claim: "The owner confirmed that maximum occupancy is 12 guests and that no public copy may state or imply a higher capacity.",
-    publicValue: "Maximum occupancy: 12 guests.",
-    status: "owner-confirmed",
-    ownerConfirmedOn: "2026-07-27",
-    ownerConfirmationNote: "The site-upgrade brief establishes 12 as the canonical maximum occupancy and overrides conflicting listing copy.",
+    claim: "The previously supplied guest ceiling is under review. Platform settings alone do not establish permitted occupancy.",
+    publicValue: "Withhold the overnight number until written confirmation. Direct group-size questions to WanderHome.",
+    status: "owner-review",
     cadence: "monthly and before public launch",
     owner: "owner / WanderHome",
     pages: ["index.html", "large-group-poconos-cabin/index.html", "sleeping-layout-poconos-cabin/index.html"],
     evidence: [
-      { sourceId: "SRC-001", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "WanderHome described a maximum of 12 guests." },
-      { sourceId: "SRC-002", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "Airbnb displayed 12 guests and a maximum of 12 including children and infants." },
-      { sourceId: "SRC-003", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "Vrbo displayed Sleeps 12." }
+      { sourceId: "SRC-021", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "Confirm the approved overnight limit from the applicable permit before advertising any count." }
     ]
   },
   {
     id: "CLM-003",
     stability: "owner-only",
-    claim: "The owner confirmed 2 king beds, 4 queen beds, a queen sleeper sofa in the Loft, and 3 bathrooms.",
-    publicValue: "2 kings, 4 queens, queen sleeper sofa in the Loft, 3 bathrooms.",
-    status: "owner-confirmed",
-    ownerConfirmedOn: "2026-07-27",
-    ownerConfirmationNote: "The site-upgrade brief supplies the canonical bed and bathroom inventory and overrides conflicting listing text.",
+    claim: "The four bedrooms, three bathrooms and Loft sleeper sofa are listed. The sofa size varies by source.",
+    publicValue: "Describe the Loft sleeper sofa without a mattress size. Keep furniture counts separate from occupancy.",
+    status: "owner-review",
     cadence: "quarterly and before changing sleeping copy",
     owner: "owner / WanderHome",
     pages: ["index.html", "large-group-poconos-cabin/index.html", "sleeping-layout-poconos-cabin/index.html"],
@@ -536,35 +578,36 @@ export const claimRegistry = [
   {
     id: "CLM-004",
     stability: "stable-property",
-    claim: "The current listing includes a covered hot tub, game room, fire pit/fireplaces, decks, and dog supplies among its core amenities.",
-    publicValue: "Covered hot tub, game room, fire features, decks, and dog supplies",
-    status: "verified",
+    claim: "The listings describe a covered hot tub, games, decks and fireplaces. Equipment and inventory need separate confirmation.",
+    publicValue: "Confirm hot tub availability and specific games before booking. Do not promise consumables or working equipment based only on listing text.",
+    status: "recheck-required",
     cadence: "quarterly and before public launch",
     owner: "owner / WanderHome",
     pages: ["index.html", "large-group-poconos-cabin/index.html", "pet-friendly-poconos-cabin/index.html"],
     evidence: [
-      { sourceId: "SRC-001", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "Core amenity list was present on the primary direct-booking page." },
-      { sourceId: "SRC-002", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "Airbnb repeated the covered hot tub, game room, fire features, decks, and dog-supply details." }
+      { sourceId: "SRC-001", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "The listing describes the hot tub, game room and cooling in four locations. It does not verify current service." },
+      { sourceId: "SRC-002", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "Airbnb lists a covered hot tub. Confirm operation separately." }
     ]
   },
   {
     id: "CLM-010",
     stability: "volatile",
-    claim: "Airbnb displayed a 5.0 rating from 58 reviews on July 27, 2026.",
-    publicValue: "5.0 / 58 reviews",
+    claim: "On December 12, 2026 Airbnb displayed 5.0 out of 5 from 70 reviews and Vrbo displayed 9.8 out of 10.",
+    publicValue: "5.0/5 · 70 reviews on Airbnb and 9.8/10 on Vrbo, dated December 12, 2026.",
     status: "verified",
     cadence: "monthly and before public launch",
     owner: "site maintainer",
     pages: ["index.html"],
-    stalePublicMarkers: ["5.0 / 52 reviews", "5.0 / 57 reviews", "across 57 Airbnb reviews"],
+    stalePublicMarkers: ["5.0 / 52 reviews", "5.0 / 57 reviews", "across 57 Airbnb reviews", "58 Airbnb reviews", "58 reviews"],
     evidence: [
-      { sourceId: "SRC-002", status: "verified", lastCheckedOn: "2026-07-27", lastVerifiedOn: "2026-07-27", note: "The primary Airbnb page displayed Rated 5.0 out of 5 from 58 reviews." }
+      { sourceId: "SRC-002", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "Airbnb showed 5.0 from 70 reviews." },
+      { sourceId: "SRC-003", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "Vrbo showed 9.8 from 167 reviews." }
     ]
   },
   {
     id: "CLM-011",
     stability: "owner-only",
-    claim: "The owner approved a verbatim-or-omit review protocol; because live Airbnb review text was not readable during this build, no individual excerpts are published.",
+    claim: "The owner approved a verbatim-or-omit review protocol. The website uses ratings and links without guest quotes.",
     publicValue: "Show verified rating text and platform links; omit guest quotes unless readable verbatim from Airbnb during the build.",
     status: "owner-confirmed",
     ownerConfirmedOn: "2026-07-27",
@@ -577,16 +620,16 @@ export const claimRegistry = [
   {
     id: "CLM-020",
     stability: "volatile",
-    claim: "Dogs are allowed only under current approval, fee, limit, and house-rule terms shown by the booking platform; the public site should refer guests to the live booking page rather than hard-code those terms.",
-    publicValue: "Dogs by approval through WanderHome; a per-dog fee applies. See the live booking page for current terms and never publish a fee amount.",
+    claim: "The community caps pet dogs at two per dwelling. Prior manager approval and a fee apply to each pet dog.",
+    publicValue: "At most two pet dogs, with prior approval and a fee per dog. Do not advertise a third pet dog.",
     status: "verified",
     cadence: "monthly and before public launch",
     owner: "WanderHome / owner",
     pages: ["index.html", "pet-friendly-poconos-cabin/index.html", "guest-guide/safety-and-access-notes/index.html"],
     evidence: [
-      { sourceId: "SRC-001", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "The direct-booking page exposed dog-count controls and a current fee statement." },
-      { sourceId: "SRC-002", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "Airbnb displayed dog vetting, a per-dog fee, and a maximum-dog term." },
-      { sourceId: "SRC-003", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "Vrbo displayed matching approval, fee, and maximum-dog wording." }
+      { sourceId: "SRC-001", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "WanderHome describes approval and a fee per pet dog. The community ceiling takes precedence over a larger selector." },
+      { sourceId: "SRC-002", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "Airbnb describes prior approval and a per-dog fee." },
+      { sourceId: "SRC-019", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "Section V.A limits dogs to two per dwelling and distinguishes non-service pet access at trails and community facilities." }
     ]
   },
   {
@@ -599,42 +642,42 @@ export const claimRegistry = [
     owner: "WanderHome / site maintainer",
     pages: ["index.html", "large-group-poconos-cabin/index.html", "sleeping-layout-poconos-cabin/index.html", "pet-friendly-poconos-cabin/index.html", "guest-guide/safety-and-access-notes/index.html"],
     evidence: [
-      { sourceId: "SRC-001", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "The primary direct-booking page loaded live booking controls and estimated-price flow." }
+      { sourceId: "SRC-001", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "WanderHome displayed a date selector, guest and pet inputs and an estimate. No relative savings or approval time is established." }
     ]
   },
   {
     id: "CLM-022",
     stability: "volatile",
-    claim: "Rental-agreement timing, registration charges, amenity-pass terms, early/late fees, and other booking charges are platform-controlled and should not be hard-coded on the public site.",
-    publicValue: "Review current terms on the booking platform.",
+    claim: "The member or agent must register the group at least two business days before arrival. Amounts and terms vary by booking channel.",
+    publicValue: "Return registration information promptly. Review total charges before booking.",
     status: "verified",
     cadence: "monthly and before public launch",
     owner: "WanderHome / Saw Creek Estates",
     pages: ["index.html", "pet-friendly-poconos-cabin/index.html", "guest-guide/safety-and-access-notes/index.html"],
     evidence: [
-      { sourceId: "SRC-002", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "Airbnb displayed current rental-agreement, community registration, pass, and fee wording." },
-      { sourceId: "SRC-003", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "Vrbo displayed current wording with channel-specific presentation differences, supporting a live-link-only public treatment." }
+      { sourceId: "SRC-020", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "Section 2 establishes the member or agent deadline." },
+      { sourceId: "SRC-001", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "WanderHome provides the guest registration process." }
     ]
   },
   {
     id: "CLM-023",
     stability: "volatile",
-    claim: "Saw Creek amenity access, schedules, passes, fees, reservations, and availability are community-controlled and subject to change.",
-    publicValue: "Saw Creek amenities are subject to current community rules and availability.",
+    claim: "Saw Creek controls credentials, hours, restrictions, availability and tickets. The physical number of working fobs provided to guests needs confirmation.",
+    publicValue: "Ask about included fobs. Extra bands require approval and may sell out. Renters need a separate lift ticket to ski.",
     status: "verified",
     cadence: "monthly and before public launch",
     owner: "Saw Creek Estates / WanderHome",
     pages: ["index.html", "guest-guide/safety-and-access-notes/index.html"],
     evidence: [
-      { sourceId: "SRC-002", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "Airbnb expressly stated HOA-controlled availability, operating hours, and reservation requirements can change." },
-      { sourceId: "SRC-003", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "Vrbo repeated that HOA-controlled amenity details are subject to change without notice." }
+      { sourceId: "SRC-019", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "Sections II.A and VII.A explain access credentials and separate lift tickets." },
+      { sourceId: "SRC-001", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "Fob quantities differ in the amenities and house rules. No count is promised." }
     ]
   },
   {
     id: "CLM-024",
     stability: "owner-only",
     claim: "Winona Falls is a natural feature, not a maintained attraction. The terrain around the falls and creek is steep, and there is no maintained path or staircase to the water.",
-    publicValue: "Enjoy Winona Falls from the house, decks, and designated areas, and follow posted guidance and house rules.",
+    publicValue: "View the falls from the house or decks. The bank is steep and there is no maintained path or staircase to the water.",
     status: "owner-confirmed",
     ownerConfirmedOn: "2026-07-27",
     ownerConfirmationNote: "The site-upgrade brief supplies the exact approved Winona Falls terrain and access language.",
@@ -646,14 +689,14 @@ export const claimRegistry = [
   {
     id: "CLM-030",
     stability: "volatile",
-    claim: "Dingmans Falls access road, visitor center, and trail remained closed for bridge replacement and trail rehabilitation when checked July 16, 2026.",
-    publicValue: "Dingmans Falls remains closure-sensitive; check NPS before visiting.",
+    claim: "Dingmans Falls access road, visitor center, and trail remained closed for bridge replacement and trail rehabilitation when checked December 12, 2026.",
+    publicValue: "Dingmans Falls is closed as of December 12, 2026. Check NPS for reopening.",
     status: "verified",
     cadence: "before every recommendation and before public launch",
     owner: "NPS / site maintainer",
     pages: ["outdoors/waterfalls-near-winona-falls/index.html", "things-to-do-near-winona-falls/index.html"],
     evidence: [
-      { sourceId: "SRC-004", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "NPS current conditions continued to list all Dingmans traffic prohibited during the closure." },
+      { sourceId: "SRC-004", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "NPS listed the access road, visitor center and trail as closed to all traffic, including pedestrians." },
       { sourceId: "SRC-005", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "The NPS place page supplied stable trail and safety context but was not used alone for closure status." }
     ]
   },
@@ -675,13 +718,13 @@ export const claimRegistry = [
     id: "CLM-032",
     stability: "volatile",
     claim: "Bushkill Falls is a separate, ticketed public attraction with seasonal and weather-dependent hours; it is not Waterfall Wonder's on-property waterfall setting.",
-    publicValue: "Bushkill Falls is a separate public attraction; check its official site for current hours and tickets.",
+    publicValue: "Bushkill Falls is separate and closes December through March. Check the operator for current hours.",
     status: "verified",
     cadence: "before seasonal publication and before public launch",
     owner: "Bushkill Falls / site maintainer",
     pages: ["outdoors/waterfalls-near-winona-falls/index.html", "waterfall-cabin-near-bushkill-falls/index.html"],
     evidence: [
-      { sourceId: "SRC-007", status: "verified", lastCheckedOn: "2026-07-16", lastVerifiedOn: "2026-07-16", note: "The attraction's official site supplied ticket links and stated that hours vary by season, day, and weather." }
+      { sourceId: "SRC-007", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "The park operator states it closes December through March." }
     ]
   },
   {
@@ -831,11 +874,9 @@ export const claimRegistry = [
   {
     id: "CLM-060",
     stability: "owner-only",
-    claim: "The owner confirmed six named sleeping spaces: the second-floor Master Bedroom has a king, en suite bathroom, and private deck with waterfall views; the second-floor open Loft has a queen plus the queen sleeper sofa, removable privacy wall, skylights, and shared use of the Master bathroom; the main-floor Deer Room has a queen and bathroom directly across; lower-level Bear and Raccoon Rooms each have a queen and the bathroom directly across; and the lower-level open Cove has a king, privacy curtains, skylights, and a bathroom nearby.",
-    publicValue: "2 kings, 4 queens, queen sleeper sofa in the Loft; six named sleeping spaces and 3 bathrooms.",
-    status: "owner-confirmed",
-    ownerConfirmedOn: "2026-07-27",
-    ownerConfirmationNote: "The site-upgrade brief supplies the canonical room names, floors, beds, bathroom relationships, privacy features, Loft sofa location, and Master deck views.",
+    claim: "Four private bedrooms span three floors. The open Loft shares the primary bathroom. The Cove has privacy curtains.",
+    publicValue: "Show the room layout without promising overnight use of the open areas or extra capacity.",
+    status: "owner-review",
     cadence: "before expanding sleeping or access guidance",
     owner: "owner",
     pages: ["index.html", "large-group-poconos-cabin/index.html", "sleeping-layout-poconos-cabin/index.html"],
@@ -914,7 +955,7 @@ export const claimRegistry = [
     id: "CLM-066",
     stability: "owner-only",
     claim: "The owner confirmed the full outdoor, game-room, interior, kitchen, dog-kit, and safety-equipment inventory supplied in the July 27 site-upgrade brief.",
-    publicValue: "Feature only the amenities listed in the approved brief; safety equipment is smoke alarms, carbon monoxide detectors, and fire extinguishers.",
+    publicValue: "Use the dated inventory as a reference. Reconfirm service, games and supplies before advertising current availability.",
     status: "owner-confirmed",
     ownerConfirmedOn: "2026-07-27",
     ownerConfirmationNote: "The site-upgrade brief is the canonical amenity inventory for this release.",
@@ -952,15 +993,26 @@ export const claimRegistry = [
   {
     id: "CLM-069",
     stability: "owner-only",
-    claim: "The living room sectional and ottomans provide flexible lounging or sleeping space but do not increase maximum occupancy above 12 guests.",
-    publicValue: "The living room sectional and ottomans give the group extra places to lounge — or crash — but maximum occupancy stays at 12 guests.",
-    status: "owner-confirmed",
-    ownerConfirmedOn: "2026-07-27",
-    ownerConfirmationNote: "The site-upgrade brief supplies the exact approved sectional sentence and occupancy limitation.",
+    claim: "Living room furniture is intended for lounging.",
+    publicValue: "Do not market the sectional or ottomans as overnight accommodation.",
+    status: "owner-review",
     cadence: "before changing capacity or sectional copy",
     owner: "owner",
     pages: ["index.html", "large-group-poconos-cabin/index.html", "sleeping-layout-poconos-cabin/index.html"],
     evidence: []
+  },
+  {
+    id: "CLM-070",
+    stability: "volatile",
+    claim: "Lehman Township requires the rental permit number on advertising. Confirm the number against the renewed certificate before January 9, 2027.",
+    publicValue: "Lehman Township short-term rental permit " + propertyFacts.permit.number,
+    status: "verified",
+    cadence: "before renewal or changing the permit number",
+    owner: "owner / WanderHome",
+    pages: pages.map((page) => page.file),
+    evidence: [
+      { sourceId: "SRC-021", status: "verified", lastCheckedOn: "2026-12-12", lastVerifiedOn: "2026-12-12", note: "Section 108.I states the advertising rule. The current identifier was checked separately against the issued permit." }
+    ]
   }
 ];
 

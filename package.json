@@ -11,9 +11,10 @@
     "validate:brief": "node scripts/validate-upgrade-brief.mjs",
     "sync": "node scripts/sync-site.mjs",
     "sources": "node scripts/generate-source-ledger.mjs",
-    "build": "node scripts/sync-site.mjs && node scripts/generate-source-ledger.mjs && node scripts/validate-visual-copy.mjs && node scripts/validate-site.mjs && node scripts/validate-upgrade-brief.mjs && node scripts/build-cloudflare.mjs",
+    "build": "node scripts/sync-site.mjs && node scripts/generate-source-ledger.mjs && node scripts/validate-visual-copy.mjs && node scripts/validate-site.mjs && node scripts/validate-upgrade-brief.mjs && node scripts/test-listing-rules.mjs && node scripts/build-cloudflare.mjs",
     "qa:browser": "node scripts/browser-qa.mjs",
-    "validate": "node scripts/validate-visual-copy.mjs && node scripts/validate-site.mjs && node scripts/validate-upgrade-brief.mjs"
+    "validate": "node scripts/validate-visual-copy.mjs && node scripts/validate-site.mjs && node scripts/validate-upgrade-brief.mjs && node scripts/test-listing-rules.mjs",
+    "test:listing": "node scripts/test-listing-rules.mjs"
   },
   "engines": {
     "node": ">=18"
