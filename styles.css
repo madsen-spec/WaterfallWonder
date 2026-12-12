@@ -3150,7 +3150,7 @@ main > .section { padding-inline: var(--gutter); }
 }
 .cabin-opening .hero__picture { z-index: -3; }
 .cabin-opening .hero__picture img { object-position: 50% 30%; }
-.cabin-opening .hero__picture[data-view="1"] img { object-position: 49% 42%; }
+.cabin-opening .hero__picture[data-view="0"] img { object-position: 49% 44%; }
 .cabin-opening .hero__picture[data-view="2"] img { object-position: 67% 65%; }
 .cabin-opening .hero__picture.is-entering { opacity: 0; z-index: -2; transition: opacity .45s ease-in-out; }
 .cabin-opening .hero__picture.is-entering.is-shown { opacity: 1; }
@@ -3253,7 +3253,7 @@ main > .section { padding-inline: var(--gutter); }
   .rating-note svg { width: 14px; }
 }
 .cabin-opening .hero__content,.scene-footer { min-width: 0; }
-.cabin-opening .hero__picture:not([data-view="0"]) ~ .hero__shade { background-color: #081c1621; }
+.cabin-opening .hero__picture[data-view="2"] ~ .hero__shade { background-color: #081c1621; }
 .feature-media picture,.waterfall-carousel,.guest-reviews__stats,.room-floor img { border-radius: 2px; box-shadow: none; }
 .section__heading--row h2 + p { margin: 15px 0 0; color: #464f44; max-width: 60ch; }
 .section__heading--row > .text-link { align-self: center; }
@@ -3306,6 +3306,31 @@ main > .section { padding-inline: var(--gutter); }
     linear-gradient(90deg,#051912df,#071510a8 36%,#0817107a 53%,transparent 80%); }
 }
 
+
+/* Leave both drops of Winona Falls in the light, clear of the wordmark. */
+@media (min-width: 701px) {
+  .cabin-opening .hero__picture[data-view="0"] {
+    width: 84%;
+    left: auto;
+    mask-image: linear-gradient(90deg, transparent, #000 32%);
+  }
+  .cabin-opening .hero__picture[data-view="0"] img { object-position: 22% 47%; }
+  .cabin-opening .hero__picture[data-view="0"] ~ .hero__shade {
+    background:
+      linear-gradient(180deg, #05170eda, #08181052 14%, transparent 32%, transparent 66%, #04140fd9),
+      linear-gradient(90deg, #06161112, #05191399 35%, #071a1342 49%, transparent 60%);
+  }
+}
+@media (max-width: 700px) {
+  .cabin-opening .hero__picture[data-view="0"] ~ .hero__shade {
+    background: linear-gradient(180deg, #03150fe0, transparent 23%, transparent 36%, #071811ab 56%, #06140fda 76%, #04120df5);
+  }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+  .cabin-opening .hero__picture[data-view="0"] ~ .hero__shade {
+    background: linear-gradient(180deg, #03150fe0, transparent 23%, #08160fa8 40%, #07150fe0 60%, #04120deb);
+  }
+}
 
 /* Guide openings. The photograph spans the introduction, leaving the
    recommendations or section links on a single independent rail below. */
