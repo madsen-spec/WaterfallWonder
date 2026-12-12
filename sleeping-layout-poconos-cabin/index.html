@@ -107,12 +107,13 @@
       <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
         <a href="/#gallery">House</a>
         <a href="/#waterfall">Waterfall</a>
-        <a href="/sleeping-layout-poconos-cabin/">Sleeping & Group Fit</a>
-        <a href="/things-to-do-near-winona-falls/">Local Guide</a>
-        <a href="/guest-guide/safety-and-access-notes/">Safety / FAQ</a>
+        <a href="/sleeping-layout-poconos-cabin/#floor-plan">Rooms &amp; baths</a>
+        <a href="/things-to-do-near-winona-falls/">Local guide</a>
+        <a href="/guest-guide/safety-and-access-notes/">Safety &amp; access</a>
+        <a href="/#contact">Contact</a>
       </nav>
-      <a class="button button--small button--light" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer" aria-label="Check Dates on WanderHome (opens in a new tab)">
-        Check Dates
+      <a class="button button--small button--light" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer" aria-label="Check dates on WanderHome (opens in a new tab)" data-guest-action="dates">
+        Check dates on WanderHome
         <svg class="button__icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
           <path d="M5 12h12M13 6l6 6-6 6"></path>
         </svg>
@@ -120,222 +121,176 @@
     </header>
 
     <main id="main">
-      <section class="hero guide-hero" id="top" aria-labelledby="hero-title">
+      <section class="hero guide-hero room-hero" id="top" aria-labelledby="hero-title">
         <picture class="hero__picture">
           <source type="image/webp" srcset="../assets/images/primary-bedroom-800.webp 800w, ../assets/images/primary-bedroom-1200.webp 1200w" sizes="100vw">
           <img src="../assets/images/primary-bedroom-1200.jpg" srcset="../assets/images/primary-bedroom-800.jpg 800w, ../assets/images/primary-bedroom-1200.jpg 1200w" sizes="100vw" width="1200" height="800" alt="Primary Bedroom at Waterfall Wonder with a king bed." fetchpriority="high" decoding="async">
         </picture>
         <div class="hero__shade" aria-hidden="true"></div>
         <div class="hero__content guide-hero__content">
-          <p class="eyebrow">Room planning</p>
-          <h1 id="hero-title">Bedrooms and Bathrooms by Floor</h1>
-          <p class="hero__lede">Four bedrooms and three bathrooms span three levels. Compare the stairs, privacy and bathroom access before choosing rooms.</p>
-          <div role="group" class="hero__actions" aria-label="Guide actions">
-            <a class="button button--primary" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer">
-              Check dates &amp; booking details
+          <p class="eyebrow">4 private bedrooms &middot; 3 bathrooms</p>
+          <h1 id="hero-title">Bedrooms by floor</h1>
+          <p class="hero__lede">The Loft and Cove are open areas. Every entrance to the cabin requires stairs.</p>
+          <div role="group" class="hero__actions" aria-label="Room planning">
+            <a class="button button--primary" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer" data-guest-action="dates">
+              Check dates on WanderHome
               <svg class="button__icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
                 <path d="M5 12h12M13 6l6 6-6 6"></path>
               </svg>
             </a>
-            <a class="button button--ghost" href="/large-group-poconos-cabin/">Large-Group Guide</a>
           </div>
-          <dl class="hero__facts guide-hero__facts" aria-label="Sleeping layout facts">
-            <div>
-              <dt>Bedrooms</dt>
-              <dd>4</dd>
-            </div>
-            <div>
-              <dt>Beds</dt>
-              <dd>2 kings, 4 queens and a Loft sleeper sofa</dd>
-            </div>
-            <div>
-              <dt>Bathrooms</dt>
-              <dd>3</dd>
-            </div>
-            <div>
-              <dt>Booking details</dt>
-              <dd>Check WanderHome</dd>
-            </div>
-          </dl>
         </div>
       </section>
 
-      <section class="section section--paper guide-overview" aria-labelledby="quick-answer">
-        <div class="guide-shell guide-shell--intro">
-          <div>
-            <p class="eyebrow eyebrow--dark">The quick answer</p>
-            <h2 id="quick-answer">Start with the four bedrooms.</h2>
-            <p>The primary bedroom is upstairs, the Deer Room is on the main floor and the Bear and Raccoon rooms are downstairs.</p>
-            <p>The Loft and Cove are open areas. Confirm the overnight limit and permitted sleeping arrangements with WanderHome before booking.</p>
+      <section class="section section--paper room-plan" id="floor-plan" aria-labelledby="quick-answer" tabindex="-1">
+        <div class="guide-shell">
+          <h2 id="quick-answer">Who shares a bathroom?</h2>
+          <p>Choose a floor to see photos.</p>
+          <table class="room-plan__table">
+            <caption class="visually-hidden">Bedrooms, open areas and bathroom access on each floor</caption>
+            <thead>
+              <tr>
+                <th scope="col">Floor</th>
+                <th scope="col">Beds</th>
+                <th scope="col">Bathroom</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="#upstairs">Upstairs</a></th>
+                <td><p><strong>Primary</strong> &middot; King</p><p>Open Loft &middot; Queen and sleeper sofa</p></td>
+                <td>In the primary bedroom, shared with the Loft</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#main-floor">Main floor</a></th>
+                <td><p><strong>Deer</strong> &middot; Queen</p></td>
+                <td>Across from Deer</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#lower-level">Lower level</a></th>
+                <td><p><strong>Bear and Raccoon</strong> &middot; One queen each</p><p>Open Cove &middot; King</p></td>
+                <td>Across from both bedrooms, near the Cove</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="room-plan__note">The cabin has 2 kings, 4 queens and a Loft sleeper sofa. Confirm the overnight limit and sleeping arrangements with WanderHome in writing before assigning beds.</p>
+          <div class="room-plan__links">
+            <a href="/#gallery">View the cabin gallery</a>
+            <a href="/guest-guide/safety-and-access-notes/">Check stairs and access</a>
           </div>
-          <aside class="guide-note" aria-label="Guide review note">
-            <strong>Plan for the whole group</strong>
-            <p>The Loft shares the bathroom in the primary bedroom. Factor that shared access into your room choices.</p>
-          </aside>
         </div>
       </section>
 
-      <section class="section section--cream guide-list" aria-labelledby="sleeping-title">
-        <div class="section__heading">
-          <p class="eyebrow eyebrow--dark">Room-by-room layout</p>
-          <h2 id="sleeping-title">Four bedrooms and two open areas.</h2>
-          <p>The photos show the furniture and privacy features on each floor. Check the approved sleeping arrangements with WanderHome before including the Loft or Cove in your plans.</p>
-        </div>
-        <div role="group" class="guide-card-grid" aria-label="Sleeping area photo guide">
-          <article class="guide-card">
-            <figure class="guide-card__media">
-              <picture class="guide-card__picture">
-                <source type="image/webp" srcset="../assets/images/primary-bedroom-800.webp 800w, ../assets/images/primary-bedroom-1200.webp 1200w" sizes="100vw">
-                <img src="../assets/images/primary-bedroom-1200.jpg" srcset="../assets/images/primary-bedroom-800.jpg 800w, ../assets/images/primary-bedroom-1200.jpg 1200w" sizes="100vw" width="1200" height="800" alt="Primary Bedroom at Waterfall Wonder with a king bed." loading="lazy" decoding="async">
+      <section class="section section--cream room-floor" id="upstairs" aria-labelledby="sleeping-title" tabindex="-1">
+        <div class="guide-shell">
+          <div class="room-floor__head">
+            <h2 id="sleeping-title">Upstairs</h2>
+            <a href="#floor-plan">Compare floors</a>
+          </div>
+          <p>The primary bedroom opens onto a private deck overlooking the waterfall. The Loft has a removable privacy wall and shares the bathroom inside the primary bedroom.</p>
+          <div class="room-floor__photos">
+            <figure>
+              <picture>
+                <source type="image/webp" srcset="../assets/images/primary-bedroom-800.webp 800w, ../assets/images/primary-bedroom-1200.webp 1200w" sizes="(max-width: 680px) 100vw, 33vw">
+                <img src="../assets/images/primary-bedroom-1200.jpg" srcset="../assets/images/primary-bedroom-800.jpg 800w, ../assets/images/primary-bedroom-1200.jpg 1200w" sizes="(max-width: 680px) 100vw, 33vw" width="1200" height="800" alt="King bed beside the glass doors to the primary bedroom deck." loading="lazy" decoding="async">
               </picture>
+              <figcaption><strong>Primary bedroom</strong><span>Private bedroom &middot; King</span></figcaption>
             </figure>
-            <div class="guide-card__meta">
-              <span>Second floor</span>
-              <span>Bedroom</span>
-            </div>
-            <h3>Primary Bedroom &middot; King</h3>
-            <p>The Primary Bedroom has a king bed, an en suite bathroom, and a private deck with waterfall views.</p>
-          </article>
-          <article class="guide-card">
-            <figure class="guide-card__media">
-              <picture class="guide-card__picture">
-                <source type="image/webp" srcset="../assets/images/bear-bedroom-800.webp 800w, ../assets/images/bear-bedroom-1200.webp 1200w" sizes="100vw">
-                <img src="../assets/images/bear-bedroom-1200.jpg" srcset="../assets/images/bear-bedroom-800.jpg 800w, ../assets/images/bear-bedroom-1200.jpg 1200w" sizes="100vw" width="1200" height="800" alt="Bear Room at Waterfall Wonder with a queen bed." loading="lazy" decoding="async">
+            <figure>
+              <picture>
+                <source type="image/webp" srcset="../assets/images/loft-sleeping-area-800.webp 800w, ../assets/images/loft-sleeping-area-1200.webp 1200w" sizes="(max-width: 680px) 50vw, 33vw">
+                <img src="../assets/images/loft-sleeping-area-1200.jpg" srcset="../assets/images/loft-sleeping-area-800.jpg 800w, ../assets/images/loft-sleeping-area-1200.jpg 1200w" sizes="(max-width: 680px) 50vw, 33vw" width="1200" height="800" alt="Queen bed beside the railing in the open Loft." loading="lazy" decoding="async">
               </picture>
+              <figcaption><strong>Loft</strong><span>Open area &middot; Queen and sleeper sofa</span></figcaption>
             </figure>
-            <div class="guide-card__meta">
-              <span>Lower level</span>
-              <span>Bedroom</span>
-            </div>
-            <h3>Bear Room &middot; Queen</h3>
-            <p>The Bear Room has a queen bed. The lower-level bathroom is directly across from the room.</p>
-          </article>
-          <article class="guide-card">
-            <figure class="guide-card__media">
-              <picture class="guide-card__picture">
-                <source type="image/webp" srcset="../assets/images/deer-bedroom-800.webp 800w, ../assets/images/deer-bedroom-1200.webp 1200w" sizes="100vw">
-                <img src="../assets/images/deer-bedroom-1200.jpg" srcset="../assets/images/deer-bedroom-800.jpg 800w, ../assets/images/deer-bedroom-1200.jpg 1200w" sizes="100vw" width="1200" height="800" alt="Deer Room at Waterfall Wonder with a queen bed." loading="lazy" decoding="async">
+            <figure>
+              <picture>
+                <source type="image/webp" srcset="../assets/images/primary-bathroom-shower-800.webp 800w, ../assets/images/primary-bathroom-shower-1200.webp 1200w" sizes="(max-width: 680px) 50vw, 33vw">
+                <img src="../assets/images/primary-bathroom-shower-1200.jpg" srcset="../assets/images/primary-bathroom-shower-800.jpg 800w, ../assets/images/primary-bathroom-shower-1200.jpg 1200w" sizes="(max-width: 680px) 50vw, 33vw" width="1200" height="800" alt="Glass shower and white tile in the upstairs bathroom." loading="lazy" decoding="async">
               </picture>
+              <figcaption><strong>En suite bathroom</strong><span>Shared with the Loft</span></figcaption>
             </figure>
-            <div class="guide-card__meta">
-              <span>Main floor</span>
-              <span>Bedroom</span>
-            </div>
-            <h3>Deer Room &middot; Queen</h3>
-            <p>The Deer Room has a queen bed. The main-floor bathroom is directly across from the room.</p>
-          </article>
-          <article class="guide-card">
-            <figure class="guide-card__media">
-              <picture class="guide-card__picture">
-                <source type="image/webp" srcset="../assets/images/raccoon-bedroom-800.webp 800w, ../assets/images/raccoon-bedroom-1200.webp 1200w" sizes="100vw">
-                <img src="../assets/images/raccoon-bedroom-1200.jpg" srcset="../assets/images/raccoon-bedroom-800.jpg 800w, ../assets/images/raccoon-bedroom-1200.jpg 1200w" sizes="100vw" width="1200" height="800" alt="Raccoon Room at Waterfall Wonder with a queen bed." loading="lazy" decoding="async">
-              </picture>
-            </figure>
-            <div class="guide-card__meta">
-              <span>Lower level</span>
-              <span>Bedroom</span>
-            </div>
-            <h3>Raccoon Room &middot; Queen</h3>
-            <p>The Raccoon Room has a queen bed. The lower-level bathroom is directly across from the room.</p>
-          </article>
-          <article class="guide-card">
-            <figure class="guide-card__media">
-              <picture class="guide-card__picture">
-                <source type="image/webp" srcset="../assets/images/cove-sleeping-area-800.webp 800w, ../assets/images/cove-sleeping-area-1200.webp 1200w" sizes="100vw">
-                <img src="../assets/images/cove-sleeping-area-1200.jpg" srcset="../assets/images/cove-sleeping-area-800.jpg 800w, ../assets/images/cove-sleeping-area-1200.jpg 1200w" sizes="100vw" width="1200" height="800" alt="Open Cove area at Waterfall Wonder with a king bed." loading="lazy" decoding="async">
-              </picture>
-            </figure>
-            <div class="guide-card__meta">
-              <span>Lower level</span>
-              <span>Open area</span>
-            </div>
-            <h3>Cove &middot; Lower level</h3>
-            <p>WanderHome lists this king bed in the game room. Privacy curtains separate the open Cove, and the downstairs bathroom is nearby.</p>
-          </article>
-          <article class="guide-card">
-            <figure class="guide-card__media">
-              <picture class="guide-card__picture">
-                <source type="image/webp" srcset="../assets/images/loft-sleeping-area-800.webp 800w, ../assets/images/loft-sleeping-area-1200.webp 1200w" sizes="100vw">
-                <img src="../assets/images/loft-sleeping-area-1200.jpg" srcset="../assets/images/loft-sleeping-area-800.jpg 800w, ../assets/images/loft-sleeping-area-1200.jpg 1200w" sizes="100vw" width="1200" height="800" alt="Open Loft area at Waterfall Wonder with a queen bed." loading="lazy" decoding="async">
-              </picture>
-            </figure>
-            <div class="guide-card__meta">
-              <span>Second floor</span>
-              <span>Open area</span>
-            </div>
-            <h3>Loft &middot; Upstairs</h3>
-            <p>The open Loft has a queen bed, a sleeper sofa, skylights and a removable privacy wall. It shares the primary bedroom bathroom.</p>
-          </article>
+          </div>
         </div>
       </section>
 
-      <section class="section section--dark guide-seasonal" aria-labelledby="assignment-title">
-        <div class="wide-copy">
-          <p class="eyebrow">Before arrival</p>
-          <h2 id="assignment-title">Decide these four things before the cars pull in.</h2>
-        </div>
-        <div class="guide-season-grid">
-          <article>
-            <span>Sleeping</span>
-            <p>Start with the four bedrooms. Confirm the guest count and room arrangements with WanderHome before assigning beds.</p>
-          </article>
-          <article>
-            <span>Bathrooms</span>
-            <p>The Loft shares the primary bathroom upstairs. The Deer Room faces the main-floor bathroom. The Bear and Raccoon rooms face the downstairs bathroom near the Cove.</p>
-          </article>
-          <article>
-            <span>Access</span>
-            <p>The home has numerous interior and exterior steps, every entrance requires stairs, and the property is not suitable for guests with mobility impairments. There is no step-free entrance.</p>
-          </article>
-          <article>
-            <span>Privacy</span>
-            <p>The removable wall in the Loft and the curtains in the Cove offer less privacy than a bedroom door.</p>
-          </article>
+      <section class="section section--paper room-floor" id="main-floor" aria-labelledby="logistics-title" tabindex="-1">
+        <div class="guide-shell">
+          <div class="room-floor__head">
+            <h2 id="logistics-title">Main floor</h2>
+            <a href="#floor-plan">Compare floors</a>
+          </div>
+          <p>The Deer Room is the only bedroom on the main floor. The bathroom is across the hall. Getting to the main floor from outside requires stairs.</p>
+          <div class="room-floor__photos">
+            <figure>
+              <picture>
+                <source type="image/webp" srcset="../assets/images/deer-bedroom-800.webp 800w, ../assets/images/deer-bedroom-1200.webp 1200w" sizes="(max-width: 680px) 100vw, 33vw">
+                <img src="../assets/images/deer-bedroom-1200.jpg" srcset="../assets/images/deer-bedroom-800.jpg 800w, ../assets/images/deer-bedroom-1200.jpg 1200w" sizes="(max-width: 680px) 100vw, 33vw" width="1200" height="800" alt="Queen bed, deer artwork and two windows in the Deer Room." loading="lazy" decoding="async">
+              </picture>
+              <figcaption><strong>Deer Room</strong><span>Private bedroom &middot; Queen</span></figcaption>
+            </figure>
+            <figure>
+              <picture>
+                <source type="image/webp" srcset="../assets/images/main-floor-bathroom-shower-800.webp 800w, ../assets/images/main-floor-bathroom-shower-1200.webp 1200w" sizes="(max-width: 680px) 50vw, 33vw">
+                <img src="../assets/images/main-floor-bathroom-shower-1200.jpg" srcset="../assets/images/main-floor-bathroom-shower-800.jpg 800w, ../assets/images/main-floor-bathroom-shower-1200.jpg 1200w" sizes="(max-width: 680px) 50vw, 33vw" width="1200" height="800" alt="Gray tiled shower and vanity in the main-floor bathroom." loading="lazy" decoding="async">
+              </picture>
+              <figcaption><strong>Main bathroom</strong><span>Across from the Deer Room</span></figcaption>
+            </figure>
+            <figure>
+              <picture>
+                <source type="image/webp" srcset="../assets/images/driveway-arrival-parking-800.webp 800w, ../assets/images/driveway-arrival-parking-1200.webp 1200w" sizes="(max-width: 680px) 50vw, 33vw">
+                <img src="../assets/images/driveway-arrival-parking-1200.jpg" srcset="../assets/images/driveway-arrival-parking-800.jpg 800w, ../assets/images/driveway-arrival-parking-1200.jpg 1200w" sizes="(max-width: 680px) 50vw, 33vw" width="1200" height="800" alt="Outdoor steps leading up from the driveway at the cabin." loading="lazy" decoding="async">
+              </picture>
+              <figcaption><strong>Arrival from the driveway</strong><span>Stairs at every entrance</span></figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
-      <section class="section section--cream guide-list" aria-labelledby="logistics-title">
-        <div class="section__heading">
-          <p class="eyebrow eyebrow--dark">Bathrooms and access</p>
-          <h2 id="logistics-title">Know which bathroom serves each floor.</h2>
-          <p>The primary bedroom shares its en suite bathroom with the Loft, the main-floor bathroom is across from the Deer Room, and the lower-level bathroom is across from the Bear and Raccoon rooms and near the Cove.</p>
-        </div>
-        <div role="group" class="photo-proof-grid" aria-label="Bathroom and arrival photo preview">
-          <figure class="photo-proof-card">
-            <picture>
-              <source type="image/webp" srcset="../assets/images/primary-bathroom-shower-800.webp 800w, ../assets/images/primary-bathroom-shower-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 33vw">
-              <img src="../assets/images/primary-bathroom-shower-1200.jpg" srcset="../assets/images/primary-bathroom-shower-800.jpg 800w, ../assets/images/primary-bathroom-shower-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" width="1200" height="800" alt="Bathroom interior at Waterfall Wonder." loading="lazy" decoding="async">
-            </picture>
-            <figcaption><strong>Primary en suite bathroom</strong><span>Also shared with the Loft</span></figcaption>
-          </figure>
-          <figure class="photo-proof-card">
-            <picture>
-              <source type="image/webp" srcset="../assets/images/main-floor-bathroom-shower-800.webp 800w, ../assets/images/main-floor-bathroom-shower-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 33vw">
-              <img src="../assets/images/main-floor-bathroom-shower-1200.jpg" srcset="../assets/images/main-floor-bathroom-shower-800.jpg 800w, ../assets/images/main-floor-bathroom-shower-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" width="1200" height="800" alt="Bathroom interior at Waterfall Wonder." loading="lazy" decoding="async">
-            </picture>
-            <figcaption><strong>Main-floor bathroom</strong><span>Across from the Deer Room</span></figcaption>
-          </figure>
-          <figure class="photo-proof-card">
-            <picture>
-              <source type="image/webp" srcset="../assets/images/lower-level-bathroom-tub-800.webp 800w, ../assets/images/lower-level-bathroom-tub-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 33vw">
-              <img src="../assets/images/lower-level-bathroom-tub-1200.jpg" srcset="../assets/images/lower-level-bathroom-tub-800.jpg 800w, ../assets/images/lower-level-bathroom-tub-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" width="1200" height="800" alt="Bathroom interior at Waterfall Wonder." loading="lazy" decoding="async">
-            </picture>
-            <figcaption><strong>Lower-level bathroom</strong><span>Across from Bear and Raccoon; near the Cove</span></figcaption>
-          </figure>
-          <figure class="photo-proof-card">
-            <picture>
-              <source type="image/webp" srcset="../assets/images/driveway-arrival-parking-800.webp 800w, ../assets/images/driveway-arrival-parking-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 33vw">
-              <img src="../assets/images/driveway-arrival-parking-1200.jpg" srcset="../assets/images/driveway-arrival-parking-800.jpg 800w, ../assets/images/driveway-arrival-parking-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 33vw" width="1200" height="800" alt="Driveway and arrival area at Waterfall Wonder." loading="lazy" decoding="async">
-            </picture>
-            <figcaption><strong>Exterior arrival area</strong><span>Every entrance requires steps</span></figcaption>
-          </figure>
+      <section class="section section--cream room-floor" id="lower-level" aria-labelledby="assignment-title" tabindex="-1">
+        <div class="guide-shell">
+          <div class="room-floor__head">
+            <h2 id="assignment-title">Lower level</h2>
+            <a href="#floor-plan">Compare floors</a>
+          </div>
+          <p>The Bear and Raccoon rooms each have their own door. The Cove is an open area in the game room with privacy curtains. All three share the downstairs bathroom.</p>
+          <div class="room-floor__photos room-floor__photos--four">
+            <figure>
+              <picture>
+                <source type="image/webp" srcset="../assets/images/bear-bedroom-800.webp 800w, ../assets/images/bear-bedroom-1200.webp 1200w" sizes="(max-width: 680px) 50vw, 25vw">
+                <img src="../assets/images/bear-bedroom-1200.jpg" srcset="../assets/images/bear-bedroom-800.jpg 800w, ../assets/images/bear-bedroom-1200.jpg 1200w" sizes="(max-width: 680px) 50vw, 25vw" width="1200" height="800" alt="Queen bed and a bench against the green accent wall in the Bear Room." loading="lazy" decoding="async">
+              </picture>
+              <figcaption><strong>Bear Room</strong><span>Private bedroom &middot; Queen</span></figcaption>
+            </figure>
+            <figure>
+              <picture>
+                <source type="image/webp" srcset="../assets/images/raccoon-bedroom-800.webp 800w, ../assets/images/raccoon-bedroom-1200.webp 1200w" sizes="(max-width: 680px) 50vw, 25vw">
+                <img src="../assets/images/raccoon-bedroom-1200.jpg" srcset="../assets/images/raccoon-bedroom-800.jpg 800w, ../assets/images/raccoon-bedroom-1200.jpg 1200w" sizes="(max-width: 680px) 50vw, 25vw" width="1200" height="800" alt="Queen bed, bench and blue accent wall in the Raccoon Room." loading="lazy" decoding="async">
+              </picture>
+              <figcaption><strong>Raccoon Room</strong><span>Private bedroom &middot; Queen</span></figcaption>
+            </figure>
+            <figure>
+              <picture>
+                <source type="image/webp" srcset="../assets/images/cove-sleeping-area-800.webp 800w, ../assets/images/cove-sleeping-area-1200.webp 1200w" sizes="(max-width: 680px) 50vw, 25vw">
+                <img src="../assets/images/cove-sleeping-area-1200.jpg" srcset="../assets/images/cove-sleeping-area-800.jpg 800w, ../assets/images/cove-sleeping-area-1200.jpg 1200w" sizes="(max-width: 680px) 50vw, 25vw" width="1200" height="800" alt="King bed beside the wood-paneled wall in the Cove." loading="lazy" decoding="async">
+              </picture>
+              <figcaption><strong>Cove</strong><span>Open area &middot; King</span></figcaption>
+            </figure>
+            <figure>
+              <picture>
+                <source type="image/webp" srcset="../assets/images/lower-level-bathroom-tub-800.webp 800w, ../assets/images/lower-level-bathroom-tub-1200.webp 1200w" sizes="(max-width: 680px) 50vw, 25vw">
+                <img src="../assets/images/lower-level-bathroom-tub-1200.jpg" srcset="../assets/images/lower-level-bathroom-tub-800.jpg 800w, ../assets/images/lower-level-bathroom-tub-1200.jpg 1200w" sizes="(max-width: 680px) 50vw, 25vw" width="1200" height="800" alt="Bathtub with an overhead shower in the lower-level bathroom." loading="lazy" decoding="async">
+              </picture>
+              <figcaption><strong>Downstairs bathroom</strong><span>Across from Bear and Raccoon</span></figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
       <section class="section section--paper faq" aria-labelledby="faq-title">
         <div class="section__heading">
           <p class="eyebrow eyebrow--dark">FAQ</p>
-          <h2 id="faq-title">Sleeping layout questions.</h2>
+          <h2 id="faq-title">Questions about rooms and stairs</h2>
         </div>
         <div class="faq-list">
           <details>
@@ -360,7 +315,7 @@
       <section class="section section--cream guide-related" aria-labelledby="related-title">
         <div class="section__heading">
           <p class="eyebrow eyebrow--dark">Related guides</p>
-          <h2 id="related-title">Keep the next decision close.</h2>
+          <h2 id="related-title">Plan the rest of your stay</h2>
         </div>
         <div class="guide-related-grid">
           <a class="guide-related-link" href="/large-group-poconos-cabin/">
@@ -386,16 +341,16 @@
         <div class="final-cta__shade" aria-hidden="true"></div>
         <div class="final-cta__content">
           <p class="eyebrow">Plan the stay</p>
-          <h2 id="final-cta-title">Choose rooms with the full layout in view.</h2>
-          <p>WanderHome is the live booking destination for dates, fees, policies, and pet approval.</p>
+          <h2 id="final-cta-title">Ready to choose your dates?</h2>
+          <p>Check availability, fees and pet approval with WanderHome before booking.</p>
           <div class="final-cta__actions">
-            <a class="button button--primary" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer">
-              Check dates &amp; booking details
+            <a class="button button--primary" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer" data-guest-action="dates">
+              Check dates on WanderHome
               <svg class="button__icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
                 <path d="M5 12h12M13 6l6 6-6 6"></path>
               </svg>
             </a>
-            <a class="button button--ghost" href="/large-group-poconos-cabin/">Large-Group Guide</a>
+            <a class="button button--ghost" href="/#gallery">View cabin photos</a>
           </div>
         </div>
       </section>
@@ -410,14 +365,14 @@
       </div>
       <nav aria-label="Footer links">
         <a href="/things-to-do-near-winona-falls/">Local Guide</a>
-        <a href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer">Booking details<span class="visually-hidden">; opens in a new tab</span></a>
-        <a href="https://www.airbnb.com/rooms/1322697503906414464" target="_blank" rel="noopener noreferrer">Airbnb<span class="visually-hidden">; opens in a new tab</span></a>
-        <a href="https://www.vrbo.com/4388577" target="_blank" rel="noopener noreferrer">Vrbo<span class="visually-hidden">; opens in a new tab</span></a>
+        <a href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer" data-guest-action="listing">WanderHome booking details<span class="visually-hidden">; opens in a new tab</span></a>
+        <a href="https://www.airbnb.com/rooms/1322697503906414464" target="_blank" rel="noopener noreferrer" data-guest-action="listing">Airbnb<span class="visually-hidden">; opens in a new tab</span></a>
+        <a href="https://www.vrbo.com/4388577" target="_blank" rel="noopener noreferrer" data-guest-action="listing">Vrbo<span class="visually-hidden">; opens in a new tab</span></a>
         <a href="https://www.instagram.com/winonafalls/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden">; opens in a new tab</span></a>
       </nav>
     </footer>
 
-    <a class="mobile-booking" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer">Check dates &amp; booking details<span class="visually-hidden">; opens in a new tab</span></a>
+    <a class="mobile-booking" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer" data-guest-action="dates">Check dates on WanderHome<span class="visually-hidden">; opens in a new tab</span></a>
 
     <script src="../script.js" defer></script>
   </body>

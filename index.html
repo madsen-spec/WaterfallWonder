@@ -25,13 +25,10 @@
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="manifest" href="site.webmanifest">
-    <link
-      rel="preload"
-      as="image"
-      href="assets/images/cabin-waterfall-aerial-1800.webp"
-      imagesrcset="assets/images/cabin-waterfall-aerial-800.webp 800w, assets/images/cabin-waterfall-aerial-1200.webp 1200w, assets/images/cabin-waterfall-aerial-1800.webp 1800w"
-      imagesizes="100vw"
-      type="image/webp">
+    <link rel="preload" as="image" type="image/webp"
+      href="assets/images/carousel-window-waterfall-view-1200.webp"
+      imagesrcset="assets/images/carousel-window-waterfall-view-800.webp 800w, assets/images/carousel-window-waterfall-view-1200.webp 1200w"
+      imagesizes="(max-width: 760px) 100vw, 56vw" fetchpriority="high">
     <link rel="stylesheet" href="styles.css">
 
     <script type="application/ld+json">
@@ -186,7 +183,7 @@
       }
     </script>
   </head>
-  <body>
+  <body class="property-home">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" data-header>
@@ -202,12 +199,13 @@
       <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
         <a href="/#gallery">House</a>
         <a href="/#waterfall">Waterfall</a>
-        <a href="/sleeping-layout-poconos-cabin/">Sleeping & Group Fit</a>
-        <a href="/things-to-do-near-winona-falls/">Local Guide</a>
-        <a href="/guest-guide/safety-and-access-notes/">Safety / FAQ</a>
+        <a href="/sleeping-layout-poconos-cabin/#floor-plan">Rooms &amp; baths</a>
+        <a href="/things-to-do-near-winona-falls/">Local guide</a>
+        <a href="/guest-guide/safety-and-access-notes/">Safety &amp; access</a>
+        <a href="/#contact">Contact</a>
       </nav>
-      <a class="button button--small button--light" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer" aria-label="Check Dates on WanderHome (opens in a new tab)">
-        Check Dates
+      <a class="button button--small button--light" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer" aria-label="Check dates on WanderHome (opens in a new tab)" data-guest-action="dates">
+        Check dates on WanderHome
         <svg class="button__icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
           <path d="M5 12h12M13 6l6 6-6 6"></path>
         </svg>
@@ -215,64 +213,226 @@
     </header>
 
     <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title">
+      <section class="hero cabin-opening" id="top" aria-labelledby="hero-title">
         <picture class="hero__picture">
-          <source
-            type="image/webp"
-            srcset="assets/images/cabin-waterfall-aerial-800.webp 800w, assets/images/cabin-waterfall-aerial-1200.webp 1200w, assets/images/cabin-waterfall-aerial-1800.webp 1800w"
-            sizes="100vw">
-          <img
-            src="assets/images/cabin-waterfall-aerial-1800.jpg"
-            srcset="assets/images/cabin-waterfall-aerial-800.jpg 800w, assets/images/cabin-waterfall-aerial-1200.jpg 1200w, assets/images/cabin-waterfall-aerial-1800.jpg 1800w"
-            sizes="100vw"
-            width="1800"
-            height="1200"
-            alt="Aerial view of Waterfall Wonder overlooking Winona Falls and Saw Creek in the Poconos."
-            fetchpriority="high"
-            decoding="async">
+          <source type="image/webp" srcset="assets/images/carousel-window-waterfall-view-800.webp 800w, assets/images/carousel-window-waterfall-view-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 56vw">
+          <img src="assets/images/carousel-window-waterfall-view-1200.jpg"
+            srcset="assets/images/carousel-window-waterfall-view-800.jpg 800w, assets/images/carousel-window-waterfall-view-1200.jpg 1200w"
+            sizes="(max-width: 760px) 100vw, 56vw" width="1200" height="800"
+            alt="Winona Falls through the trees, seen from a window inside the cabin." fetchpriority="high" decoding="async">
         </picture>
-        <div class="hero__shade" aria-hidden="true"></div>
         <div class="hero__content">
-          <p class="eyebrow">Saw Creek Estates &middot; Bushkill, Pennsylvania</p>
-          <h1 id="hero-title">Waterfall Wonder</h1>
-          <p class="hero__lede">Watch Winona Falls from the living room windows or the deck of this four-bedroom Poconos cabin. Gather around the stone fireplace or play a game of pool downstairs.</p>
-          <div role="group" class="hero__actions" aria-label="Booking options">
-            <a class="button button--primary" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer">
-              Check dates &amp; booking details
-              <span class="visually-hidden"> with WanderHome; opens in a new tab</span>
+          <p class="eyebrow">Bushkill, PA &middot; Pocono Mountains</p>
+          <h1 id="hero-title">Waterfall <span>Wonder</span></h1>
+          <p class="hero__lede">Watch Winona Falls from the living room or the deck of this four-bedroom cabin in Saw Creek Estates.</p>
+          <div class="hero__actions" role="group" aria-label="Check dates or contact the manager">
+            <a class="button button--primary" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer" data-guest-action="dates">
+              Check dates on WanderHome
               <svg class="button__icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
-                <path d="M5 12h12M13 6l6 6-6 6"></path>
+                <path d="M5 19L19 5M6 5h13v13"></path>
               </svg>
+              <span class="visually-hidden"> (opens in a new tab)</span>
             </a>
-            <a class="button button--ghost" href="#gallery">View the House</a>
+            <a class="ask-link" href="#contact">Ask a question</a>
           </div>
-          <dl class="hero__facts" aria-label="Property highlights">
-            <div>
-              <dt>Bedrooms</dt>
-              <dd>4</dd>
+          <a class="rating-note" href="#reviews">
+            <span class="rating-note__scores"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 1 3.2 7 7.8.9-5.8 5.4 1.5 7.7-6.7-3.8L5.3 22l1.5-7.7L1 8.9 8.8 8z"></path></svg>Airbnb 5.0/5 &nbsp;&middot;&nbsp; Vrbo 9.8/10</span>
+            <span>Dec 12, 2026</span>
+          </a>
+        </div>
+        <a class="tour-jump" href="#gallery">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg>
+          View the house
+        </a>
+      </section>
+
+      <nav class="stay-links fit-links" id="stay" aria-label="Plan your stay">
+        <a href="/sleeping-layout-poconos-cabin/#floor-plan">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18v-7h18v7M5 11V6h14v5M3 16h18M7 11V9h4v2M13 11V9h4v2"></path></svg>
+          <span><strong>4 bedrooms, 3 baths</strong><span>Rooms by floor &rarr;</span></span>
+        </a>
+        <a href="/guest-guide/safety-and-access-notes/#quick-answer">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 20h5v-5h5v-5h5V5h5M3 12l8-8M4 4h7v7"></path></svg>
+          <span><strong>Steps at every entrance</strong><span>Access and terrain &rarr;</span></span>
+        </a>
+        <a href="/pet-friendly-poconos-cabin/">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7.6 13.5C9 10 10.2 9 12 9s3 1 4.4 4.5c1.3 1.2 3.2 3.1 2.1 5.2-1.4 2.6-4.4.5-6.5.5s-5.1 2.1-6.5-.5c-1.1-2.1.8-4 2.1-5.2ZM4 7.8a1.6 2.4 0 1 0 0 4.8 1.6 2.4 0 1 0 0-4.8M9 2.5a1.6 2.4 0 1 0 0 4.8 1.6 2.4 0 1 0 0-4.8M15 2.5a1.6 2.4 0 1 0 0 4.8 1.6 2.4 0 1 0 0-4.8M20 7.8a1.6 2.4 0 1 0 0 4.8 1.6 2.4 0 1 0 0-4.8"></path></svg>
+          <span><strong>Dogs by approval</strong><span>Fees and rules &rarr;</span></span>
+        </a>
+      </nav>
+
+      <section class="section section--paper gallery cabin-tour" id="gallery" aria-labelledby="gallery-title">
+        <div class="tour-heading">
+          <h2 id="gallery-title">Inside and out</h2>
+          <a class="text-link" href="#waterfall">More of the falls &darr;</a>
+        </div>
+        <div class="gallery-grid tour-preview">
+          <figure class="gallery-item">
+            <button class="gallery-button" type="button" data-full="assets/images/exterior-dusk-decks-1200.jpg" data-caption="Exterior decks glowing at dusk." aria-label="Open exterior deck photo">
+              <picture>
+                <source type="image/webp" srcset="assets/images/exterior-dusk-decks-800.webp 800w, assets/images/exterior-dusk-decks-1200.webp 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px">
+                <img src="assets/images/exterior-dusk-decks-1200.jpg" srcset="assets/images/exterior-dusk-decks-800.jpg 800w, assets/images/exterior-dusk-decks-1200.jpg 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px" width="1200" height="800" alt="Exterior decks of the Poconos cabin glowing at dusk." loading="lazy" decoding="async">
+              </picture>
+            </button>
+            <figcaption>The cabin at dusk</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <button class="gallery-button" type="button" data-full="assets/images/living-room-window-wall-1200.jpg" data-caption="Living room window wall and stone fireplace at Waterfall Wonder." aria-label="Open living room photo">
+              <picture>
+                <source type="image/webp" srcset="assets/images/living-room-window-wall-800.webp 800w, assets/images/living-room-window-wall-1200.webp 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px">
+                <img src="assets/images/living-room-window-wall-1200.jpg" srcset="assets/images/living-room-window-wall-800.jpg 800w, assets/images/living-room-window-wall-1200.jpg 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px" width="1200" height="800" alt="Living room with vaulted ceiling, stone fireplace, and forest-facing windows." loading="lazy" decoding="async">
+              </picture>
+            </button>
+            <figcaption>Living room</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <button class="gallery-button" type="button" data-full="assets/images/waterfall-wide-1200.jpg" data-caption="Wide view of the natural waterfall and creek." aria-label="Open waterfall wide photo">
+              <picture>
+                <source type="image/webp" srcset="assets/images/waterfall-wide-800.webp 800w, assets/images/waterfall-wide-1200.webp 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px">
+                <img src="assets/images/waterfall-wide-1200.jpg" srcset="assets/images/waterfall-wide-800.jpg 800w, assets/images/waterfall-wide-1200.jpg 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px" width="1200" height="800" alt="Wide view of Winona Falls on Saw Creek beside Waterfall Wonder." loading="lazy" decoding="async">
+              </picture>
+            </button>
+            <figcaption>Winona Falls</figcaption>
+          </figure>
+        </div>
+        <details class="tour-more">
+          <summary><span>Show all 13 photos</span><span>Show fewer photos</span></summary>
+          <div class="gallery-grid">
+            <figure class="gallery-item">
+              <button class="gallery-button" type="button" data-full="assets/images/cabin-waterfall-aerial-1800.jpg" data-caption="Aerial view of Waterfall Wonder, the surrounding forest, and the waterfall setting." aria-label="Open aerial waterfall photo">
+                <picture>
+                  <source type="image/webp" srcset="assets/images/cabin-waterfall-aerial-800.webp 800w, assets/images/cabin-waterfall-aerial-1200.webp 1200w, assets/images/cabin-waterfall-aerial-1800.webp 1800w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px">
+                  <img src="assets/images/cabin-waterfall-aerial-1200.jpg" srcset="assets/images/cabin-waterfall-aerial-800.jpg 800w, assets/images/cabin-waterfall-aerial-1200.jpg 1200w, assets/images/cabin-waterfall-aerial-1800.jpg 1800w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px" width="1200" height="800" alt="Aerial view of Waterfall Wonder overlooking Winona Falls and Saw Creek." loading="lazy" decoding="async">
+                </picture>
+              </button>
+              <figcaption>The waterfall setting</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <button class="gallery-button" type="button" data-full="assets/images/screened-deck-dining-1200.jpg" data-caption="Screened deck dining at Waterfall Wonder." aria-label="Open screened deck dining photo">
+                <picture>
+                  <source type="image/webp" srcset="assets/images/screened-deck-dining-800.webp 800w, assets/images/screened-deck-dining-1200.webp 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px">
+                  <img src="assets/images/screened-deck-dining-1200.jpg" srcset="assets/images/screened-deck-dining-800.jpg 800w, assets/images/screened-deck-dining-1200.jpg 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px" width="1200" height="800" alt="Screened deck dining area with forest views." loading="lazy" decoding="async">
+                </picture>
+              </button>
+              <figcaption>Screened dining deck</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <button class="gallery-button" type="button" data-full="assets/images/kitchen-island-1200.jpg" data-caption="Kitchen island and dining-ready prep space." aria-label="Open kitchen photo">
+                <picture>
+                  <source type="image/webp" srcset="assets/images/kitchen-island-800.webp 800w, assets/images/kitchen-island-1200.webp 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px">
+                  <img src="assets/images/kitchen-island-1200.jpg" srcset="assets/images/kitchen-island-800.jpg 800w, assets/images/kitchen-island-1200.jpg 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px" width="1200" height="800" alt="Kitchen island with modern finishes and gathering space." loading="lazy" decoding="async">
+                </picture>
+              </button>
+              <figcaption>Kitchen island</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <button class="gallery-button" type="button" data-full="assets/images/primary-bedroom-1200.jpg" data-caption="Primary bedroom at Waterfall Wonder." aria-label="Open primary bedroom photo">
+                <picture>
+                  <source type="image/webp" srcset="assets/images/primary-bedroom-800.webp 800w, assets/images/primary-bedroom-1200.webp 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px">
+                  <img src="assets/images/primary-bedroom-1200.jpg" srcset="assets/images/primary-bedroom-800.jpg 800w, assets/images/primary-bedroom-1200.jpg 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px" width="1200" height="800" alt="Primary bedroom with warm neutral bedding and forest-house styling." loading="lazy" decoding="async">
+                </picture>
+              </button>
+              <figcaption>Primary bedroom</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <button class="gallery-button" type="button" data-full="assets/images/game-room-wide-1200.jpg" data-caption="Game room with pool table and arcade-style entertainment." aria-label="Open game room photo">
+                <picture>
+                  <source type="image/webp" srcset="assets/images/game-room-wide-800.webp 800w, assets/images/game-room-wide-1200.webp 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px">
+                  <img src="assets/images/game-room-wide-1200.jpg" srcset="assets/images/game-room-wide-800.jpg 800w, assets/images/game-room-wide-1200.jpg 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px" width="1200" height="800" alt="Game room with pool table, lounge seating, and arcade-style entertainment." loading="lazy" decoding="async">
+                </picture>
+              </button>
+              <figcaption>Game room</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <button class="gallery-button" type="button" data-full="assets/images/hot-tub-exterior-1200.jpg" data-caption="Covered hot tub. Confirm availability with WanderHome before booking." aria-label="Open hot tub photo">
+                <picture>
+                  <source type="image/webp" srcset="assets/images/hot-tub-exterior-800.webp 800w, assets/images/hot-tub-exterior-1200.webp 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px">
+                  <img src="assets/images/hot-tub-exterior-1200.jpg" srcset="assets/images/hot-tub-exterior-800.jpg 800w, assets/images/hot-tub-exterior-1200.jpg 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px" width="1200" height="800" alt="Outdoor hot tub area at the Poconos cabin." loading="lazy" decoding="async">
+                </picture>
+              </button>
+              <figcaption>Hot tub · Confirm availability with WanderHome</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <button class="gallery-button" type="button" data-full="assets/images/firepit-winter-seating-1200.jpg" data-caption="Fire pit seating at Waterfall Wonder in the winter woods." aria-label="Open fire pit seating photo">
+                <picture>
+                  <source type="image/webp" srcset="assets/images/firepit-winter-seating-800.webp 800w, assets/images/firepit-winter-seating-1200.webp 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px">
+                  <img src="assets/images/firepit-winter-seating-1200.jpg" srcset="assets/images/firepit-winter-seating-800.jpg 800w, assets/images/firepit-winter-seating-1200.jpg 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px" width="1200" height="801" alt="Fire pit seating at Waterfall Wonder with chairs, blankets, and winter woods." loading="lazy" decoding="async">
+                </picture>
+              </button>
+              <figcaption>Fire pit seating</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <button class="gallery-button" type="button" data-full="assets/images/waterfall-lit-night-1200.jpg" data-caption="The Waterfall Wonder waterfall illuminated after dark." aria-label="Open illuminated waterfall night photo">
+                <picture>
+                  <img src="assets/images/waterfall-lit-night-1200.jpg" srcset="assets/images/waterfall-lit-night-800.jpg 800w, assets/images/waterfall-lit-night-1200.jpg 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px" width="1200" height="900" alt="Winona Falls illuminated at night in the forest at Waterfall Wonder." loading="lazy" decoding="async">
+                </picture>
+              </button>
+              <figcaption>The waterfall after dark</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <button class="gallery-button" type="button" data-full="assets/images/firepit-dusk-cabin-1800.jpg" data-caption="Fire pit, forest, and Waterfall Wonder glowing at dusk." aria-label="Open Waterfall Wonder fire pit dusk photo">
+                <picture>
+                  <source type="image/webp" srcset="assets/images/firepit-dusk-cabin-800.webp 800w, assets/images/firepit-dusk-cabin-1200.webp 1200w, assets/images/firepit-dusk-cabin-1800.webp 1800w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px">
+                  <img src="assets/images/firepit-dusk-cabin-1200.jpg" srcset="assets/images/firepit-dusk-cabin-800.jpg 800w, assets/images/firepit-dusk-cabin-1200.jpg 1200w, assets/images/firepit-dusk-cabin-1800.jpg 1800w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px" width="1200" height="800" alt="Fire pit glowing at dusk with Waterfall Wonder lit behind it in the forest." loading="lazy" decoding="async">
+                </picture>
+              </button>
+              <figcaption>Fire pit at dusk</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <button class="gallery-button" type="button" data-full="assets/images/deck-fire-table-dusk-1200.jpg" data-caption="Deck fire table with forest views at dusk." aria-label="Open deck fire table dusk photo">
+                <picture>
+                  <img src="assets/images/deck-fire-table-dusk-1200.jpg" srcset="assets/images/deck-fire-table-dusk-800.jpg 800w, assets/images/deck-fire-table-dusk-1200.jpg 1200w" sizes="(max-width: 700px) 94vw, (max-width: 1250px) 31vw, 395px" width="1200" height="675" alt="Fire table on a Waterfall Wonder deck at dusk with forest views." loading="lazy" decoding="async">
+                </picture>
+              </button>
+              <figcaption>Deck fire table</figcaption>
+            </figure>
+          </div>
+        </details>
+      </section>
+
+      <section class="section section--paper sleep" id="rooms" aria-labelledby="sleep-title">
+        <div class="split split--reverse">
+          <figure class="feature-media">
+            <picture>
+              <source type="image/webp" srcset="assets/images/primary-bedroom-800.webp 800w, assets/images/primary-bedroom-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw">
+              <img src="assets/images/primary-bedroom-1200.jpg" srcset="assets/images/primary-bedroom-800.jpg 800w, assets/images/primary-bedroom-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="800" alt="Primary bedroom with warm bedding at Waterfall Wonder." loading="lazy" decoding="async">
+            </picture>
+            <figcaption>The primary bedroom opens onto a private deck overlooking the falls.</figcaption>
+          </figure>
+          <div class="section__copy">
+            <p class="eyebrow eyebrow--dark">Sleeping layout</p>
+            <h2 id="sleep-title">Four bedrooms across three floors.</h2>
+            <p>The primary bedroom and open Loft share a bathroom upstairs. The Deer Room is on the main floor. The Bear and Raccoon rooms are downstairs near the open Cove.</p>
+            <div role="group" class="sleep-list" aria-label="Stay facts">
+              <div>
+                <span>Bedrooms</span>
+                <strong>4</strong>
+              </div>
+              <div>
+                <span>Beds</span>
+                <strong>2 kings, 4 queens and a Loft sleeper sofa</strong>
+              </div>
+              <div>
+                <span>Bathrooms</span>
+                <strong>3</strong>
+              </div>
+              <div>
+                <span>Pet policy</span>
+                <strong>Dogs by approval</strong>
+              </div>
             </div>
-            <div>
-              <dt>Layout</dt>
-              <dd>3 bathrooms on 3 floors</dd>
-            </div>
-            <div>
-              <dt>Setting</dt>
-              <dd>Waterfall views</dd>
-            </div>
-            <div>
-              <dt>Stay style</dt>
-              <dd>Game room, dogs by approval</dd>
-            </div>
-          </dl>
+            <p class="fine-print">Confirm the overnight limit and which spaces may be used for sleeping with WanderHome before assigning rooms.</p>
+            <a class="text-link" href="/sleeping-layout-poconos-cabin/#floor-plan">See bedrooms and shared baths by floor</a>
+          </div>
         </div>
       </section>
 
-      <section class="section section--cream guest-reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="reservation-pair">
+      <section class="section section--cream guest-reviews compact-reviews" id="reviews" aria-labelledby="reviews-title">
         <div class="guest-reviews__inner">
           <div class="guest-reviews__copy">
-            <p class="eyebrow eyebrow--dark">Guest feedback</p>
             <h2 id="reviews-title">Guest reviews</h2>
-            <p>Ratings as of December 12, 2026. Read recent reviews and see the latest scores on each booking site.</p>
+            <p>Ratings as of December 12, 2026.</p>
             <div role="group" class="guest-reviews__stats" aria-label="Platform ratings on December 12, 2026">
               <div>
                 <span>Airbnb</span>
@@ -284,64 +444,32 @@
               </div>
             </div>
             <div role="group" class="guest-reviews__links" aria-label="Read full platform reviews">
-              <a class="text-link" href="https://www.airbnb.com/rooms/1322697503906414464" target="_blank" rel="noopener noreferrer">Read Airbnb reviews</a>
-              <a class="text-link" href="https://www.vrbo.com/4388577" target="_blank" rel="noopener noreferrer">Read Vrbo reviews</a>
-            </div>
-          </div>
-
-          <div role="group" class="review-carousel review-proof" aria-label="Platform rating snapshot">
-            <div class="review-carousel__viewport">
-              <article class="review-slide is-active">
-                <picture class="review-slide__media">
-                  <img src="assets/images/waterfall-path-lamps-night-1200.jpg" srcset="assets/images/waterfall-path-lamps-night-800.jpg 800w, assets/images/waterfall-path-lamps-night-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 46vw" width="1200" height="800" alt="Evening lights along the forest near Winona Falls at Waterfall Wonder." loading="lazy" decoding="async">
-                </picture>
-                <div role="group" class="review-slide__tags" aria-label="Verified public ratings">
-                  <span>Airbnb 5.0</span>
-                  <span>Vrbo 9.8</span>
-                </div>
-              </article>
-
+              <a class="text-link" href="https://www.airbnb.com/rooms/1322697503906414464" target="_blank" rel="noopener noreferrer" data-guest-action="reviews">Read Airbnb reviews</a>
+              <a class="text-link" href="https://www.vrbo.com/4388577" target="_blank" rel="noopener noreferrer" data-guest-action="reviews">Read Vrbo reviews</a>
             </div>
           </div>
         </div>
       </section>
-
-      <section class="section section--paper intro" aria-labelledby="wanderhome-title">
+      <section class="section section--cream intro partner-booking" id="booking" aria-labelledby="wanderhome-title">
         <div class="wide-copy">
-          <p class="eyebrow eyebrow--dark">Direct booking</p>
-          <h2 id="wanderhome-title">Booking with WanderHome</h2>
-          <p>WanderHome manages Waterfall Wonder. Choose your dates and enter your group details for an estimate. Confirm your group size, review the total with taxes and fees, and read the cancellation terms before you book.</p>
+          <p class="eyebrow eyebrow--dark">Availability and rates</p>
+          <h2 id="wanderhome-title">Choose your dates</h2>
+          <p>WanderHome manages the cabin. Enter your dates and group size for a quote. Compare the full price, including taxes and fees, and the cancellation terms on each booking site.</p>
           <div role="group" class="hero__actions" aria-label="Direct and platform booking options">
-            <a class="button button--primary" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer">Check dates on WanderHome<span class="visually-hidden">; opens in a new tab</span></a>
-            <a class="text-link" href="https://www.airbnb.com/rooms/1322697503906414464" target="_blank" rel="noopener noreferrer">Airbnb<span class="visually-hidden">; opens in a new tab</span></a>
-            <a class="text-link" href="https://www.vrbo.com/4388577" target="_blank" rel="noopener noreferrer">Vrbo<span class="visually-hidden">; opens in a new tab</span></a>
+            <a class="button button--primary" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer" data-guest-action="dates">Check dates on WanderHome<span class="visually-hidden">; opens in a new tab</span></a>
+            <a class="text-link" href="https://www.airbnb.com/rooms/1322697503906414464" target="_blank" rel="noopener noreferrer" data-guest-action="listing">Airbnb<span class="visually-hidden">; opens in a new tab</span></a>
+            <a class="text-link" href="https://www.vrbo.com/4388577" target="_blank" rel="noopener noreferrer" data-guest-action="listing">Vrbo<span class="visually-hidden">; opens in a new tab</span></a>
           </div>
+          <a class="text-link" href="#contact">Contact WanderHome with a question</a>
         </div>
       </section>
-
-      <section class="section section--cream intro" id="stay" aria-labelledby="intro-title">
-        <div class="split">
-          <div class="section__copy">
-          <p class="eyebrow eyebrow--dark">The house</p>
-          <h2 id="intro-title">Room to gather. Places to slip away.</h2>
-          <p>From the living room, look out over Winona Falls through a wall of windows. Have lunch on the screened deck, then head to the game room for a round of pool.</p>
-          <p>It works especially well for families, friends, and couples traveling together who want shared time without spending the entire weekend in one room.</p>
-          </div>
-          <figure class="feature-media">
-            <picture>
-              <source type="image/webp" srcset="assets/images/living-room-window-wall-800.webp 800w, assets/images/living-room-window-wall-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw">
-              <img src="assets/images/living-room-window-wall-1200.jpg" srcset="assets/images/living-room-window-wall-800.jpg 800w, assets/images/living-room-window-wall-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="800" alt="Waterfall Wonder living room with vaulted ceiling, stone fireplace, and forest-facing windows." loading="lazy" decoding="async">
-            </picture>
-            <figcaption>The living room brings the forest view into the center of the house.</figcaption>
-          </figure>
-        </div>
-      </section>
+      </div>
 
       <section class="section section--dark waterfall" id="waterfall" aria-labelledby="waterfall-title">
         <div class="wide-copy">
           <p class="eyebrow">The creekside setting</p>
           <h2 id="waterfall-title">Winona Falls gives the house its rhythm.</h2>
-          <p>Morning coffee by the windows, evenings by the fire, and slow afternoons outside all come with views and sounds of Winona Falls on Saw Creek.</p>
+          <p>Look out from the living room windows or listen to Saw Creek from the deck. The ground near the water is steep, with no maintained path to the falls.</p>
         </div>
         <div class="waterfall__grid">
           <div role="group" class="waterfall-carousel" data-carousel tabindex="0" aria-label="Waterfall Wonder waterfall photos">
@@ -407,142 +535,16 @@
           </div>
           <div class="waterfall__note">
             <h3>Waterfall Wonder and Winona Falls</h3>
-            <p>Waterfall Wonder is the cabin; Winona Falls is the natural waterfall beside it. Bushkill Falls and the Delaware Water Gap waterfalls are separate public attractions with their own tickets, hours, and trails.</p>
+            <p>Winona Falls is beside the cabin. Bushkill Falls and the Delaware Water Gap waterfalls are separate public attractions with their own tickets, hours, and trails.</p>
+            <a class="text-link" href="/guest-guide/safety-and-access-notes/">Read about access and terrain</a>
           </div>
-        </div>
-      </section>
-
-      <section class="section section--cream gallery" id="gallery" aria-labelledby="gallery-title">
-        <div class="section__heading section__heading--row">
-          <div>
-            <p class="eyebrow eyebrow--dark">Photo tour</p>
-            <h2 id="gallery-title">See the house from arrival to firelight.</h2>
-          </div>
-          <a class="text-link" href="https://www.instagram.com/winonafalls/" target="_blank" rel="noopener noreferrer">Follow @winonafalls</a>
-        </div>
-        <div class="gallery-grid">
-          <figure class="gallery-item gallery-item--wide">
-            <button class="gallery-button" type="button" data-full="assets/images/cabin-waterfall-aerial-1800.jpg" data-caption="Aerial view of Waterfall Wonder, the surrounding forest, and the waterfall setting." aria-label="Open aerial waterfall photo">
-              <picture>
-                <source type="image/webp" srcset="assets/images/cabin-waterfall-aerial-800.webp 800w, assets/images/cabin-waterfall-aerial-1200.webp 1200w, assets/images/cabin-waterfall-aerial-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 50vw">
-                <img src="assets/images/cabin-waterfall-aerial-1200.jpg" srcset="assets/images/cabin-waterfall-aerial-800.jpg 800w, assets/images/cabin-waterfall-aerial-1200.jpg 1200w, assets/images/cabin-waterfall-aerial-1800.jpg 1800w" sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="800" alt="Aerial view of Waterfall Wonder overlooking Winona Falls and Saw Creek." loading="lazy" decoding="async">
-              </picture>
-            </button>
-            <figcaption>The waterfall setting</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <button class="gallery-button" type="button" data-full="assets/images/exterior-dusk-decks-1200.jpg" data-caption="Exterior decks glowing at dusk." aria-label="Open exterior deck photo">
-              <picture>
-                <source type="image/webp" srcset="assets/images/exterior-dusk-decks-800.webp 800w, assets/images/exterior-dusk-decks-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 25vw">
-                <img src="assets/images/exterior-dusk-decks-1200.jpg" srcset="assets/images/exterior-dusk-decks-800.jpg 800w, assets/images/exterior-dusk-decks-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 25vw" width="1200" height="800" alt="Exterior decks of the Poconos cabin glowing at dusk." loading="lazy" decoding="async">
-              </picture>
-            </button>
-            <figcaption>Arrival at dusk</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <button class="gallery-button" type="button" data-full="assets/images/waterfall-wide-1200.jpg" data-caption="Wide view of the natural waterfall and creek." aria-label="Open waterfall wide photo">
-              <picture>
-                <source type="image/webp" srcset="assets/images/waterfall-wide-800.webp 800w, assets/images/waterfall-wide-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 25vw">
-                <img src="assets/images/waterfall-wide-1200.jpg" srcset="assets/images/waterfall-wide-800.jpg 800w, assets/images/waterfall-wide-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 25vw" width="1200" height="800" alt="Wide view of Winona Falls on Saw Creek beside Waterfall Wonder." loading="lazy" decoding="async">
-              </picture>
-            </button>
-            <figcaption>Natural waterfall</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <button class="gallery-button" type="button" data-full="assets/images/living-room-window-wall-1200.jpg" data-caption="Living room window wall and stone fireplace at Waterfall Wonder." aria-label="Open living room photo">
-              <picture>
-                <source type="image/webp" srcset="assets/images/living-room-window-wall-800.webp 800w, assets/images/living-room-window-wall-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 25vw">
-                <img src="assets/images/living-room-window-wall-1200.jpg" srcset="assets/images/living-room-window-wall-800.jpg 800w, assets/images/living-room-window-wall-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 25vw" width="1200" height="800" alt="Living room with vaulted ceiling, stone fireplace, and forest-facing windows." loading="lazy" decoding="async">
-              </picture>
-            </button>
-            <figcaption>Window wall living room</figcaption>
-          </figure>
-          <figure class="gallery-item gallery-item--tall">
-            <button class="gallery-button" type="button" data-full="assets/images/screened-deck-dining-1200.jpg" data-caption="Screened deck dining at Waterfall Wonder." aria-label="Open screened deck dining photo">
-              <picture>
-                <source type="image/webp" srcset="assets/images/screened-deck-dining-800.webp 800w, assets/images/screened-deck-dining-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 25vw">
-                <img src="assets/images/screened-deck-dining-1200.jpg" srcset="assets/images/screened-deck-dining-800.jpg 800w, assets/images/screened-deck-dining-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 25vw" width="1200" height="800" alt="Screened deck dining area with forest views." loading="lazy" decoding="async">
-              </picture>
-            </button>
-            <figcaption>Screened dining deck</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <button class="gallery-button" type="button" data-full="assets/images/kitchen-island-1200.jpg" data-caption="Kitchen island and dining-ready prep space." aria-label="Open kitchen photo">
-              <picture>
-                <source type="image/webp" srcset="assets/images/kitchen-island-800.webp 800w, assets/images/kitchen-island-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 25vw">
-                <img src="assets/images/kitchen-island-1200.jpg" srcset="assets/images/kitchen-island-800.jpg 800w, assets/images/kitchen-island-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 25vw" width="1200" height="800" alt="Kitchen island with modern finishes and gathering space." loading="lazy" decoding="async">
-              </picture>
-            </button>
-            <figcaption>Kitchen island</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <button class="gallery-button" type="button" data-full="assets/images/primary-bedroom-1200.jpg" data-caption="Primary bedroom at Waterfall Wonder." aria-label="Open primary bedroom photo">
-              <picture>
-                <source type="image/webp" srcset="assets/images/primary-bedroom-800.webp 800w, assets/images/primary-bedroom-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 25vw">
-                <img src="assets/images/primary-bedroom-1200.jpg" srcset="assets/images/primary-bedroom-800.jpg 800w, assets/images/primary-bedroom-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 25vw" width="1200" height="800" alt="Primary bedroom with warm neutral bedding and forest-house styling." loading="lazy" decoding="async">
-              </picture>
-            </button>
-            <figcaption>Primary bedroom</figcaption>
-          </figure>
-          <figure class="gallery-item gallery-item--wide">
-            <button class="gallery-button" type="button" data-full="assets/images/game-room-wide-1200.jpg" data-caption="Game room with pool table and arcade-style entertainment." aria-label="Open game room photo">
-              <picture>
-                <source type="image/webp" srcset="assets/images/game-room-wide-800.webp 800w, assets/images/game-room-wide-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw">
-                <img src="assets/images/game-room-wide-1200.jpg" srcset="assets/images/game-room-wide-800.jpg 800w, assets/images/game-room-wide-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="800" alt="Game room with pool table, lounge seating, and arcade-style entertainment." loading="lazy" decoding="async">
-              </picture>
-            </button>
-            <figcaption>Game room</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <button class="gallery-button" type="button" data-full="assets/images/hot-tub-exterior-1200.jpg" data-caption="Covered hot tub. Confirm availability with WanderHome before booking." aria-label="Open hot tub photo">
-              <picture>
-                <source type="image/webp" srcset="assets/images/hot-tub-exterior-800.webp 800w, assets/images/hot-tub-exterior-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 25vw">
-                <img src="assets/images/hot-tub-exterior-1200.jpg" srcset="assets/images/hot-tub-exterior-800.jpg 800w, assets/images/hot-tub-exterior-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 25vw" width="1200" height="800" alt="Outdoor hot tub area at the Poconos cabin." loading="lazy" decoding="async">
-              </picture>
-            </button>
-            <figcaption>Hot tub · Confirm availability with WanderHome</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <button class="gallery-button" type="button" data-full="assets/images/firepit-winter-seating-1200.jpg" data-caption="Fire pit seating at Waterfall Wonder in the winter woods." aria-label="Open fire pit seating photo">
-              <picture>
-                <source type="image/webp" srcset="assets/images/firepit-winter-seating-800.webp 800w, assets/images/firepit-winter-seating-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 25vw">
-                <img src="assets/images/firepit-winter-seating-1200.jpg" srcset="assets/images/firepit-winter-seating-800.jpg 800w, assets/images/firepit-winter-seating-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 25vw" width="1200" height="801" alt="Fire pit seating at Waterfall Wonder with chairs, blankets, and winter woods." loading="lazy" decoding="async">
-              </picture>
-            </button>
-            <figcaption>Fire pit seating</figcaption>
-          </figure>
-          <figure class="gallery-item gallery-item--wide">
-            <button class="gallery-button" type="button" data-full="assets/images/waterfall-lit-night-1200.jpg" data-caption="The Waterfall Wonder waterfall illuminated after dark." aria-label="Open illuminated waterfall night photo">
-              <picture>
-                <img src="assets/images/waterfall-lit-night-1200.jpg" srcset="assets/images/waterfall-lit-night-800.jpg 800w, assets/images/waterfall-lit-night-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="900" alt="Winona Falls illuminated at night in the forest at Waterfall Wonder." loading="lazy" decoding="async">
-              </picture>
-            </button>
-            <figcaption>The waterfall after dark</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <button class="gallery-button" type="button" data-full="assets/images/firepit-dusk-cabin-1800.jpg" data-caption="Fire pit, forest, and Waterfall Wonder glowing at dusk." aria-label="Open Waterfall Wonder fire pit dusk photo">
-              <picture>
-                <source type="image/webp" srcset="assets/images/firepit-dusk-cabin-800.webp 800w, assets/images/firepit-dusk-cabin-1200.webp 1200w, assets/images/firepit-dusk-cabin-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 25vw">
-                <img src="assets/images/firepit-dusk-cabin-1200.jpg" srcset="assets/images/firepit-dusk-cabin-800.jpg 800w, assets/images/firepit-dusk-cabin-1200.jpg 1200w, assets/images/firepit-dusk-cabin-1800.jpg 1800w" sizes="(max-width: 900px) 100vw, 25vw" width="1200" height="800" alt="Fire pit glowing at dusk with Waterfall Wonder lit behind it in the forest." loading="lazy" decoding="async">
-              </picture>
-            </button>
-            <figcaption>Fire pit at dusk</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <button class="gallery-button" type="button" data-full="assets/images/deck-fire-table-dusk-1200.jpg" data-caption="Deck fire table with forest views at dusk." aria-label="Open deck fire table dusk photo">
-              <picture>
-                <img src="assets/images/deck-fire-table-dusk-1200.jpg" srcset="assets/images/deck-fire-table-dusk-800.jpg 800w, assets/images/deck-fire-table-dusk-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 25vw" width="1200" height="675" alt="Fire table on a Waterfall Wonder deck at dusk with forest views." loading="lazy" decoding="async">
-              </picture>
-            </button>
-            <figcaption>Deck fire table</figcaption>
-          </figure>
         </div>
       </section>
 
       <section class="section section--dark amenities" id="amenities" aria-labelledby="amenities-title">
         <div class="section__heading">
           <p class="eyebrow">At a glance</p>
-          <h2 id="amenities-title">What the house gives the weekend.</h2>
+          <h2 id="amenities-title">Inside the cabin and out on the decks</h2>
         </div>
         <div class="amenity-columns">
           <div class="amenity-group">
@@ -581,43 +583,6 @@
               <li>Saw Creek amenities include a private ski area, two lakes, a beach, fishing pond, two indoor and four outdoor pools, restaurant, tennis and basketball courts, fitness center, walking trails, and playgrounds.</li>
               <li>Community amenities are subject to Saw Creek's rules, registration, passes, seasons, hours, and fees.</li>
             </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--paper sleep" aria-labelledby="sleep-title">
-        <div class="split split--reverse">
-          <figure class="feature-media">
-            <picture>
-              <source type="image/webp" srcset="assets/images/primary-bedroom-800.webp 800w, assets/images/primary-bedroom-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw">
-              <img src="assets/images/primary-bedroom-1200.jpg" srcset="assets/images/primary-bedroom-800.jpg 800w, assets/images/primary-bedroom-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="800" alt="Primary bedroom with warm bedding at Waterfall Wonder." loading="lazy" decoding="async">
-            </picture>
-            <figcaption>The primary bedroom opens onto a private deck overlooking the falls.</figcaption>
-          </figure>
-          <div class="section__copy">
-            <p class="eyebrow eyebrow--dark">Sleeping layout</p>
-            <h2 id="sleep-title">Four bedrooms across three floors.</h2>
-            <p>The primary bedroom and open Loft share a bathroom upstairs. The Deer Room is on the main floor. The Bear and Raccoon rooms are downstairs near the open Cove.</p>
-            <div role="group" class="sleep-list" aria-label="Stay facts">
-              <div>
-                <span>Bedrooms</span>
-                <strong>4</strong>
-              </div>
-              <div>
-                <span>Beds</span>
-                <strong>2 kings, 4 queens and a Loft sleeper sofa</strong>
-              </div>
-              <div>
-                <span>Bathrooms</span>
-                <strong>3</strong>
-              </div>
-              <div>
-                <span>Pet policy</span>
-                <strong>Dogs by approval</strong>
-              </div>
-            </div>
-            <p class="fine-print">Confirm the overnight limit and which spaces may be used for sleeping with WanderHome before assigning rooms.</p>
-            <a class="text-link" href="/sleeping-layout-poconos-cabin/">Explore the rooms by floor</a>
           </div>
         </div>
       </section>
@@ -723,17 +688,17 @@
           </details>
           <details>
             <summary>How do I ask a question before booking?</summary>
-            <p>Call or text <a href="tel:+12679211787">267-921-1787</a> or email <a href="mailto:reservations@gowanderhome.com">reservations@gowanderhome.com</a>. If you booked on Airbnb or Vrbo, use the message thread for your reservation.</p>
+            <p>Call or text <a data-guest-action="phone" href="tel:+12679211787">267-921-1787</a> or email <a data-guest-action="email" href="mailto:reservations@gowanderhome.com">reservations@gowanderhome.com</a>. If you booked on Airbnb or Vrbo, use the message thread for your reservation.</p>
           </details>
         </div>
       </section>
 
-      <section class="section section--cream intro" aria-labelledby="contact-title">
+      <section class="section section--cream intro" id="contact" aria-labelledby="contact-title">
         <div class="wide-copy">
           <p class="eyebrow eyebrow--dark">Guest inquiries</p>
           <h2 id="contact-title">Questions before you book?</h2>
-          <p>Call or text WanderHome at <a href="tel:+12679211787">267-921-1787</a> or email <a href="mailto:reservations@gowanderhome.com">reservations@gowanderhome.com</a>. Include your dates, group size and any questions about pets or amenities.</p>
-          <a class="button button--primary" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer">View the WanderHome listing<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <p>Call or text WanderHome at <a data-guest-action="phone" href="tel:+12679211787">267-921-1787</a> or email <a data-guest-action="email" href="mailto:reservations@gowanderhome.com">reservations@gowanderhome.com</a>. Include your dates, group size and any questions about pets or amenities.</p>
+          <a class="button button--primary" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer" data-guest-action="inquiry">View the WanderHome listing<span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
       </section>
 
@@ -744,19 +709,19 @@
         </picture>
         <div class="final-cta__shade" aria-hidden="true"></div>
         <div class="final-cta__content">
-          <p class="eyebrow">When the dates feel right</p>
-          <h2 id="final-cta-title">Make Waterfall Wonder the part you come back to.</h2>
-          <p>Choose the dates that fit, then use the direct booking button below.</p>
+          <p class="eyebrow">Waterfall Wonder &middot; Bushkill, PA</p>
+          <h2 id="final-cta-title">Plan your stay by the falls.</h2>
+          <p>Check availability and compare the total for your dates.</p>
           <div class="final-cta__actions">
-            <a class="button button--primary" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer">
+            <a class="button button--primary" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer" data-guest-action="dates">
               Check dates on WanderHome
               <span class="visually-hidden"> (opens in a new tab)</span>
               <svg class="button__icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
                 <path d="M5 12h12M13 6l6 6-6 6"></path>
               </svg>
             </a>
-            <a class="button button--ghost" href="https://www.airbnb.com/rooms/1322697503906414464" target="_blank" rel="noopener noreferrer">Airbnb<span class="visually-hidden">; opens in a new tab</span></a>
-            <a class="button button--ghost" href="https://www.vrbo.com/4388577" target="_blank" rel="noopener noreferrer">Vrbo<span class="visually-hidden">; opens in a new tab</span></a>
+            <a class="button button--ghost" href="https://www.airbnb.com/rooms/1322697503906414464" target="_blank" rel="noopener noreferrer" data-guest-action="listing">Airbnb<span class="visually-hidden">; opens in a new tab</span></a>
+            <a class="button button--ghost" href="https://www.vrbo.com/4388577" target="_blank" rel="noopener noreferrer" data-guest-action="listing">Vrbo<span class="visually-hidden">; opens in a new tab</span></a>
           </div>
         </div>
       </section>
@@ -771,14 +736,14 @@
       </div>
       <nav aria-label="Footer links">
         <a href="/things-to-do-near-winona-falls/">Local Guide</a>
-        <a href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer">Booking details<span class="visually-hidden">; opens in a new tab</span></a>
-        <a href="https://www.airbnb.com/rooms/1322697503906414464" target="_blank" rel="noopener noreferrer">Airbnb<span class="visually-hidden">; opens in a new tab</span></a>
-        <a href="https://www.vrbo.com/4388577" target="_blank" rel="noopener noreferrer">Vrbo<span class="visually-hidden">; opens in a new tab</span></a>
+        <a href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer" data-guest-action="listing">WanderHome booking details<span class="visually-hidden">; opens in a new tab</span></a>
+        <a href="https://www.airbnb.com/rooms/1322697503906414464" target="_blank" rel="noopener noreferrer" data-guest-action="listing">Airbnb<span class="visually-hidden">; opens in a new tab</span></a>
+        <a href="https://www.vrbo.com/4388577" target="_blank" rel="noopener noreferrer" data-guest-action="listing">Vrbo<span class="visually-hidden">; opens in a new tab</span></a>
         <a href="https://www.instagram.com/winonafalls/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden">; opens in a new tab</span></a>
       </nav>
     </footer>
 
-    <a class="mobile-booking" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer">Check dates &amp; booking details<span class="visually-hidden">; opens in a new tab</span></a>
+    <a class="mobile-booking" href="https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)" target="_blank" rel="noopener noreferrer" data-guest-action="dates">Check dates on WanderHome<span class="visually-hidden">; opens in a new tab</span></a>
 
     <dialog class="lightbox" data-lightbox aria-label="Expanded photo viewer">
       <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close photo viewer">
@@ -787,8 +752,13 @@
         </svg>
       </button>
       <figure data-lightbox-figure>
-        <figcaption data-lightbox-caption></figcaption>
+        <figcaption data-lightbox-caption aria-live="polite" aria-atomic="true"></figcaption>
       </figure>
+      <div class="photo-controls" role="group" aria-label="Photo navigation">
+        <button type="button" data-photo-prev aria-label="Previous photo">&larr;</button>
+        <span data-photo-number></span>
+        <button type="button" data-photo-next aria-label="Next photo">&rarr;</button>
+      </div>
     </dialog>
 
     <script src="script.js" defer></script>

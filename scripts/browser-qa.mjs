@@ -512,6 +512,18 @@ async function runWithPlaywright(playwright) {
         if (!lightboxOpened) interactionErrors.push("lightbox did not open from gallery button");
         if (!lightboxSrc) interactionErrors.push("lightbox image was not populated after opening");
 
+        const photos = await page.locator(".gallery-button").evaluateAll((buttons) =>
+          buttons.map((button) => button.getAttribute("data-full")));
+        const viewer = page.locator("[data-lightbox-image]");
+        await page.keyboard.press("ArrowRight");
+        if ((await viewer.getAttribute("src")) !== photos[1]) interactionErrors.push("photo next key failed");
+        await page.locator("[data-photo-prev]").click();
+        if ((await viewer.getAttribute("src")) !== photos[0]) interactionErrors.push("previous photo control failed");
+        await page.keyboard.press("ArrowLeft");
+        if ((await viewer.getAttribute("src")) !== photos.at(-1)) interactionErrors.push("photo wrap failed");
+        await page.locator("[data-photo-next]").click();
+        if ((await viewer.getAttribute("src")) !== photos[0]) interactionErrors.push("next photo control failed");
+
         await page.keyboard.press("Escape");
         await page.waitForFunction(() => {
           const dialog = document.querySelector("[data-lightbox]");
@@ -527,6 +539,15 @@ async function runWithPlaywright(playwright) {
         if (!lightboxClosed) interactionErrors.push("lightbox did not close after Escape");
         if (!imageCleared) interactionErrors.push("lightbox image source was not cleared after close");
         if (!focusRestored) interactionErrors.push("lightbox did not restore focus to the gallery trigger");
+
+        const summary = page.locator(".tour-more summary");
+        const visiblePhotos = page.locator(".gallery-button:visible");
+        if (await visiblePhotos.count() !== 3) interactionErrors.push("preview must show three photos");
+        await summary.focus();
+        await page.keyboard.press("Enter");
+        if (await visiblePhotos.count() !== photos.length) interactionErrors.push("full photo tour did not open");
+        await page.keyboard.press("Enter");
+        if (await visiblePhotos.count() !== 3) interactionErrors.push("full photo tour did not close");
       }
     }
 

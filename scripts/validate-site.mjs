@@ -390,18 +390,46 @@ for (const file of files) {
     }
 
     const primaryNav = text.match(/<nav\b[^>]*class=["'][^"']*\bprimary-nav\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/i)?.[0] ?? "";
+    if (!/class="mobile-booking"[^>]*>Check dates on WanderHome</.test(text)) {
+      errors.push('Mobile booking action must name the manager in ' + rel);
+    }
+    if (rel === 'index.html') {
+      const preview = text.match(/<div class="gallery-grid tour-preview">([\s\S]*?)<\/div>/)?.[1] || "";
+      const photoCount = (text.match(/class="gallery-button"/g) || []).length;
+      if ((preview.match(/class="gallery-button"/g) || []).length !== 3 ||
+          !text.includes("Show all " + photoCount + " photos")) {
+        errors.push("Show three preview photos and label the tour with its full photo count.");
+      }
+      for (const url of ['/#gallery', '/sleeping-layout-poconos-cabin/#floor-plan', '/pet-friendly-poconos-cabin/', '/guest-guide/safety-and-access-notes/#quick-answer']) {
+        if (!text.includes('href="' + url + '"')) errors.push("Missing homepage route " + url);
+      }
+    }
+    if (rel === "sleeping-layout-poconos-cabin/index.html" && !text.includes('id="floor-plan"')) {
+      errors.push("The room guide must include the floor plan linked from the menu.");
+    }
+    if (['things-to-do-near-winona-falls/index.html','guest-guide/rainy-day-plan/index.html','guest-guide/sample-weekend-plan/index.html'].includes(rel) &&
+        !text.includes('href="/food-drink/breweries-wineries-and-date-night/"')) {
+      errors.push("Missing dining guide link in " + rel);
+    }
+    // A label describes what the guest clicked, never a completed booking.
+    for (const [a] of text.matchAll(/<a\b[^>]*href="https:\/\/www\.(?:gowanderhome|airbnb|vrbo)\.com\/[^>]*>[\s\S]*?<\/a>/g)) {
+      const action = /Read (?:Airbnb|Vrbo) reviews/.test(a) ? "reviews" :
+        /View the WanderHome listing/.test(a) ? "inquiry" :
+        /Check dates on WanderHome/.test(a) ? "dates" : "listing";
+      if (!a.includes('data-guest-action="' + action + '"')) errors.push('Unlabeled ' + action + ' link in ' + rel);
+    }
     const requiredNavLabels = [
       ["House", />House</],
       ["Waterfall", />Waterfall</],
-      ["Sleeping & Group Fit", />Sleeping (?:&|&amp;) Group Fit</],
-      ["Local Guide", />Local Guide</],
-      ["Safety / FAQ", />Safety \/ FAQ</],
+      ["Rooms & baths", /href=["']\/sleeping-layout-poconos-cabin\/#floor-plan["'][^>]*>Rooms (?:&|&amp;) baths</],
+      ["Local guide", />Local guide</],
+      ["Safety & access", />Safety (?:&|&amp;) access</],
     ];
     for (const [label, pattern] of requiredNavLabels) {
       if (!pattern.test(primaryNav)) errors.push(`Primary navigation is missing "${label}" in ${rel}`);
     }
-    if (!/href=["']\/guest-guide\/safety-and-access-notes\/["'][^>]*>Safety \/ FAQ</i.test(primaryNav)) {
-      errors.push(`Primary navigation has the wrong Safety / FAQ destination in ${rel}`);
+    if (!/href=["']\/guest-guide\/safety-and-access-notes\/["'][^>]*>Safety (?:&|&amp;) access</i.test(primaryNav)) {
+      errors.push(`Primary navigation has the wrong Safety & access destination in ${rel}`);
     }
     if (/>\s*(?:Book Direct|See Open Dates|Book Waterfall Wonder|Book the Cabin)\s*</i.test(text)) {
       errors.push(`Legacy booking CTA label remains in ${rel}`);
