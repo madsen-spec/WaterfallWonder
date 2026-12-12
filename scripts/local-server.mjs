@@ -19,6 +19,8 @@ const mimeTypes = new Map([
   [".jpg", "image/jpeg"],
   [".jpeg", "image/jpeg"],
   [".png", "image/png"],
+  [".avif", "image/avif"],
+  [".woff2", "font/woff2"],
   [".webp", "image/webp"]
 ]);
 
