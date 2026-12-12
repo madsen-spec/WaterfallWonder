@@ -2794,7 +2794,6 @@ body:has(.lightbox[open]) { overflow: hidden; }
   text-wrap: balance;
 }
 
-.room-plan .guide-shell > p,
 .room-floor .guide-shell > p {
   max-width: 78ch;
   margin-bottom: 18px;
@@ -2819,54 +2818,230 @@ body:has(.lightbox[open]) { overflow: hidden; }
   text-decoration-thickness: 2px;
 }
 
-.room-plan__table {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
-  line-height: 1.4;
-  text-align: left;
+/* Indicate a fragment jump at the heading, even on floors taller than the screen. */
+:is(.room-plan, .room-floor)[tabindex="-1"]:focus {
+  outline: none;
 }
 
-.room-plan__table thead {
-  background: var(--pine);
-  color: var(--paper);
+:is(.room-plan, .room-floor)[tabindex="-1"]:focus-visible h2 {
+  position: relative;
 }
 
-.room-plan__table :is(th, td) {
-  padding: 12px clamp(8px, 1.7vw, 22px);
+:is(.room-plan, .room-floor)[tabindex="-1"]:focus-visible h2::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto .15em -12px;
+  border-inline-start: 3px solid var(--copper-on-light);
 }
 
-.room-plan__table th:first-child {
-  width: 20%;
+.room-plan__intro,
+.room-plan__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .3rem 2rem;
 }
 
-.room-plan__table th:nth-child(2) {
-  width: 42%;
-}
-
-.room-plan__table tbody tr {
-  border-bottom: 1px solid var(--line-dark);
-}
-
-.room-plan__table tbody tr:nth-child(even) {
-  background: var(--cream);
-}
-
-.room-plan__table p {
+.room-plan__intro h2 {
   margin: 0;
+  color: var(--pine);
 }
 
-.room-plan__table p + p {
-  margin-top: 5px;
-  color: #514b43;
+.room-plan__intro p,
+.room-plan__footer p {
+  margin: 0;
+  color: #49574e;
+  line-height: 1.5;
+  text-wrap: balance;
 }
 
-.room-plan .guide-shell > .room-plan__note {
-  margin: 18px 0 4px;
+.room-plan__intro p {
+  font-size: clamp(.93rem, 1.25vw, 1.1rem);
+}
+
+.room-plan__symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.room-plan__floors {
+  --inset: clamp(1.125rem, 2.4vw, 2.6rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem calc(2 * var(--inset));
+  border-block: 1px solid #c9c5b8;
+  margin: clamp(22px, 2.1vw, 34px) 0 22px;
+  padding-block: clamp(26px, 2.6vw, 44px);
+}
+
+.floor-summary {
+  position: relative;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}
+
+.floor-summary + .floor-summary::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(-1 * var(--inset));
+  border-left: 1px solid #d7d5c8;
+}
+
+.floor-summary h3 {
+  margin: 0;
+  align-self: center;
+}
+
+.floor-summary h3 a {
+  display: flex;
+  gap: clamp(10px, 1.15vw, 18px);
+  font: 460 clamp(1.62rem, 2.16vw, 2.1rem)/1.1 var(--serif);
+  letter-spacing: -.02em;
+  text-decoration: none;
+}
+
+.floor-marker {
+  width: clamp(3.6rem, 5.55vw, 5.5rem);
+  height: auto;
+  flex: none;
+  color: var(--pine);
+}
+
+.floor-marker--upper { --upper: #345a49; --upper-glass: #ffda94; }
+.floor-marker--middle { --middle: #345a49; --middle-glass: #ffda94; }
+.floor-marker--lower { --lower: #345a49; --lower-glass: #ffda94; }
+
+.floor-summary h3 span,
+.room-plan__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--copper-on-light);
+  font: 610 .91rem/1.4 var(--sans);
+  letter-spacing: normal;
+  text-decoration: none;
+}
+
+.floor-summary h3 span { margin-left: auto; }
+.floor-summary a:is(:focus-visible, :hover) span,
+.room-plan__links a:is(:focus-visible, :hover) {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.floor-summary p {
+  margin: 0;
+  color: #2e3b33;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.52;
+  text-wrap: balance;
+}
+
+.floor-summary dl {
+  margin: 0;
+  border-top: 1px solid #ddd9ce;
+  padding-top: .8rem;
+  line-height: 1.48;
+  font-size: clamp(.93rem, 1.12vw, 1.025rem);
+}
+
+.floor-summary dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .6rem;
+}
+
+.floor-summary dl div + div { margin-top: .45rem; }
+.floor-summary dt { font-weight: 590; color: var(--pine); }
+.floor-summary dd { margin: 0; text-align: right; color: #4b5048; }
+
+.room-plan__footer p {
+  max-width: 61ch;
+  flex: 1 1 30rem;
   font-size: .94rem;
 }
 
-.room-plan__links,
+.room-plan__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(18px, 2.1vw, 32px);
+}
+
+.room-plan__links span { font-size: 1.18em; }
+
+@media (min-width: 1021px) and (max-width: 1130px) {
+  .room-plan__floors { --inset: 1.1rem; }
+  .floor-summary h3 a { gap: 9px; font-size: 1.5rem; }
+  .floor-marker { width: 3.25rem; }
+}
+
+@media (max-width: 1020px) {
+  .room-plan__floors { display: block; padding: 0; }
+  .floor-summary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: .25rem 2.5rem;
+    padding-block: 1.2rem;
+  }
+  .floor-summary + .floor-summary { border-top: 1px solid #d7d5c8; }
+  .floor-summary + .floor-summary::before { display: none; }
+  .floor-summary dl {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+    padding: 0;
+    border-top: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .room-plan__intro h2 { font-size: clamp(1.72rem, 7.65vw, 2.1rem); }
+  .room-plan__intro p, .room-plan__footer p, .floor-summary p { text-wrap: pretty; }
+  .room-plan__intro p, .room-plan__footer p { font-size: .9rem; }
+  .room-plan__floors { margin: 1rem 0; }
+  .floor-summary { display: block; padding: .85rem 0 1.1rem; }
+  .floor-summary h3 a { font-size: 1.55rem; }
+  .floor-marker { width: 3.3rem; }
+  .floor-summary p { margin: .25rem 0 .65rem; line-height: 1.42; }
+  .floor-summary dl div + div { margin-top: .16rem; }
+  .room-plan__links { column-gap: 1.2rem; }
+  .room-plan__footer { gap: .15rem; }
+}
+
+@media (max-width: 700px) and (max-height: 760px) {
+  .room-plan { padding-top: 20px; }
+  .room-plan__floors { margin: .7rem 0; }
+  .floor-summary { padding: .55rem 0 .7rem; }
+  .floor-summary p { margin: .12rem 0 .4rem; }
+}
+
+/* Keep Check dates available without covering the bed list on phones. */
+@media (max-width: 700px) {
+  .js .room-guide .mobile-booking { display: none; }
+  .js .room-guide .site-header {
+    grid-template-columns: 1fr auto auto;
+    padding-inline: clamp(12px, 4vw, 24px);
+    gap: 6px;
+  }
+  .room-guide .site-header .brand { gap: 7px; }
+  .room-guide .site-header .brand__text { font-size: clamp(1.08rem, 5vw, 1.32rem); }
+  .room-guide .site-header .brand__mark { width: clamp(28px, 8vw, 38px); }
+  .js .room-guide .site-header .button {
+    display: inline-flex;
+    font-size: .84rem;
+    padding: 8px 10px;
+    min-height: 44px;
+    gap: 5px;
+  }
+  .room-guide .site-header .button__icon { display: none; }
+}
+@media (max-width: 359px) {
+  .room-guide .site-header .brand__mark { display: none; }
+}
+
 .room-floor__head {
   display: flex;
   align-items: center;
@@ -2939,39 +3114,12 @@ body:has(.lightbox[open]) { overflow: hidden; }
     scroll-margin-top: 74px;
   }
 
-  .room-plan__table {
-    font-size: .925rem;
-    line-height: 1.36;
-  }
-
-  .room-plan__table :is(th, td) {
-    padding: 10px 6px;
-  }
-
-  .room-plan__table th:first-child {
-    width: 5.2rem;
-  }
-
-  .room-plan__table th:nth-child(2) {
-    width: 38%;
-  }
-
   .room-floor__photos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .room-floor__photos:not(.room-floor__photos--four) > figure:first-child {
     grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 370px) {
-  .room-plan h2 {
-    font-size: 1.58rem;
-  }
-
-  .room-plan__table :is(th, td) {
-    padding: 8px 5px;
   }
 }
 
