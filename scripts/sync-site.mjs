@@ -83,7 +83,7 @@ function renderHeader(page) {
 
   return `<header class="site-header" data-header>
       <a class="brand" href="${brandHref}" aria-label="Waterfall Wonder home">
-        <span class="brand__mark" aria-hidden="true">W</span>
+        <span class="brand__mark" aria-hidden="true"></span>
         <span class="brand__text">Waterfall Wonder</span>
       </a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open site navigation">
@@ -94,7 +94,7 @@ function renderHeader(page) {
       <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
 ${renderedNav}
       </nav>
-      <a class="button button--small button--light" href="${bookingLinks.wanderHome}" target="_blank" rel="noopener noreferrer" aria-label="Check Waterfall Wonder dates and booking details with WanderHome; opens in a new tab">
+      <a class="button button--small button--light" href="${bookingLinks.wanderHome}" target="_blank" rel="noopener noreferrer" aria-label="Check Dates on WanderHome (opens in a new tab)">
         Check Dates
         ${renderButtonIcon()}
       </a>
@@ -106,6 +106,7 @@ function renderFooter(page) {
       <div>
         <p class="footer-brand">Waterfall Wonder</p>
         <p>Waterfall-view Poconos cabin in Bushkill, Pennsylvania.</p>
+        <p class="footer-permit">Lehman Township short-term rental permit ${escapeAttribute(propertyFacts.permit.number)}</p>
         <p class="footer-analytics">This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href="https://policies.google.com/technologies/partner-sites">How Google uses site data</a>.</p>
       </div>
       <nav aria-label="Footer links">
@@ -162,16 +163,14 @@ function vacationRentalSchema() {
     alternateName: propertyFacts.alternateName,
     url: publicDomain,
     image: [`${publicDomain}assets/images/cabin-waterfall-aerial-1800.jpg`],
-    description: "Poconos vacation cabin overlooking Winona Falls in Saw Creek Estates, Bushkill, PA. Sleeps up to 12 with 2 kings, 4 queens, and a queen sleeper sofa; covered hot tub, game room, tiki bar deck, two wood-burning fireplaces, and dogs by approval.",
+    description: pages[0].description,
     address: { "@type": "PostalAddress", addressLocality: "Bushkill", addressRegion: "PA", addressCountry: "US" },
-    petsAllowed: "Dogs by approval; per-dog fee applies",
+    petsAllowed: "Up to two pet dogs with prior WanderHome approval and a fee per pet dog",
     numberOfBedrooms: propertyFacts.bedrooms,
     numberOfBathroomsTotal: propertyFacts.bathrooms,
-    occupancy: { "@type": "QuantitativeValue", maxValue: propertyFacts.maximumOccupancy },
     amenityFeature: [
-      { "@type": "LocationFeatureSpecification", name: "Covered hot tub", value: true },
       { "@type": "LocationFeatureSpecification", name: "Waterfall views (Winona Falls)", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Game room with pool table, arcade machines, and VR", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Game room with pool table", value: true },
       { "@type": "LocationFeatureSpecification", name: "Tiki bar deck with TV and gas grill", value: true },
       { "@type": "LocationFeatureSpecification", name: "Fire pit and fire table", value: true },
       { "@type": "LocationFeatureSpecification", name: "Two wood-burning fireplaces", value: true },

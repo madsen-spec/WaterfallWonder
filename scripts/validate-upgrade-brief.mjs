@@ -1,3 +1,4 @@
+import { validateListing } from "./listing-rules.mjs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -119,16 +120,14 @@ function vacationRentalExpected() {
     alternateName: "Waterfall Wonder (Poconos)",
     url: "https://waterfall-wonder.com/",
     image: ["https://waterfall-wonder.com/assets/images/cabin-waterfall-aerial-1800.jpg"],
-    description: "Poconos vacation cabin overlooking Winona Falls in Saw Creek Estates, Bushkill, PA. Sleeps up to 12 with 2 kings, 4 queens, and a queen sleeper sofa; covered hot tub, game room, tiki bar deck, two wood-burning fireplaces, and dogs by approval.",
+    description: pages[0].description,
     address: { "@type": "PostalAddress", addressLocality: "Bushkill", addressRegion: "PA", addressCountry: "US" },
-    petsAllowed: "Dogs by approval; per-dog fee applies",
+    petsAllowed: "Up to two pet dogs with prior WanderHome approval and a fee per pet dog",
     numberOfBedrooms: 4,
     numberOfBathroomsTotal: 3,
-    occupancy: { "@type": "QuantitativeValue", maxValue: 12 },
     amenityFeature: [
-      { "@type": "LocationFeatureSpecification", name: "Covered hot tub", value: true },
       { "@type": "LocationFeatureSpecification", name: "Waterfall views (Winona Falls)", value: true },
-      { "@type": "LocationFeatureSpecification", name: "Game room with pool table, arcade machines, and VR", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Game room with pool table", value: true },
       { "@type": "LocationFeatureSpecification", name: "Tiki bar deck with TV and gas grill", value: true },
       { "@type": "LocationFeatureSpecification", name: "Fire pit and fire table", value: true },
       { "@type": "LocationFeatureSpecification", name: "Two wood-burning fireplaces", value: true },
@@ -170,18 +169,19 @@ Allow: /
 Sitemap: https://waterfall-wonder.com/sitemap.xml`;
 
 const expectedLlms = `# Waterfall Wonder
-> Private Poconos vacation rental overlooking Winona Falls in Saw Creek Estates, Bushkill, Pennsylvania. Sleeps up to 12.
+> Private Poconos vacation rental overlooking Winona Falls in Saw Creek Estates, Bushkill, Pennsylvania.
 
 ## Facts
-- Sleeps: up to 12 guests (maximum occupancy 12)
-- Beds: 2 kings, 4 queens, and a queen sleeper sofa (Loft); 3 bathrooms
-- Sleeping spaces: Master (king, en suite, private deck), Deer (queen), Bear (queen), Raccoon (queen), Cove open area (king), Loft open area (queen + queen sleeper sofa)
-- Amenities: covered hot tub; game room with pool table, arcade machines, Oculus VR, and Xbox; tiki bar deck with TV and gas grill; fire pit and fire table; two wood-burning fireplaces (firewood provided); telescope; hammock; waterfall-view swing; seasonal outdoor shower; basketball hoop; sunroom; record player; work desk; washer/dryer; high-speed Wi-Fi; Roku TVs throughout; pack 'n play and high chair
-- Dogs: welcome by approval through WanderHome; per-dog fee applies; crates, bowls, treats, and waste bags provided
-- Access: numerous steps at every entrance; not suitable for guests with mobility impairments
-- Waterfall: Winona Falls is a natural feature with steep terrain and no maintained path to the water
-- Community: Saw Creek Estates (private ski area, pools, lakes, beach, courts, fitness center — subject to community rules and fees)
-- Pricing: live rates only at the WanderHome listing
+- Overnight guests: confirm the permitted group size with WanderHome before booking. Do not infer occupancy from furniture.
+- Layout: four bedrooms and three bathrooms. The open Loft shares the primary bathroom. The open Cove has privacy curtains.
+- Beds: two kings, four queens and a sleeper sofa in the Loft. Confirm permitted sleeping arrangements before assigning rooms.
+- Amenities: game room with pool table, decks, two wood-burning fireplaces, Wi-Fi, washer and dryer. Confirm hot tub availability with WanderHome before booking.
+- Pet dogs: at most two per home. Prior WanderHome approval and a fee per pet dog apply.
+- Access: every entrance has stairs. The house is not suitable for guests with mobility impairments.
+- Waterfall: view Winona Falls from the cabin and decks. The bank is steep with no maintained path to the water.
+- Community: Saw Creek Estates access depends on registration, rules, passes, hours, seasons and fees. Ask about included fobs and extra guest bands.
+- Pricing: check current rates, fees and taxes with WanderHome.
+- Lehman Township short-term rental permit ${propertyFacts.permit.number}
 
 ## Booking
 - Book/check dates: https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)
@@ -225,9 +225,7 @@ for (const [file, html] of htmlByFile) {
   }
   if (visible.includes("[")) errors.push(`Possible bracketed placeholder remains in ${file}.`);
   if (visible.includes("$")) errors.push(`A dollar symbol appears in rendered copy: ${file}`);
-  if (/\b(?:sleeps?|capacity|maximum occupancy|up to)\s+(?:13|14|15)\b|\b(?:13|14|15)\s+guests?\b/i.test(visible)) {
-    errors.push(`Guest capacity above 12 appears in ${file}.`);
-  }
+  errors.push(...validateListing(file, html, visible, propertyFacts));
   if (/<form\b/i.test(html)) errors.push(`A form appears in ${file}.`);
   if (/<blockquote\b|class=["'][^"']*(?:review-quote|guest-quote)/i.test(html)) {
     errors.push(`Guest quote markup is present even though live review text was unavailable: ${file}`);
@@ -319,11 +317,11 @@ if (!/<h2\b[^>]*>Winona Falls gives the house its rhythm\.<\/h2>/i.test(home)) {
 const requiredMetadata = new Map([
   ["index.html", {
     title: "Waterfall Wonder | Poconos Cabin Overlooking Winona Falls",
-    description: "A Poconos cabin overlooking Winona Falls — covered hot tub, game room, tiki bar deck, two fireplaces, sleeps 12, dogs by approval. Book via WanderHome."
+    description: pages[0].description
   }],
   ["sleeping-layout-poconos-cabin/index.html", {
     title: "Sleeping Layout & Bedrooms | Waterfall Wonder, Bushkill PA",
-    description: "Where 12 guests sleep at Waterfall Wonder: 2 kings, 4 queens, a queen sleeper sofa in the Loft, and 3 bathrooms across three levels."
+    description: pages[10].description
   }],
   ["guest-guide/safety-and-access-notes/index.html", {
     title: "Safety & Access Notes | Waterfall Wonder",
@@ -341,14 +339,8 @@ for (const [file, expected] of requiredMetadata) {
   if (title !== expected.title) errors.push(`Required title changed in ${file}.`);
   if (description !== expected.description) errors.push(`Required meta description changed in ${file}.`);
 }
-if (!/Waterfall Wonder holds a 5\.0 rating across 58 Airbnb reviews and a 9\.8 guest rating on Vrbo\./i.test(visibleText(home))) {
-  errors.push("Homepage rating copy is not synced to the live 5.0/58 Airbnb and 9.8 Vrbo figures.");
-}
-
-const approvedSectional = "The living room sectional and ottomans give the group extra places to lounge — or crash — but maximum occupancy stays at 12 guests.";
 for (const file of ["index.html", "sleeping-layout-poconos-cabin/index.html", "large-group-poconos-cabin/index.html"]) {
-  if (!visibleText(htmlByFile.get(file)).includes(approvedSectional)) errors.push(`Approved sectional sentence is missing from ${file}.`);
-  if (!visibleText(htmlByFile.get(file)).includes("2 kings, 4 queens + queen sleeper sofa (Loft)")) errors.push(`Approved bed line is missing from ${file}.`);
+  if (!visibleText(htmlByFile.get(file)).includes(propertyFacts.beds)) errors.push("Bed inventory mismatch in " + file);
 }
 
 const allVisible = [...htmlByFile.values()].map(visibleText).join(" ");
@@ -409,9 +401,7 @@ const sitemapPages = [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((
 const expectedSitemapPages = pages.map((page) => new URL(page.path, publicDomain).toString()).sort();
 if (JSON.stringify(sitemapPages) !== JSON.stringify(expectedSitemapPages)) errors.push("sitemap.xml does not exactly match the published page inventory.");
 
-if (propertyFacts.maximumOccupancy !== 12 || propertyFacts.airbnbReviewCount !== 58 || propertyFacts.vrboRating !== "9.8") {
-  errors.push("Governed property facts are not synced to the approved occupancy and live ratings.");
-}
+errors.push(...validateListing("llms.txt", "", await readFile(path.join(root, "llms.txt"), "utf8"), propertyFacts));
 
 if (errors.length) {
   errors.forEach((error) => console.error(`ERROR: ${error}`));

@@ -15,6 +15,8 @@ Use this before public launch and then monthly during active booking season.
 ## Booking And Reputation
 
 - Open WanderHome and confirm the booking URL still works.
+- Recheck the township permit number and ceiling before January 9, 2027. Keep any numeric occupancy out of the site until confirmed in writing. Verify the new approval before changing the listing rules.
+- Recheck community limits independently of booking controls. Confirm hot tub service, games, guest fobs and room inventory before restoring any specific claims.
 - Check Airbnb score, review count, title, occupancy, bed count, pet notes, and major amenity claims.
 - Check Vrbo score and review count displays. If counts vary by regional page, keep the public site rounded rather than exact.
 - Follow the July 27 verbatim-or-omit protocol: publish a short guest excerpt only when its exact Airbnb text is readable during the build; otherwise omit all quotes. Never paraphrase or reconstruct a review.

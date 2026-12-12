@@ -1,10 +1,10 @@
 # Waterfall Wonder Public Content Sources
 
-Governance model updated: July 29, 2026
+Governance model updated December 12, 2026
 
 This file tracks the public-safe sources used for visible website claims, images, review excerpts, and booking links. It is a maintenance aid for the public website package; it does not publish an exact address, coordinates, owner/vendor records, financial data, internal notes, or private workspace material.
 
-The structured source and claim ledger is generated from `scripts/site-data.mjs` into `SOURCE_LEDGER.md` and `SOURCE_LEDGER.csv`. Dates are claim/source-specific. The July 29 governance date above records the latest model change; it does **not** mean that every external source or public claim was rechecked on July 29.
+The structured source and claim ledger is generated from `scripts/site-data.mjs` into `SOURCE_LEDGER.md` and `SOURCE_LEDGER.csv`. Dates are claim/source-specific. Each verification date applies only to the claim and source recorded in that row.
 
 `lastCheckedOn` records that someone attempted a check. Advance `lastVerifiedOn` only when the exact claim in that evidence row was confirmed. A failed, blocked, or unreadable check must preserve the prior verification date and use `recheck-required` or `blocked` status.
 
@@ -12,17 +12,17 @@ Owner-confirmed facts use the separate `owner-confirmed` claim status with `owne
 
 ## Property And Booking Sources
 
-- Owner site-upgrade brief dated July 27, 2026: canonical source for occupancy, room layout, amenities, Saw Creek amenities and caveat, access language, Winona Falls terrain language, contact channels, and public-copy boundaries. Its owner-confirmed facts override conflicting booking-platform layout text.
-- Direct booking: https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos) checked July 16, 2026 for the live booking destination, booking controls, 12-guest maximum, current sleeping narrative, core amenities, and visible dog-fee statement. No price or availability was copied.
-- Airbnb listing: https://www.airbnb.com/rooms/1322697503906414464 checked July 27, 2026 for the public rating/count. Other listing facts retain their July 16 claim-specific evidence dates.
-- Vrbo listing: https://www.vrbo.com/4388577 checked July 27, 2026 for the public rating/count. Other listing facts retain their July 16 claim-specific evidence dates, and the public site does not state the Vrbo review count.
-- Instagram: https://www.instagram.com/winonafalls/
+- The July 27, 2026 brief remains a historical inventory. Verify the current permit and any amendments before publishing a capacity. The site withholds a number while the applicable limit is being reconciled. Keep sleeping arrangements separate from furniture inventory.
+- Verify the footer identifier against the renewed short-term rental permit before January 9, 2027. See [Lehman Township Ordinance 140, section 108.I](https://www.lehmantownship.com/wp-content/uploads/2023/03/Ordinance-No.-140-2023.pdf#page=5).
+- The [Saw Creek rules](https://sawcreek.org/wp-content/uploads/2026/10/SCE_Rules_and_Regs_October_2026.pdf) and [rental policy](https://sawcreek.org/wp-content/uploads/2026/01/2026RentalPolicyupdate.pdf) were checked December 12, 2026 for pet restrictions, registration, ski tickets and access. Do not promise a fob count or rely on a platform selector to interpret a restriction.
+- [WanderHome](https://www.gowanderhome.com/pocono-cabin-rentals/waterfall-wonder-(poconos)) was checked December 12, 2026 for the listing, guest controls, room descriptions, contact details and pet approval. Confirm the hot tub, games, Loft sofa dimensions and supply inventory with the manager before adding specific promises.
+- Instagram https://www.instagram.com/winonafalls/
 
 ## Review Sources
 
-- Airbnb displayed 5.0 from 58 reviews on July 27, 2026.
-- Vrbo displayed 9.8 from 159 reviews on July 27, 2026. The public site shows the 9.8 rating but not the review count.
-- No individual review excerpts are published because live Airbnb review text was not readable during this build. The July 27 owner-approved protocol permits only short excerpts copied verbatim from Airbnb during a build; otherwise quotes must be omitted. Ratings remain plain visible text and must not be added to structured data.
+- [Airbnb](https://www.airbnb.com/rooms/1322697503906414464) showed 5.0 from 70 reviews on December 12, 2026.
+- [Vrbo](https://www.vrbo.com/4388577) showed 9.8 from 167 reviews on December 12, 2026. Only the score appears on the site.
+- Keep the date visible. The owner permits only verified verbatim excerpts. No quotes or structured ratings are included.
 
 ## Analytics Governance
 
@@ -52,7 +52,7 @@ Owner-confirmed facts use the separate `owner-confirmed` claim status with `owne
   - Delaware Water Gap current conditions: https://www.nps.gov/dewa/planyourvisit/conditions.htm
   - Dingmans Falls: https://www.nps.gov/places/dingmans-falls.htm
   - Raymondskill Falls: https://www.nps.gov/places/raymondskill-falls.htm
-- July 16, 2026 source check: NPS current conditions, last updated May 21, 2026, still listed the Dingmans Falls access road, visitor center, and trail as closed for bridge replacement and trail rehabilitation. NPS also listed the annual May 1-September 30 lower Raymondskill Creek drainage closure and expressly excluded the Raymondskill Falls Trail from that seasonal closure. Recheck current conditions before every recommendation.
+- The [NPS alerts](https://www.nps.gov/dewa/planyourvisit/conditions.htm) and [park hours](https://www.visitbushkillfalls.com/plan/park-hours-general-information) were checked December 12, 2026. Dingmans Falls remained closed for construction. Bushkill Falls closes December through March. Recheck status before publication and remove the construction warning once the park reopens.
 
 ## Attraction And Guide Sources
 
