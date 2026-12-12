@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T17:14:16.254Z",
+  "generatedAt": "2026-12-12T19:50:54.807Z",
   "pages": [
     {
       "path": "index.html",
@@ -10309,7 +10309,7 @@
     {
       "path": "sleeping-layout-poconos-cabin/index.html",
       "pageKey": "sleeping-layout-poconos-cabin",
-      "copyFingerprint": "4fb3edcf4815284aadd12875e6abfab608465bd3c39fbf18eb7a2883394e4c93",
+      "copyFingerprint": "fa3f69eec395ce04a32c086880b14d2eb397610b23114729d70fb0d8e69cb4b3",
       "entries": [
         {
           "id": "sleeping-layout-poconos-cabin--p-001",
@@ -10372,9 +10372,9 @@
           "tag": "h2",
           "ordinal": 1,
           "kind": "heading",
-          "sourceHtml": "Who shares a bathroom?",
-          "sourceText": "Who shares a bathroom?",
-          "sourceHash": "028cbf692881a6bbfe10ea4c523e25e4b5df6df60e034caf5e920482446559ec",
+          "sourceHtml": "One bathroom per floor",
+          "sourceText": "One bathroom per floor",
+          "sourceHash": "5cbb64d2397bc649a7755ab48ce4ffba31a5aed7ea28b4de289256d50338b9b4",
           "overrideHtml": null,
           "overrideHash": null,
           "updatedAt": null,
@@ -10386,9 +10386,23 @@
           "tag": "p",
           "ordinal": 3,
           "kind": "paragraph",
-          "sourceHtml": "Choose a floor to see photos.",
-          "sourceText": "Choose a floor to see photos.",
-          "sourceHash": "823434d8742548fd348086fa92cb4e3ba4abb243f4435ca15ef9d18a35d1267c",
+          "sourceHtml": "2 kings, 4 queens and a Loft sleeper sofa",
+          "sourceText": "2 kings, 4 queens and a Loft sleeper sofa",
+          "sourceHash": "cd214c332d97f43565aa5a9dbd5f94184397966e9012a3ea1573a5d40f28d9eb",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
+          "id": "sleeping-layout-poconos-cabin--h3-001",
+          "tag": "h3",
+          "ordinal": 1,
+          "kind": "heading",
+          "sourceHtml": "\n                <a href=\"#upstairs\">\n                  <svg class=\"floor-marker floor-marker--upper\" viewBox=\"0 0 92 66\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#floor-marker\"/></svg>\n                  Upstairs\n                  <span>Photos <svg viewBox=\"0 0 18 18\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#floor-arrow\"/></svg></span>\n                </a>\n              ",
+          "sourceText": "Upstairs Photos",
+          "sourceHash": "aa1e647abe37b6fb869b690c733b7d68d934faa64483b281be8b419e5ab8116a",
           "overrideHtml": null,
           "overrideHash": null,
           "updatedAt": null,
@@ -10400,9 +10414,23 @@
           "tag": "p",
           "ordinal": 4,
           "kind": "paragraph",
-          "sourceHtml": "<strong>Primary</strong> &middot; King",
-          "sourceText": "Primary &middot; King",
-          "sourceHash": "7f72613a209b2298fb44efb563c4aa659943bf0fc862b0ee6053e85001d8a22a",
+          "sourceHtml": "Loft guests share the bathroom inside the primary bedroom.",
+          "sourceText": "Loft guests share the bathroom inside the primary bedroom.",
+          "sourceHash": "2d24ce841d7ac950d129d314411faf8f4eed240480cf09a56eeb4cc20e53032a",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
+          "id": "sleeping-layout-poconos-cabin--h3-002",
+          "tag": "h3",
+          "ordinal": 2,
+          "kind": "heading",
+          "sourceHtml": "\n                <a href=\"#main-floor\">\n                  <svg class=\"floor-marker floor-marker--middle\" viewBox=\"0 0 92 66\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#floor-marker\"/></svg>\n                  Main floor\n                  <span>Photos <svg viewBox=\"0 0 18 18\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#floor-arrow\"/></svg></span>\n                </a>\n              ",
+          "sourceText": "Main floor Photos",
+          "sourceHash": "f6a24566c994b3f7b95589ba06d759b86a559aa492f50cef6480aa3d6411655f",
           "overrideHtml": null,
           "overrideHash": null,
           "updatedAt": null,
@@ -10414,9 +10442,23 @@
           "tag": "p",
           "ordinal": 5,
           "kind": "paragraph",
-          "sourceHtml": "Open Loft &middot; Queen and sleeper sofa",
-          "sourceText": "Open Loft &middot; Queen and sleeper sofa",
-          "sourceHash": "2eadac3ee14cd9913780f20b6a11d3fb534dfb0889ffb72e73ed18a74804fcc3",
+          "sourceHtml": "The bathroom is across the hall from the Deer Room.",
+          "sourceText": "The bathroom is across the hall from the Deer Room.",
+          "sourceHash": "9fb765931335c8f13b9c1084aa04b8a749fe1647b9f2e024ed133962ee2ccec1",
+          "overrideHtml": null,
+          "overrideHash": null,
+          "updatedAt": null,
+          "updatedBy": null,
+          "schemaBindings": []
+        },
+        {
+          "id": "sleeping-layout-poconos-cabin--h3-003",
+          "tag": "h3",
+          "ordinal": 3,
+          "kind": "heading",
+          "sourceHtml": "\n                <a href=\"#lower-level\">\n                  <svg class=\"floor-marker floor-marker--lower\" viewBox=\"0 0 92 66\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#floor-marker\"/></svg>\n                  Lower level\n                  <span>Photos <svg viewBox=\"0 0 18 18\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#floor-arrow\"/></svg></span>\n                </a>\n              ",
+          "sourceText": "Lower level Photos",
+          "sourceHash": "abe9f046b3833a8031e1aa68e6e304ff8637acd688f57ee99991ce41d7fc2d62",
           "overrideHtml": null,
           "overrideHash": null,
           "updatedAt": null,
@@ -10428,9 +10470,9 @@
           "tag": "p",
           "ordinal": 6,
           "kind": "paragraph",
-          "sourceHtml": "<strong>Deer</strong> &middot; Queen",
-          "sourceText": "Deer &middot; Queen",
-          "sourceHash": "1650c1d8c96abea2d134a55ea744753dbeacfa8570b7d873f15f59b30f352b3a",
+          "sourceHtml": "Both bedrooms and the Cove share the bathroom across the hall.",
+          "sourceText": "Both bedrooms and the Cove share the bathroom across the hall.",
+          "sourceHash": "8d72cc31539e3bfbb71af7b0502f0b6dc0237a8062e5e1dbc288b43c319437a5",
           "overrideHtml": null,
           "overrideHash": null,
           "updatedAt": null,
@@ -10442,37 +10484,9 @@
           "tag": "p",
           "ordinal": 7,
           "kind": "paragraph",
-          "sourceHtml": "<strong>Bear and Raccoon</strong> &middot; One queen each",
-          "sourceText": "Bear and Raccoon &middot; One queen each",
-          "sourceHash": "9c026d01f2786051f71fbc690e6941c05e7a384f98084893c826350f029d975a",
-          "overrideHtml": null,
-          "overrideHash": null,
-          "updatedAt": null,
-          "updatedBy": null,
-          "schemaBindings": []
-        },
-        {
-          "id": "sleeping-layout-poconos-cabin--p-008",
-          "tag": "p",
-          "ordinal": 8,
-          "kind": "paragraph",
-          "sourceHtml": "Open Cove &middot; King",
-          "sourceText": "Open Cove &middot; King",
-          "sourceHash": "110f892c49e460f7e49fabf98a13276df2b02f0d6f9f7bddc87c4aef6f507177",
-          "overrideHtml": null,
-          "overrideHash": null,
-          "updatedAt": null,
-          "updatedBy": null,
-          "schemaBindings": []
-        },
-        {
-          "id": "sleeping-layout-poconos-cabin--p-009",
-          "tag": "p",
-          "ordinal": 9,
-          "kind": "paragraph",
-          "sourceHtml": "The cabin has 2 kings, 4 queens and a Loft sleeper sofa. Confirm the overnight limit and sleeping arrangements with WanderHome in writing before assigning beds.",
-          "sourceText": "The cabin has 2 kings, 4 queens and a Loft sleeper sofa. Confirm the overnight limit and sleeping arrangements with WanderHome in writing before assigning beds.",
-          "sourceHash": "ab3147951671d4cac5f22a68e0192751b1ed899900652a44dd262f04979bfd85",
+          "sourceHtml": "Confirm the overnight limit and sleeping arrangements with WanderHome in writing before assigning beds.",
+          "sourceText": "Confirm the overnight limit and sleeping arrangements with WanderHome in writing before assigning beds.",
+          "sourceHash": "b726cae36dfca76f57c8fc47d4eff542728e31076419f0ab5a3eff18ef76f66d",
           "overrideHtml": null,
           "overrideHash": null,
           "updatedAt": null,
@@ -10494,9 +10508,9 @@
           "schemaBindings": []
         },
         {
-          "id": "sleeping-layout-poconos-cabin--p-010",
+          "id": "sleeping-layout-poconos-cabin--p-008",
           "tag": "p",
-          "ordinal": 10,
+          "ordinal": 8,
           "kind": "paragraph",
           "sourceHtml": "The primary bedroom opens onto a private deck overlooking the waterfall. The Loft has a removable privacy wall and shares the bathroom inside the primary bedroom.",
           "sourceText": "The primary bedroom opens onto a private deck overlooking the waterfall. The Loft has a removable privacy wall and shares the bathroom inside the primary bedroom.",
@@ -10522,9 +10536,9 @@
           "schemaBindings": []
         },
         {
-          "id": "sleeping-layout-poconos-cabin--p-011",
+          "id": "sleeping-layout-poconos-cabin--p-009",
           "tag": "p",
-          "ordinal": 11,
+          "ordinal": 9,
           "kind": "paragraph",
           "sourceHtml": "The Deer Room is the only bedroom on the main floor. The bathroom is across the hall. Getting to the main floor from outside requires stairs.",
           "sourceText": "The Deer Room is the only bedroom on the main floor. The bathroom is across the hall. Getting to the main floor from outside requires stairs.",
@@ -10550,9 +10564,9 @@
           "schemaBindings": []
         },
         {
-          "id": "sleeping-layout-poconos-cabin--p-012",
+          "id": "sleeping-layout-poconos-cabin--p-010",
           "tag": "p",
-          "ordinal": 12,
+          "ordinal": 10,
           "kind": "paragraph",
           "sourceHtml": "The Bear and Raccoon rooms each have their own door. The Cove is an open area in the game room with privacy curtains. All three share the downstairs bathroom.",
           "sourceText": "The Bear and Raccoon rooms each have their own door. The Cove is an open area in the game room with privacy curtains. All three share the downstairs bathroom.",
@@ -10564,9 +10578,9 @@
           "schemaBindings": []
         },
         {
-          "id": "sleeping-layout-poconos-cabin--p-013",
+          "id": "sleeping-layout-poconos-cabin--p-011",
           "tag": "p",
-          "ordinal": 13,
+          "ordinal": 11,
           "kind": "paragraph",
           "sourceHtml": "FAQ",
           "sourceText": "FAQ",
@@ -10613,9 +10627,9 @@
           ]
         },
         {
-          "id": "sleeping-layout-poconos-cabin--p-014",
+          "id": "sleeping-layout-poconos-cabin--p-012",
           "tag": "p",
-          "ordinal": 14,
+          "ordinal": 12,
           "kind": "faq-answer",
           "sourceHtml": "Confirm the overnight guest limit with WanderHome in writing before booking. Include everyone in your group, including children and infants.",
           "sourceText": "Confirm the overnight guest limit with WanderHome in writing before booking. Include everyone in your group, including children and infants.",
@@ -10655,9 +10669,9 @@
           ]
         },
         {
-          "id": "sleeping-layout-poconos-cabin--p-015",
+          "id": "sleeping-layout-poconos-cabin--p-013",
           "tag": "p",
-          "ordinal": 15,
+          "ordinal": 13,
           "kind": "faq-answer",
           "sourceHtml": "The primary bedroom has a king upstairs. The Deer Room on the main floor and the Bear and Raccoon rooms downstairs each have a queen. There is a king in the open Cove and a queen and sleeper sofa in the open Loft.",
           "sourceText": "The primary bedroom has a king upstairs. The Deer Room on the main floor and the Bear and Raccoon rooms downstairs each have a queen. There is a king in the open Cove and a queen and sleeper sofa in the open Loft.",
@@ -10697,9 +10711,9 @@
           ]
         },
         {
-          "id": "sleeping-layout-poconos-cabin--p-016",
+          "id": "sleeping-layout-poconos-cabin--p-014",
           "tag": "p",
-          "ordinal": 16,
+          "ordinal": 14,
           "kind": "faq-answer",
           "sourceHtml": "Yes. Decide who needs a private bedroom, who can use the stairs and who will share each bathroom. Confirm the plan with WanderHome.",
           "sourceText": "Yes. Decide who needs a private bedroom, who can use the stairs and who will share each bathroom. Confirm the plan with WanderHome.",
@@ -10739,9 +10753,9 @@
           ]
         },
         {
-          "id": "sleeping-layout-poconos-cabin--p-017",
+          "id": "sleeping-layout-poconos-cabin--p-015",
           "tag": "p",
-          "ordinal": 17,
+          "ordinal": 15,
           "kind": "faq-answer",
           "sourceHtml": "The home has numerous interior and exterior steps, every entrance requires stairs, and the property is not suitable for guests with mobility impairments. There is no step-free entrance.",
           "sourceText": "The home has numerous interior and exterior steps, every entrance requires stairs, and the property is not suitable for guests with mobility impairments. There is no step-free entrance.",
@@ -10760,9 +10774,9 @@
           ]
         },
         {
-          "id": "sleeping-layout-poconos-cabin--p-018",
+          "id": "sleeping-layout-poconos-cabin--p-016",
           "tag": "p",
-          "ordinal": 18,
+          "ordinal": 16,
           "kind": "paragraph",
           "sourceHtml": "Related guides",
           "sourceText": "Related guides",
@@ -10788,9 +10802,9 @@
           "schemaBindings": []
         },
         {
-          "id": "sleeping-layout-poconos-cabin--p-019",
+          "id": "sleeping-layout-poconos-cabin--p-017",
           "tag": "p",
-          "ordinal": 19,
+          "ordinal": 17,
           "kind": "paragraph",
           "sourceHtml": "Plan the stay",
           "sourceText": "Plan the stay",
@@ -10816,9 +10830,9 @@
           "schemaBindings": []
         },
         {
-          "id": "sleeping-layout-poconos-cabin--p-020",
+          "id": "sleeping-layout-poconos-cabin--p-018",
           "tag": "p",
-          "ordinal": 20,
+          "ordinal": 18,
           "kind": "paragraph",
           "sourceHtml": "Check availability, fees and pet approval with WanderHome before booking.",
           "sourceText": "Check availability, fees and pet approval with WanderHome before booking.",
@@ -10858,9 +10872,9 @@
           "schemaBindings": []
         },
         {
-          "id": "sleeping-layout-poconos-cabin--p-021",
+          "id": "sleeping-layout-poconos-cabin--p-019",
           "tag": "p",
-          "ordinal": 21,
+          "ordinal": 19,
           "kind": "footer",
           "sourceHtml": "Waterfall Wonder",
           "sourceText": "Waterfall Wonder",
@@ -10872,9 +10886,9 @@
           "schemaBindings": []
         },
         {
-          "id": "sleeping-layout-poconos-cabin--p-022",
+          "id": "sleeping-layout-poconos-cabin--p-020",
           "tag": "p",
-          "ordinal": 22,
+          "ordinal": 20,
           "kind": "footer",
           "sourceHtml": "Waterfall-view Poconos cabin in Bushkill, Pennsylvania.",
           "sourceText": "Waterfall-view Poconos cabin in Bushkill, Pennsylvania.",
@@ -10886,9 +10900,9 @@
           "schemaBindings": []
         },
         {
-          "id": "sleeping-layout-poconos-cabin--p-023",
+          "id": "sleeping-layout-poconos-cabin--p-021",
           "tag": "p",
-          "ordinal": 23,
+          "ordinal": 21,
           "kind": "footer",
           "sourceHtml": "Lehman Township short-term rental permit 24011-R",
           "sourceText": "Lehman Township short-term rental permit 24011-R",
@@ -10900,9 +10914,9 @@
           "schemaBindings": []
         },
         {
-          "id": "sleeping-layout-poconos-cabin--p-024",
+          "id": "sleeping-layout-poconos-cabin--p-022",
           "tag": "p",
-          "ordinal": 24,
+          "ordinal": 22,
           "kind": "footer",
           "sourceHtml": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. <a href=\"https://policies.google.com/technologies/partner-sites\">How Google uses site data</a>.",
           "sourceText": "This site uses Google Analytics and Cloudflare Web Analytics to understand visits. Google Analytics may use cookies. How Google uses site data.",

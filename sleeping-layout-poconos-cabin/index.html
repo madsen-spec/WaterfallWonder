@@ -91,7 +91,7 @@
       }
     </script>
   </head>
-  <body>
+  <body class="room-guide">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" data-header>
@@ -146,39 +146,76 @@
 
       <section class="section section--paper room-plan" id="floor-plan" aria-labelledby="quick-answer" tabindex="-1">
         <div class="guide-shell">
-          <h2 id="quick-answer">Who shares a bathroom?</h2>
-          <p>Choose a floor to see photos.</p>
-          <table class="room-plan__table">
-            <caption class="visually-hidden">Bedrooms, open areas and bathroom access on each floor</caption>
-            <thead>
-              <tr>
-                <th scope="col">Floor</th>
-                <th scope="col">Beds</th>
-                <th scope="col">Bathroom</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row"><a href="#upstairs">Upstairs</a></th>
-                <td><p><strong>Primary</strong> &middot; King</p><p>Open Loft &middot; Queen and sleeper sofa</p></td>
-                <td>In the primary bedroom, shared with the Loft</td>
-              </tr>
-              <tr>
-                <th scope="row"><a href="#main-floor">Main floor</a></th>
-                <td><p><strong>Deer</strong> &middot; Queen</p></td>
-                <td>Across from Deer</td>
-              </tr>
-              <tr>
-                <th scope="row"><a href="#lower-level">Lower level</a></th>
-                <td><p><strong>Bear and Raccoon</strong> &middot; One queen each</p><p>Open Cove &middot; King</p></td>
-                <td>Across from both bedrooms, near the Cove</td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="room-plan__note">The cabin has 2 kings, 4 queens and a Loft sleeper sofa. Confirm the overnight limit and sleeping arrangements with WanderHome in writing before assigning beds.</p>
-          <div class="room-plan__links">
-            <a href="/#gallery">View the cabin gallery</a>
-            <a href="/guest-guide/safety-and-access-notes/">Check stairs and access</a>
+          <div class="room-plan__intro">
+            <h2 id="quick-answer">One bathroom per floor</h2>
+            <p>2 kings, 4 queens and a Loft sleeper sofa</p>
+          </div>
+          <svg class="room-plan__symbols" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+              <g id="floor-marker" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.35" fill="none">
+                <path d="M2 63h89M10 63V30m-6 9 6-13 6 13-6-3-6 3Zm2 2-5 8 9-4 8 4-4-8M5 50l-4 8 9-4 8 4-4-8M83 63V41m-5 6 5-11 6 11-6-3-5 3Zm1 2-4 8 8-4 8 4-4-8"/>
+                <path fill="var(--upper, var(--paper))" d="M24 6 69 16V29H24Z"/>
+                <path fill="var(--middle, var(--paper))" d="M24 29H69V46H24Z"/>
+                <path fill="var(--lower, var(--paper))" d="M24 46H69V63H24Z"/>
+                <path d="m19 3 56 12v2L19 5ZM21 29h52M21 46h52M30 7V2h5v6"/>
+                <path fill="var(--upper-glass, var(--paper))" d="M31 15h14v14H31zM52 19h10v6H52z"/>
+                <path fill="var(--middle-glass, var(--paper))" d="M31 34h14v8H31zM52 33h10v13H52z"/>
+                <path fill="var(--lower-glass, var(--paper))" d="M31 51h14v8H31zM52 51h10v8H52z"/>
+                <path d="M38 15v14m0 5v8m0 9v8M57 19v6m0 26v8"/>
+                <path d="M21 29v-6h27v6m-21-6v6m7-6v6m7-6v6M44 46v-6h29v6m-23-6v6m7-6v6m8-6v6" stroke-width="1.1"/>
+              </g>
+              <path id="floor-arrow" d="M9 2v13m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </defs>
+          </svg>
+          <div class="room-plan__floors">
+            <div class="floor-summary">
+              <h3>
+                <a href="#upstairs">
+                  <svg class="floor-marker floor-marker--upper" viewBox="0 0 92 66" aria-hidden="true" focusable="false"><use href="#floor-marker"/></svg>
+                  Upstairs
+                  <span>Photos <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="#floor-arrow"/></svg></span>
+                </a>
+              </h3>
+              <p>Loft guests share the bathroom inside the primary bedroom.</p>
+              <dl>
+                <div><dt>Primary bedroom</dt><dd>King</dd></div>
+                <div><dt>Open Loft</dt><dd>Queen and sleeper sofa</dd></div>
+              </dl>
+            </div>
+            <div class="floor-summary">
+              <h3>
+                <a href="#main-floor">
+                  <svg class="floor-marker floor-marker--middle" viewBox="0 0 92 66" aria-hidden="true" focusable="false"><use href="#floor-marker"/></svg>
+                  Main floor
+                  <span>Photos <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="#floor-arrow"/></svg></span>
+                </a>
+              </h3>
+              <p>The bathroom is across the hall from the Deer Room.</p>
+              <dl>
+                <div><dt>Deer Room</dt><dd>Queen</dd></div>
+              </dl>
+            </div>
+            <div class="floor-summary">
+              <h3>
+                <a href="#lower-level">
+                  <svg class="floor-marker floor-marker--lower" viewBox="0 0 92 66" aria-hidden="true" focusable="false"><use href="#floor-marker"/></svg>
+                  Lower level
+                  <span>Photos <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><use href="#floor-arrow"/></svg></span>
+                </a>
+              </h3>
+              <p>Both bedrooms and the Cove share the bathroom across the hall.</p>
+              <dl>
+                <div><dt>Bear &amp; Raccoon</dt><dd>One queen each</dd></div>
+                <div><dt>Open Cove</dt><dd>King</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="room-plan__footer">
+            <p>Confirm the overnight limit and sleeping arrangements with WanderHome in writing before assigning beds.</p>
+            <div class="room-plan__links">
+              <a href="/#gallery">Cabin gallery <span aria-hidden="true">→</span></a>
+              <a href="/guest-guide/safety-and-access-notes/">Stairs &amp; access <span aria-hidden="true">→</span></a>
+            </div>
           </div>
         </div>
       </section>
