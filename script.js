@@ -61,6 +61,7 @@
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
 
+  var inlineBooking = document.querySelectorAll('main a.button[data-guest-action="dates"][href*="gowanderhome.com"]');
   function updateMobileBooking() {
     if (!mobileBooking) {
       return;
@@ -70,7 +71,11 @@
       ? window.matchMedia("(max-width: 700px) and (min-height: 560px) and (orientation: portrait)").matches
       : window.innerWidth <= 700 && window.innerHeight >= 560 && window.innerHeight >= window.innerWidth;
     var isNavOpen = Boolean(header && header.classList.contains("is-nav-open"));
-    var isHidden = window.scrollY < 160 || !canUseFixedBooking || isNavOpen;
+    var showInline = canUseFixedBooking && Array.prototype.some.call(inlineBooking, function (link) {
+      var bounds = link.getBoundingClientRect();
+      return bounds.bottom > header.offsetHeight && bounds.top < window.innerHeight;
+    });
+    var isHidden = window.scrollY < 160 || showInline || !canUseFixedBooking || isNavOpen;
     mobileBooking.classList.toggle("is-hidden", isHidden);
     mobileBooking.setAttribute("aria-hidden", isHidden ? "true" : "false");
     if (isHidden) {
@@ -147,6 +152,20 @@
     }
   });
 
+  var tour = Array.prototype.slice.call(document.querySelectorAll(".gallery-button"));
+  var photoIndex = 0;
+  var photoNumber = document.querySelector("[data-photo-number]");
+  function displayPhoto(index) {
+    if (!dialogImage || !tour.length) return;
+    photoIndex = (index + tour.length) % tour.length;
+    var item = tour[photoIndex];
+    var description = item.getAttribute("data-caption") || "Waterfall Wonder property photo.";
+    dialogImage.alt = description;
+    dialogImage.src = item.getAttribute("data-full");
+    dialogCaption.textContent = description;
+    if (photoNumber) photoNumber.textContent = (photoIndex + 1) + " / " + tour.length;
+  }
+
   function openLightbox(button) {
     if (!dialog || !dialogFigure || !dialogCaption) {
       return;
@@ -158,9 +177,7 @@
     dialogImage.width = 1200;
     dialogImage.height = 800;
     dialogFigure.insertBefore(dialogImage, dialogCaption);
-    dialogImage.src = button.getAttribute("data-full");
-    dialogImage.alt = button.getAttribute("data-caption") || "Expanded Waterfall Wonder property photo.";
-    dialogCaption.textContent = button.getAttribute("data-caption") || "";
+    displayPhoto(tour.indexOf(button));
 
     if (typeof dialog.showModal === "function") {
       dialog.showModal();
@@ -198,7 +215,7 @@
     }
   }
 
-  document.querySelectorAll(".gallery-button").forEach(function (button) {
+  tour.forEach(function (button) {
     button.addEventListener("click", function () {
       openLightbox(button);
     });
@@ -286,6 +303,33 @@
     closeButton.addEventListener("click", closeLightbox);
   }
 
+  if (dialog && photoNumber) {
+    dialog.querySelector("[data-photo-prev]").addEventListener("click", function () {
+      displayPhoto(photoIndex - 1);
+    });
+    dialog.querySelector("[data-photo-next]").addEventListener("click", function () {
+      displayPhoto(photoIndex + 1);
+    });
+    dialog.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        displayPhoto(photoIndex + (event.key === "ArrowRight" ? 1 : -1));
+      }
+    });
+    var swipeStart = null;
+    dialogFigure.addEventListener("touchstart", function (event) {
+      swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    dialogFigure.addEventListener("touchend", function (event) {
+      if (!swipeStart || event.touches.length) return;
+      var dx = event.changedTouches[0].clientX - swipeStart.clientX;
+      var dy = event.changedTouches[0].clientY - swipeStart.clientY;
+      swipeStart = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+        displayPhoto(photoIndex + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+  }
   if (dialog) {
     dialog.addEventListener("click", function (event) {
       if (event.target === dialog) {

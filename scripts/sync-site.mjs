@@ -72,9 +72,10 @@ function renderHeader(page) {
   const navLinks = [
     ["House", "/#gallery"],
     ["Waterfall", "/#waterfall"],
-    ["Sleeping & Group Fit", "/sleeping-layout-poconos-cabin/"],
-    ["Local Guide", "/things-to-do-near-winona-falls/"],
-    ["Safety / FAQ", "/guest-guide/safety-and-access-notes/"]
+    ["Rooms &amp; baths", "/sleeping-layout-poconos-cabin/#floor-plan"],
+    ["Local guide", "/things-to-do-near-winona-falls/"],
+    ["Safety &amp; access", "/guest-guide/safety-and-access-notes/"],
+    ["Contact", "/#contact"]
   ];
 
   const renderedNav = navLinks
@@ -94,8 +95,8 @@ function renderHeader(page) {
       <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
 ${renderedNav}
       </nav>
-      <a class="button button--small button--light" href="${bookingLinks.wanderHome}" target="_blank" rel="noopener noreferrer" aria-label="Check Dates on WanderHome (opens in a new tab)">
-        Check Dates
+      <a class="button button--small button--light" href="${bookingLinks.wanderHome}" target="_blank" rel="noopener noreferrer" aria-label="Check dates on WanderHome (opens in a new tab)" data-guest-action="dates">
+        Check dates on WanderHome
         ${renderButtonIcon()}
       </a>
     </header>`;
@@ -111,9 +112,9 @@ function renderFooter(page) {
       </div>
       <nav aria-label="Footer links">
         <a href="/things-to-do-near-winona-falls/">Local Guide</a>
-        <a href="${bookingLinks.wanderHome}" target="_blank" rel="noopener noreferrer">Booking details<span class="visually-hidden">; opens in a new tab</span></a>
-        <a href="${bookingLinks.airbnb}" target="_blank" rel="noopener noreferrer">Airbnb<span class="visually-hidden">; opens in a new tab</span></a>
-        <a href="${bookingLinks.vrbo}" target="_blank" rel="noopener noreferrer">Vrbo<span class="visually-hidden">; opens in a new tab</span></a>
+        <a href="${bookingLinks.wanderHome}" target="_blank" rel="noopener noreferrer" data-guest-action="listing">WanderHome booking details<span class="visually-hidden">; opens in a new tab</span></a>
+        <a href="${bookingLinks.airbnb}" target="_blank" rel="noopener noreferrer" data-guest-action="listing">Airbnb<span class="visually-hidden">; opens in a new tab</span></a>
+        <a href="${bookingLinks.vrbo}" target="_blank" rel="noopener noreferrer" data-guest-action="listing">Vrbo<span class="visually-hidden">; opens in a new tab</span></a>
         <a href="${bookingLinks.instagram}" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden">; opens in a new tab</span></a>
       </nav>
     </footer>`;
@@ -235,7 +236,7 @@ function cleanInternalIndexLinks(html, page) {
 }
 
 function renderMobileBooking() {
-  return `<a class="mobile-booking" href="${bookingLinks.wanderHome}" target="_blank" rel="noopener noreferrer">Check dates &amp; booking details<span class="visually-hidden">; opens in a new tab</span></a>`;
+  return `<a class="mobile-booking" href="${bookingLinks.wanderHome}" target="_blank" rel="noopener noreferrer" data-guest-action="dates">Check dates on WanderHome<span class="visually-hidden">; opens in a new tab</span></a>`;
 }
 
 function replaceRequired(text, pattern, replacement, label, file) {
@@ -381,7 +382,7 @@ const notFoundPage = { file: "404.html" };
 const notFoundPath = path.join(root, notFoundPage.file);
 const notFoundBefore = await readFile(notFoundPath, "utf8");
 const notFoundSynced = syncAnalyticsLoader(cleanInternalIndexLinks(syncSharedChrome(notFoundBefore, notFoundPage), notFoundPage), notFoundPage);
-const notFoundAfter = applyCopyOverrides(notFoundSynced, notFoundPage.file, copyRegistry, { strict: true });
+const notFoundAfter = refreshContent ? notFoundSynced : applyCopyOverrides(notFoundSynced, notFoundPage.file, copyRegistry, { strict: true });
 if (notFoundAfter !== notFoundBefore) {
   if (!checkOnly) await writeFile(notFoundPath, notFoundAfter);
   changed.push(notFoundPage.file);
