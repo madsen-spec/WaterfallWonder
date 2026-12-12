@@ -9,7 +9,7 @@ const publicUrl = new URL(publicDomain);
 const publicBasePath = publicUrl.pathname.replace(/\/$/, "");
 const expectedManifestBase = publicUrl.pathname || "/";
 const textExtensions = new Set([".html", ".css", ".js", ".mjs", ".json", ".jsonl", ".svg", ".xml", ".txt", ".md", ".cmd", ".ps1", ".webmanifest", ".yml", ".yaml"]);
-const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"]);
+const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif", ".svg"]);
 const requiredFiles = [
   "index.html",
   "404.html",
@@ -81,14 +81,14 @@ if (JSON.stringify(analytics.allowedHostnames) !== JSON.stringify(expectedAnalyt
 if (!isoDatePattern.test(analytics.approvedOn ?? "")) errors.push("Analytics approval date is missing or invalid.");
 
 function imageKey(reference) {
-  const filename = path.basename(reference).replace(/\.(jpe?g|webp|png|gif|svg)$/i, "");
-  return filename.replace(/-(800|1200|1800)$/i, "");
+  const filename = path.basename(reference).replace(/\.(jpe?g|webp|avif|png|gif|svg)$/i, "");
+  return filename.replace(/-(800|960|1200|1600|1800|2048|2880|3840)$/i, "");
 }
 
 function isPropertyImage(reference) {
   const filename = path.basename(reference).toLowerCase();
   if (filename.startsWith("guide-") || filename.startsWith("nps-") || filename === "waterfall-wonder-og.jpg") return false;
-  return /\.(jpe?g|webp|png)$/i.test(filename);
+  return /\.(jpe?g|webp|avif|png)$/i.test(filename);
 }
 
 function parseCsvLine(line) {
@@ -415,7 +415,7 @@ for (const file of files) {
     for (const [a] of text.matchAll(/<a\b[^>]*href="https:\/\/www\.(?:gowanderhome|airbnb|vrbo)\.com\/[^>]*>[\s\S]*?<\/a>/g)) {
       const action = /Read (?:Airbnb|Vrbo) reviews/.test(a) ? "reviews" :
         /View the WanderHome listing/.test(a) ? "inquiry" :
-        /Check dates on WanderHome/.test(a) ? "dates" : "listing";
+        /Check (?:dates|availability) on WanderHome/.test(a) ? "dates" : "listing";
       if (!a.includes('data-guest-action="' + action + '"')) errors.push('Unlabeled ' + action + ' link in ' + rel);
     }
     const requiredNavLabels = [

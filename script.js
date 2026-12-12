@@ -340,3 +340,74 @@
     dialog.addEventListener("close", afterLightboxClose);
   }
 })();
+
+// Fetch the extra views only when requested. Leave the current photo in
+// place until its replacement has decoded, even on a slow connection.
+(function () {
+  var opening = document.querySelector(".cabin-opening");
+  if (!opening) return;
+  var controls = opening.querySelector(".scene-views");
+  var template = opening.querySelector("[data-view-template]");
+  if (!controls || !template || !template.content) return;
+  var first = opening.querySelector(".hero__picture");
+  var views = [first].concat(Array.from(template.content.querySelectorAll("picture")));
+  var caption = controls.querySelector(".scene-caption");
+  var selected = 0;
+  var shown = 0;
+  var serial = 0;
+  var pending;
+  var active = first;
+  var retiring;
+  function step(amount) {
+    selected = (selected + amount + views.length) % views.length;
+    var turn = ++serial;
+    if (pending) pending.remove();
+    if (retiring) retiring.remove();
+    active.classList.remove("is-entering", "is-shown");
+    caption.textContent = active.dataset.caption;
+    if (selected === shown) return;
+    var picture = views[selected].cloneNode(true);
+    var image = picture.querySelector("img");
+    pending = picture;
+    picture.setAttribute("aria-hidden", "true");
+    picture.className = "hero__picture is-entering";
+    image.loading = "eager";
+    image.removeAttribute("fetchpriority");
+    image.onload = function () {
+      if (turn !== serial) return;
+      var old = active;
+      old.setAttribute("aria-hidden","true");
+      retiring = old;
+      active = picture;
+      pending = null;
+      shown = selected;
+      picture.removeAttribute("aria-hidden");
+      caption.textContent = picture.dataset.caption;
+      requestAnimationFrame(function () {
+        if (turn !== serial) return;
+        picture.classList.add("is-shown");
+        window.setTimeout(function () {
+          old.remove();
+          if (turn === serial) picture.classList.remove("is-entering","is-shown");
+        }, 500);
+      });
+    };
+    image.onerror = function () {
+      if (turn !== serial) return;
+      picture.remove();
+      selected = shown;
+      caption.textContent = "Photo unavailable. Try again.";
+    };
+    opening.insertBefore(picture, template);
+  }
+  controls.querySelectorAll("button").forEach(function (button) {
+    button.addEventListener("click", function () { step(Number(button.dataset.step)); });
+  });
+  controls.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      step(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+  controls.hidden = false;
+}());
